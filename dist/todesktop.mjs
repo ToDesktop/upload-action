@@ -1229,17 +1229,17 @@ var require_visit = __commonJS({
     visit.BREAK = BREAK;
     visit.SKIP = SKIP;
     visit.REMOVE = REMOVE;
-    function visit_(key, node, visitor, path14) {
-      const ctrl = callVisitor(key, node, visitor, path14);
+    function visit_(key, node, visitor, path15) {
+      const ctrl = callVisitor(key, node, visitor, path15);
       if (identity.isNode(ctrl) || identity.isPair(ctrl)) {
-        replaceNode(key, path14, ctrl);
-        return visit_(key, ctrl, visitor, path14);
+        replaceNode(key, path15, ctrl);
+        return visit_(key, ctrl, visitor, path15);
       }
       if (typeof ctrl !== "symbol") {
         if (identity.isCollection(node)) {
-          path14 = Object.freeze(path14.concat(node));
+          path15 = Object.freeze(path15.concat(node));
           for (let i = 0; i < node.items.length; ++i) {
-            const ci = visit_(i, node.items[i], visitor, path14);
+            const ci = visit_(i, node.items[i], visitor, path15);
             if (typeof ci === "number")
               i = ci - 1;
             else if (ci === BREAK)
@@ -1250,13 +1250,13 @@ var require_visit = __commonJS({
             }
           }
         } else if (identity.isPair(node)) {
-          path14 = Object.freeze(path14.concat(node));
-          const ck = visit_("key", node.key, visitor, path14);
+          path15 = Object.freeze(path15.concat(node));
+          const ck = visit_("key", node.key, visitor, path15);
           if (ck === BREAK)
             return BREAK;
           else if (ck === REMOVE)
             node.key = null;
-          const cv = visit_("value", node.value, visitor, path14);
+          const cv = visit_("value", node.value, visitor, path15);
           if (cv === BREAK)
             return BREAK;
           else if (cv === REMOVE)
@@ -1277,17 +1277,17 @@ var require_visit = __commonJS({
     visitAsync.BREAK = BREAK;
     visitAsync.SKIP = SKIP;
     visitAsync.REMOVE = REMOVE;
-    async function visitAsync_(key, node, visitor, path14) {
-      const ctrl = await callVisitor(key, node, visitor, path14);
+    async function visitAsync_(key, node, visitor, path15) {
+      const ctrl = await callVisitor(key, node, visitor, path15);
       if (identity.isNode(ctrl) || identity.isPair(ctrl)) {
-        replaceNode(key, path14, ctrl);
-        return visitAsync_(key, ctrl, visitor, path14);
+        replaceNode(key, path15, ctrl);
+        return visitAsync_(key, ctrl, visitor, path15);
       }
       if (typeof ctrl !== "symbol") {
         if (identity.isCollection(node)) {
-          path14 = Object.freeze(path14.concat(node));
+          path15 = Object.freeze(path15.concat(node));
           for (let i = 0; i < node.items.length; ++i) {
-            const ci = await visitAsync_(i, node.items[i], visitor, path14);
+            const ci = await visitAsync_(i, node.items[i], visitor, path15);
             if (typeof ci === "number")
               i = ci - 1;
             else if (ci === BREAK)
@@ -1298,13 +1298,13 @@ var require_visit = __commonJS({
             }
           }
         } else if (identity.isPair(node)) {
-          path14 = Object.freeze(path14.concat(node));
-          const ck = await visitAsync_("key", node.key, visitor, path14);
+          path15 = Object.freeze(path15.concat(node));
+          const ck = await visitAsync_("key", node.key, visitor, path15);
           if (ck === BREAK)
             return BREAK;
           else if (ck === REMOVE)
             node.key = null;
-          const cv = await visitAsync_("value", node.value, visitor, path14);
+          const cv = await visitAsync_("value", node.value, visitor, path15);
           if (cv === BREAK)
             return BREAK;
           else if (cv === REMOVE)
@@ -1331,23 +1331,23 @@ var require_visit = __commonJS({
       }
       return visitor;
     }
-    function callVisitor(key, node, visitor, path14) {
+    function callVisitor(key, node, visitor, path15) {
       if (typeof visitor === "function")
-        return visitor(key, node, path14);
+        return visitor(key, node, path15);
       if (identity.isMap(node))
-        return visitor.Map?.(key, node, path14);
+        return visitor.Map?.(key, node, path15);
       if (identity.isSeq(node))
-        return visitor.Seq?.(key, node, path14);
+        return visitor.Seq?.(key, node, path15);
       if (identity.isPair(node))
-        return visitor.Pair?.(key, node, path14);
+        return visitor.Pair?.(key, node, path15);
       if (identity.isScalar(node))
-        return visitor.Scalar?.(key, node, path14);
+        return visitor.Scalar?.(key, node, path15);
       if (identity.isAlias(node))
-        return visitor.Alias?.(key, node, path14);
+        return visitor.Alias?.(key, node, path15);
       return void 0;
     }
-    function replaceNode(key, path14, node) {
-      const parent = path14[path14.length - 1];
+    function replaceNode(key, path15, node) {
+      const parent = path15[path15.length - 1];
       if (identity.isCollection(parent)) {
         parent.items[key] = node;
       } else if (identity.isPair(parent)) {
@@ -1959,10 +1959,10 @@ var require_Collection = __commonJS({
     var createNode = require_createNode();
     var identity = require_identity();
     var Node = require_Node();
-    function collectionFromPath(schema, path14, value) {
+    function collectionFromPath(schema, path15, value) {
       let v = value;
-      for (let i = path14.length - 1; i >= 0; --i) {
-        const k = path14[i];
+      for (let i = path15.length - 1; i >= 0; --i) {
+        const k = path15[i];
         if (typeof k === "number" && Number.isInteger(k) && k >= 0) {
           const a = [];
           a[k] = v;
@@ -1981,7 +1981,7 @@ var require_Collection = __commonJS({
         sourceObjects: /* @__PURE__ */ new Map()
       });
     }
-    var isEmptyPath = (path14) => path14 == null || typeof path14 === "object" && !!path14[Symbol.iterator]().next().done;
+    var isEmptyPath = (path15) => path15 == null || typeof path15 === "object" && !!path15[Symbol.iterator]().next().done;
     var Collection = class extends Node.NodeBase {
       constructor(type, schema) {
         super(type);
@@ -2011,11 +2011,11 @@ var require_Collection = __commonJS({
        * be a Pair instance or a `{ key, value }` object, which may not have a key
        * that already exists in the map.
        */
-      addIn(path14, value) {
-        if (isEmptyPath(path14))
+      addIn(path15, value) {
+        if (isEmptyPath(path15))
           this.add(value);
         else {
-          const [key, ...rest] = path14;
+          const [key, ...rest] = path15;
           const node = this.get(key, true);
           if (identity.isCollection(node))
             node.addIn(rest, value);
@@ -2029,8 +2029,8 @@ var require_Collection = __commonJS({
        * Removes a value from the collection.
        * @returns `true` if the item was found and removed.
        */
-      deleteIn(path14) {
-        const [key, ...rest] = path14;
+      deleteIn(path15) {
+        const [key, ...rest] = path15;
         if (rest.length === 0)
           return this.delete(key);
         const node = this.get(key, true);
@@ -2044,8 +2044,8 @@ var require_Collection = __commonJS({
        * scalar values from their surrounding node; to disable set `keepScalar` to
        * `true` (collections are always returned intact).
        */
-      getIn(path14, keepScalar) {
-        const [key, ...rest] = path14;
+      getIn(path15, keepScalar) {
+        const [key, ...rest] = path15;
         const node = this.get(key, true);
         if (rest.length === 0)
           return !keepScalar && identity.isScalar(node) ? node.value : node;
@@ -2063,8 +2063,8 @@ var require_Collection = __commonJS({
       /**
        * Checks if the collection includes a value with the key `key`.
        */
-      hasIn(path14) {
-        const [key, ...rest] = path14;
+      hasIn(path15) {
+        const [key, ...rest] = path15;
         if (rest.length === 0)
           return this.has(key);
         const node = this.get(key, true);
@@ -2074,8 +2074,8 @@ var require_Collection = __commonJS({
        * Sets a value in this collection. For `!!set`, `value` needs to be a
        * boolean to add/remove the item from the set.
        */
-      setIn(path14, value) {
-        const [key, ...rest] = path14;
+      setIn(path15, value) {
+        const [key, ...rest] = path15;
         if (rest.length === 0) {
           this.set(key, value);
         } else {
@@ -4590,9 +4590,9 @@ var require_Document = __commonJS({
           this.contents.add(value);
       }
       /** Adds a value to the document. */
-      addIn(path14, value) {
+      addIn(path15, value) {
         if (assertCollection(this.contents))
-          this.contents.addIn(path14, value);
+          this.contents.addIn(path15, value);
       }
       /**
        * Create a new `Alias` node, ensuring that the target `node` has the required anchor.
@@ -4667,14 +4667,14 @@ var require_Document = __commonJS({
        * Removes a value from the document.
        * @returns `true` if the item was found and removed.
        */
-      deleteIn(path14) {
-        if (Collection.isEmptyPath(path14)) {
+      deleteIn(path15) {
+        if (Collection.isEmptyPath(path15)) {
           if (this.contents == null)
             return false;
           this.contents = null;
           return true;
         }
-        return assertCollection(this.contents) ? this.contents.deleteIn(path14) : false;
+        return assertCollection(this.contents) ? this.contents.deleteIn(path15) : false;
       }
       /**
        * Returns item at `key`, or `undefined` if not found. By default unwraps
@@ -4689,10 +4689,10 @@ var require_Document = __commonJS({
        * scalar values from their surrounding node; to disable set `keepScalar` to
        * `true` (collections are always returned intact).
        */
-      getIn(path14, keepScalar) {
-        if (Collection.isEmptyPath(path14))
+      getIn(path15, keepScalar) {
+        if (Collection.isEmptyPath(path15))
           return !keepScalar && identity.isScalar(this.contents) ? this.contents.value : this.contents;
-        return identity.isCollection(this.contents) ? this.contents.getIn(path14, keepScalar) : void 0;
+        return identity.isCollection(this.contents) ? this.contents.getIn(path15, keepScalar) : void 0;
       }
       /**
        * Checks if the document includes a value with the key `key`.
@@ -4703,10 +4703,10 @@ var require_Document = __commonJS({
       /**
        * Checks if the document includes a value at `path`.
        */
-      hasIn(path14) {
-        if (Collection.isEmptyPath(path14))
+      hasIn(path15) {
+        if (Collection.isEmptyPath(path15))
           return this.contents !== void 0;
-        return identity.isCollection(this.contents) ? this.contents.hasIn(path14) : false;
+        return identity.isCollection(this.contents) ? this.contents.hasIn(path15) : false;
       }
       /**
        * Sets a value in this document. For `!!set`, `value` needs to be a
@@ -4723,13 +4723,13 @@ var require_Document = __commonJS({
        * Sets a value in this document. For `!!set`, `value` needs to be a
        * boolean to add/remove the item from the set.
        */
-      setIn(path14, value) {
-        if (Collection.isEmptyPath(path14)) {
+      setIn(path15, value) {
+        if (Collection.isEmptyPath(path15)) {
           this.contents = value;
         } else if (this.contents == null) {
-          this.contents = Collection.collectionFromPath(this.schema, Array.from(path14), value);
+          this.contents = Collection.collectionFromPath(this.schema, Array.from(path15), value);
         } else if (assertCollection(this.contents)) {
-          this.contents.setIn(path14, value);
+          this.contents.setIn(path15, value);
         }
       }
       /**
@@ -6690,9 +6690,9 @@ var require_cst_visit = __commonJS({
     visit.BREAK = BREAK;
     visit.SKIP = SKIP;
     visit.REMOVE = REMOVE;
-    visit.itemAtPath = (cst, path14) => {
+    visit.itemAtPath = (cst, path15) => {
       let item = cst;
-      for (const [field, index] of path14) {
+      for (const [field, index] of path15) {
         const tok = item?.[field];
         if (tok && "items" in tok) {
           item = tok.items[index];
@@ -6701,23 +6701,23 @@ var require_cst_visit = __commonJS({
       }
       return item;
     };
-    visit.parentCollection = (cst, path14) => {
-      const parent = visit.itemAtPath(cst, path14.slice(0, -1));
-      const field = path14[path14.length - 1][0];
+    visit.parentCollection = (cst, path15) => {
+      const parent = visit.itemAtPath(cst, path15.slice(0, -1));
+      const field = path15[path15.length - 1][0];
       const coll = parent?.[field];
       if (coll && "items" in coll)
         return coll;
       throw new Error("Parent collection not found");
     };
-    function _visit(path14, item, visitor) {
-      let ctrl = visitor(item, path14);
+    function _visit(path15, item, visitor) {
+      let ctrl = visitor(item, path15);
       if (typeof ctrl === "symbol")
         return ctrl;
       for (const field of ["key", "value"]) {
         const token = item[field];
         if (token && "items" in token) {
           for (let i = 0; i < token.items.length; ++i) {
-            const ci = _visit(Object.freeze(path14.concat([[field, i]])), token.items[i], visitor);
+            const ci = _visit(Object.freeze(path15.concat([[field, i]])), token.items[i], visitor);
             if (typeof ci === "number")
               i = ci - 1;
             else if (ci === BREAK)
@@ -6728,10 +6728,10 @@ var require_cst_visit = __commonJS({
             }
           }
           if (typeof ctrl === "function" && field === "key")
-            ctrl = ctrl(item, path14);
+            ctrl = ctrl(item, path15);
         }
       }
-      return typeof ctrl === "function" ? ctrl(item, path14) : ctrl;
+      return typeof ctrl === "function" ? ctrl(item, path15) : ctrl;
     }
     exports.visit = visit;
   }
@@ -9221,10 +9221,10 @@ function mergeDefs(...defs) {
 function cloneDef(schema) {
   return mergeDefs(schema._zod.def);
 }
-function getElementAtPath(obj, path14) {
-  if (!path14)
+function getElementAtPath(obj, path15) {
+  if (!path15)
     return obj;
-  return path14.reduce((acc, key) => acc?.[key], obj);
+  return path15.reduce((acc, key) => acc?.[key], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
@@ -9585,11 +9585,11 @@ function aborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path14, issues) {
+function prefixIssues(path15, issues) {
   return issues.map((iss) => {
     var _a;
     (_a = iss).path ?? (_a.path = []);
-    iss.path.unshift(path14);
+    iss.path.unshift(path15);
     return iss;
   });
 }
@@ -9751,7 +9751,7 @@ function formatError(error46, mapper = (issue2) => issue2.message) {
 }
 function treeifyError(error46, mapper = (issue2) => issue2.message) {
   const result = { errors: [] };
-  const processError = (error47, path14 = []) => {
+  const processError = (error47, path15 = []) => {
     var _a, _b;
     for (const issue2 of error47.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
@@ -9761,7 +9761,7 @@ function treeifyError(error46, mapper = (issue2) => issue2.message) {
       } else if (issue2.code === "invalid_element") {
         processError({ issues: issue2.issues }, issue2.path);
       } else {
-        const fullpath = [...path14, ...issue2.path];
+        const fullpath = [...path15, ...issue2.path];
         if (fullpath.length === 0) {
           result.errors.push(mapper(issue2));
           continue;
@@ -9793,8 +9793,8 @@ function treeifyError(error46, mapper = (issue2) => issue2.message) {
 }
 function toDotPath(_path) {
   const segs = [];
-  const path14 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
-  for (const seg of path14) {
+  const path15 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
+  for (const seg of path15) {
     if (typeof seg === "number")
       segs.push(`[${seg}]`);
     else if (typeof seg === "symbol")
@@ -21193,11 +21193,11 @@ async function resolveExtends(config3, name, context) {
 function sourcesOf(resolved, sources) {
   const out = {};
   const lookup = (at) => {
-    for (let path14 = at; path14; ) {
-      const source = sources[path14];
+    for (let path15 = at; path15; ) {
+      const source = sources[path15];
       if (source) return source;
-      const dot = path14.lastIndexOf(".");
-      path14 = dot < 0 ? "" : path14.slice(0, dot);
+      const dot = path15.lastIndexOf(".");
+      path15 = dot < 0 ? "" : path15.slice(0, dot);
     }
     return "default";
   };
@@ -24602,6 +24602,52 @@ var appLabLimits = {
   unwatchedMs: 2 * 6e4
 };
 
+// ../contracts/src/protocol.ts
+function parseRuntimeVersion(value) {
+  return value && /^\d{1,4}\.\d{1,4}\.\d{1,4}(-[0-9A-Za-z.-]{1,40})?(\+[0-9A-Za-z.-]{1,40})?$/.test(
+    value
+  ) ? value : void 0;
+}
+function compareIdentifiers(x, y) {
+  const numeric = /^\d+$/;
+  if (numeric.test(x) && numeric.test(y)) return Number(x) - Number(y);
+  if (numeric.test(x)) return -1;
+  if (numeric.test(y)) return 1;
+  if (x === y) return 0;
+  return x < y ? -1 : 1;
+}
+function compareRuntimeVersions(a, b) {
+  if (a === void 0 || b === void 0) {
+    return (a === void 0 ? 0 : 1) - (b === void 0 ? 0 : 1);
+  }
+  const parse4 = (version3) => {
+    const [main2 = ""] = version3.split("+");
+    const dash = main2.indexOf("-");
+    return {
+      core: (dash === -1 ? main2 : main2.slice(0, dash)).split(".").map(Number),
+      pre: dash === -1 ? [] : main2.slice(dash + 1).split(".")
+    };
+  };
+  const left = parse4(a);
+  const right = parse4(b);
+  for (let index = 0; index < 3; index += 1) {
+    const diff = (left.core[index] ?? 0) - (right.core[index] ?? 0);
+    if (diff !== 0) return diff;
+  }
+  if (left.pre.length === 0 || right.pre.length === 0) {
+    return right.pre.length - left.pre.length;
+  }
+  const length = Math.max(left.pre.length, right.pre.length);
+  for (let index = 0; index < length; index += 1) {
+    const x = left.pre[index];
+    const y = right.pre[index];
+    if (x === void 0 || y === void 0) return x === void 0 ? -1 : 1;
+    const diff = compareIdentifiers(x, y);
+    if (diff !== 0) return diff;
+  }
+  return 0;
+}
+
 // ../contracts/src/smoke.ts
 var smokeJourneys = [
   "update",
@@ -24719,6 +24765,48 @@ var LIVE_SOCKET_GRACE_MS = 10 * 6e4;
 
 // ../contracts/src/stage.ts
 var PRODUCTION_UPDATE_BASE_URL = "https://updates.todesktop.com";
+
+// ../contracts/src/updaterFloor.ts
+var updaterFloor = {
+  enforcedFrom: "2026-12-03",
+  minimum: "0.2.0",
+  why: "a rollback doesn\u2019t reach installs, and an update can fail to start installing"
+};
+var kinds = ["cargo", "npm"];
+function bundledUpdaterOf(value) {
+  if (typeof value !== "object" || value === null) return void 0;
+  const { from, kind, version: version3 } = value;
+  if (typeof kind !== "string" || !kinds.includes(kind)) return void 0;
+  if (typeof version3 !== "string" || !parseRuntimeVersion(version3)) {
+    return void 0;
+  }
+  if (typeof from !== "string" || !/^[\w@.+ ()/-]{1,300}$/.test(from)) {
+    return void 0;
+  }
+  return { from, kind, version: version3 };
+}
+var fixes = {
+  cargo: "in Cargo.toml, raise tauri-plugin-todesktop (or todesktop-updater) to its newest release and run cargo update; ship the todesktop-updater helper of that same release; then build and upload again",
+  npm: "run npm install @todesktop/updater@latest (or your package manager\u2019s equivalent), then build and upload again"
+};
+function updaterProblem(updater, now = Date.now(), floor = updaterFloor) {
+  if (!updater || !parseRuntimeVersion(updater.version)) return null;
+  if (compareRuntimeVersions(updater.version, floor.minimum) >= 0) return null;
+  const refused = floor.enforcedFrom !== null && new Date(now).toISOString().slice(0, 10) >= floor.enforcedFrom;
+  const found = `This app ships ToDesktop\u2019s updater ${updater.version} (${updater.from})`;
+  const fix = `To fix it: ${fixes[updater.kind]}.`;
+  if (refused) {
+    return {
+      message: `${found}. ToDesktop needs ${floor.minimum} or later: with an older one, ${floor.why}. ${fix}`,
+      refused
+    };
+  }
+  const until = floor.enforcedFrom ? `From ${floor.enforcedFrom}, ToDesktop refuses uploads with an older updater.` : "It\u2019s a warning for now: ToDesktop will refuse uploads with an older updater later.";
+  return {
+    message: `${found}, older than ${floor.minimum}: with an older one, ${floor.why}. ${until} ${fix}`,
+    refused
+  };
+}
 
 // src/agent/api.ts
 import process3 from "node:process";
@@ -25489,8 +25577,7 @@ var electronUpdateSnippets = [
     title: "In your main process, before anything else"
   }
 ];
-var healthReadyRuntime = "0.1.1";
-var serveAfterFetched = "runtime releases after 0.1.1 (the next one; the drafts fetch 0.1.1)";
+var sidecarRuntime = "0.4.1";
 var healthWhen = "Once a launch, when your app works: smoke tests fail a launch without it, and rollout health counts it.";
 var electronHealth = {
   call: "updates?.healthReady()",
@@ -25563,7 +25650,7 @@ updates.healthReady();`,
   }
 ];
 var assemblyNameOf = (name) => name.split(/[^A-Za-z0-9]+/).filter(Boolean).map((word) => word[0].toUpperCase() + word.slice(1)).join("") || "YourApp";
-var sidecarUrl = (target, extension) => `https://dl.todesktop.com/v2/runtime/${healthReadyRuntime}/todesktop-updater-${healthReadyRuntime}-${target}.${extension}`;
+var sidecarUrl = (target, extension) => `https://dl.todesktop.com/v2/runtime/${sidecarRuntime}/todesktop-updater-${sidecarRuntime}-${target}.${extension}`;
 var qtDepends = [
   "libegl1",
   "libgl1",
@@ -25871,7 +25958,7 @@ function otherPlatforms(app) {
       arch,
       ...otherAppPath(app, platform, arch)
     }));
-    return `apps: { ${paths.map(({ arch, path: path14 }) => `${arch}: ${str(path14)}`).join(", ")} },${paths.some(({ guess }) => guess) ? " // Fill in: where your build puts it (config check says what is there)" : ""}`;
+    return `apps: { ${paths.map(({ arch, path: path15 }) => `${arch}: ${str(path15)}`).join(", ")} },${paths.some(({ guess }) => guess) ? " // Fill in: where your build puts it (config check says what is there)" : ""}`;
   };
   const blocks = {
     linux: (arches) => `  linux: {
@@ -25903,12 +25990,12 @@ var otherServe = [
   },
   {
     code: `\u2192 {"jsonrpc":"2.0","id":1,"method":"hello","params":{"protocol":1,"args":[]}}
-\u2190 {"jsonrpc":"2.0","id":1,"result":{"protocol":1,"runtime":"${healthReadyRuntime}","updates":true,"methods":[\u2026]}}
+\u2190 {"jsonrpc":"2.0","id":1,"result":{"protocol":1,"runtime":"${sidecarRuntime}","smokeTest":false,"updates":true,"methods":[\u2026]}}
 \u2192 {"jsonrpc":"2.0","id":2,"method":"healthReady"}
 \u2190 {"jsonrpc":"2.0","method":"state","params":{"status":"downloading","progress":0.4}}
 \u2190 {"jsonrpc":"2.0","method":"quit","params":{"reason":"update"}}
 \u2192 {"jsonrpc":"2.0","method":"shutdown"}`,
-    detail: `Send hello first, once the sidecar\u2019s process is running, and wait for its answer before anything else: a healthReady written before the process runs goes nowhere, and the smoke test sees only that it never came. In hello, always send args, your app\u2019s own command-line arguments (an empty list for none): the new version is started with them after an update, and with ${healthReadyRuntime}, the sidecar the workflow fetches, a hello without them has the new version started with the sidecar\u2019s own arguments, which an app doesn\u2019t take. Send healthReady once your app works: smoke tests require it. windowShown (optional) once your first window is on screen: the smoke test times your window from it. Quit when it sends quit, and send shutdown as you quit: the updater starts the new version once your process has gone, so it must outlive your app. Start it so that your app\u2019s exit doesn\u2019t end it (Qt\u2019s QProcess kills its child when destroyed: start it detached, or let go of it before you exit), and don\u2019t write to it after it has stopped. ToDesktop\u2019s smoke test, which quits and relaunches your app unattended, sets TODESKTOP_SMOKE_TEST=1 in its environment (${serveAfterFetched} also say it as hello\u2019s smokeTest): use it only to skip what would block that quit (an exit confirmation, a crash dialog, an unsaved-changes prompt), not as a general test switch. Your app sends the \u2192 lines and gets the \u2190 ones. A script or daemon can instead run todesktop-updater update --after-exit <PID> --relaunch every hour or so.`,
+    detail: `Send hello first, once the sidecar\u2019s process is running, and wait for its answer before anything else: a healthReady written before the process runs goes nowhere, and the smoke test sees only that it never came. In hello, always send args, your app\u2019s own command-line arguments (an empty list for none): the new version is started with them after an update (with no arguments if hello leaves them out). Send healthReady once your app works: smoke tests require it. windowShown (optional) once your first window is on screen: the smoke test times your window from it. Quit when it sends quit, and send shutdown as you quit: the updater starts the new version once your process has gone, so it must outlive your app. Start it so that your app\u2019s exit doesn\u2019t end it (Qt\u2019s QProcess kills its child when destroyed: start it detached, or let go of it before you exit), and don\u2019t write to it after it has stopped. ToDesktop\u2019s smoke test, which quits and relaunches your app unattended, sets TODESKTOP_SMOKE_TEST=1 in its environment, and hello\u2019s answer says it as smokeTest: use it only to skip what would block that quit (an exit confirmation, a crash dialog, an unsaved-changes prompt), not as a general test switch. Your app sends the \u2192 lines and gets the \u2190 ones. A script or daemon can instead run todesktop-updater update --after-exit <PID> --relaunch every hour or so.`,
     heading: "Tell it your app is healthy",
     label: "Copy example",
     title: "What your app sends (\u2192) and gets (\u2190). A script or daemon can instead run todesktop-updater update --after-exit <PID> --relaunch every hour or so."
@@ -26704,7 +26791,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
           ARCHS='arm64 x86_64' ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO
       # The ToDesktop updater, beside your executable, unsigned.
       - run: >-
-          curl -fsSL https://dl.todesktop.com/v2/runtime/${healthReadyRuntime}/todesktop-updater-${healthReadyRuntime}-universal-apple-darwin.tar.gz
+          curl -fsSL ${sidecarUrl("universal-apple-darwin", "tar.gz")}
           | tar -xz -C ${shellWord(`build/Build/Products/Release/${app.name}.app/Contents/MacOS`)}
 ${uploadStep(app, edgeUrl)}${reportJob(app, edgeUrl)}`,
       title: "Build and upload in GitHub Actions"
@@ -29895,19 +29982,19 @@ async function bundlesWithProfiles(app) {
 }
 
 // src/agent/integrate.ts
-import { existsSync as existsSync10 } from "node:fs";
-import { mkdir as mkdir5, mkdtemp as mkdtemp3, readFile as readFile12, rm as rm4, writeFile as writeFile3 } from "node:fs/promises";
+import { existsSync as existsSync11 } from "node:fs";
+import { mkdir as mkdir5, mkdtemp as mkdtemp3, readFile as readFile13, rm as rm4, writeFile as writeFile3 } from "node:fs/promises";
 import { tmpdir as tmpdir3 } from "node:os";
-import path12 from "node:path";
+import path13 from "node:path";
 import process9 from "node:process";
 
 // src/upload.ts
 import { execFile as execFile3 } from "node:child_process";
 import { createHash } from "node:crypto";
-import { createReadStream, existsSync as existsSync8, openAsBlob, statSync as statSync2 } from "node:fs";
+import { createReadStream, existsSync as existsSync9, openAsBlob, statSync as statSync2 } from "node:fs";
 import { copyFile as copyFile4, cp, lstat, mkdtemp as mkdtemp2, rm as rm3, stat as stat5 } from "node:fs/promises";
 import { tmpdir as tmpdir2 } from "node:os";
-import path11 from "node:path";
+import path12 from "node:path";
 import process8 from "node:process";
 import { promisify as promisify2 } from "node:util";
 
@@ -30097,6 +30184,234 @@ async function elfArch(file3) {
   return arch;
 }
 
+// src/updaterVersion.ts
+import { existsSync as existsSync8 } from "node:fs";
+import { readdir as readdir6, readFile as readFile11, realpath as realpath2 } from "node:fs/promises";
+import path11 from "node:path";
+var packageOs = {
+  linux: "linux",
+  mac: "darwin",
+  windows: "win32"
+};
+var slashed = (file3) => file3.split(path11.sep).join("/");
+var older = (a, b) => compareRuntimeVersions(a, b) < 0;
+async function packageVersion(folder, name) {
+  try {
+    const { name: named, version: version3 } = JSON.parse(
+      await readFile11(path11.join(folder, "package.json"), "utf8")
+    );
+    return typeof named === "string" && name.test(named) && typeof version3 === "string" && parseRuntimeVersion(version3) ? version3 : void 0;
+  } catch {
+    return void 0;
+  }
+}
+var maxFolders = 5e4;
+async function platformPackages(app, platform, arch) {
+  const os3 = packageOs[platform];
+  const wanted = (name) => name.startsWith(`updater-${os3}-`) && (platform === "mac" || arch === "universal" || name.startsWith(`updater-${os3}-${arch}`));
+  const found = [];
+  const queue = [app];
+  let seen = 0;
+  for (let folder = queue.shift(); folder; folder = queue.shift()) {
+    seen += 1;
+    if (seen > maxFolders) break;
+    const entries = await readdir6(folder, { withFileTypes: true }).catch(
+      () => []
+    );
+    for (const entry of entries) {
+      if (!entry.isDirectory()) continue;
+      const child = path11.join(folder, entry.name);
+      if (path11.basename(folder) === "@todesktop" && wanted(entry.name)) {
+        found.push(child);
+      } else {
+        queue.push(child);
+      }
+    }
+  }
+  return found.sort();
+}
+async function fromApp(app, platform, arch) {
+  let oldest;
+  for (const folder of await platformPackages(app, platform, arch)) {
+    const version3 = await packageVersion(folder, /^@todesktop\/updater-/);
+    if (version3 && (!oldest || older(version3, oldest.version))) {
+      oldest = {
+        from: slashed(path11.relative(app, folder)),
+        kind: "npm",
+        version: version3
+      };
+    }
+  }
+  return oldest;
+}
+function lockedUpdaterVersions(lock) {
+  return [
+    ...lock.matchAll(/^name = "todesktop-updater"\r?\nversion = "([^"\n]+)"/gm)
+  ].map(([, version3]) => version3 ?? "").filter((version3) => parseRuntimeVersion(version3));
+}
+var isRepositoryRoot = (folder) => existsSync8(path11.join(folder, ".git"));
+function upFrom(folder) {
+  const folders = [];
+  let at = path11.resolve(folder);
+  for (let level = 0; level < 8; level++) {
+    folders.push(at);
+    const parent = path11.dirname(at);
+    if (parent === at || isRepositoryRoot(at)) break;
+    at = parent;
+  }
+  return folders;
+}
+async function fromHere(file3) {
+  const real = (target) => realpath2(target).catch(() => target);
+  const [here, there] = await Promise.all([real(process.cwd()), real(file3)]);
+  return slashed(path11.relative(here, there));
+}
+async function lockedIn(folder) {
+  const file3 = path11.join(folder, "Cargo.lock");
+  const lock = await readFile11(file3, "utf8").catch(() => null);
+  const [version3] = lockedUpdaterVersions(lock ?? "").sort(
+    compareRuntimeVersions
+  );
+  return version3 ? { file: file3, version: version3 } : void 0;
+}
+async function fromCargo(builtFrom, configDir) {
+  const found = (lock) => fromHere(lock.file).then(
+    (from) => ({
+      from,
+      kind: "cargo",
+      version: lock.version
+    })
+  );
+  const above = [
+    .../* @__PURE__ */ new Set([...upFrom(path11.dirname(builtFrom)), ...upFrom(configDir)])
+  ];
+  for (const folder of above) {
+    const lock = await lockedIn(folder);
+    if (lock) return found(lock);
+  }
+  const beside = (await readdir6(configDir, { withFileTypes: true }).catch(() => [])).filter(
+    (entry) => entry.isDirectory() && entry.name !== "node_modules" && !entry.name.startsWith(".")
+  ).map((entry) => path11.join(configDir, entry.name));
+  const locks = (await Promise.all(beside.map(lockedIn))).filter(
+    (lock) => lock !== void 0
+  );
+  const [only] = locks;
+  return only && locks.length === 1 ? found(only) : void 0;
+}
+async function fromInstalled(configDir) {
+  for (const folder of upFrom(configDir)) {
+    const installed = path11.join(
+      folder,
+      "node_modules",
+      "@todesktop",
+      "updater"
+    );
+    const version3 = await packageVersion(installed, /^@todesktop\/updater$/);
+    if (version3) {
+      return { from: await fromHere(installed), kind: "npm", version: version3 };
+    }
+  }
+  return void 0;
+}
+async function bundledUpdater(search) {
+  const found = await fromApp(search.app, search.platform, search.arch) ?? await fromCargo(search.builtFrom ?? search.app, search.configDir) ?? await fromInstalled(search.configDir);
+  if (!found) return void 0;
+  return bundledUpdaterOf(found) ?? bundledUpdaterOf({ ...found, from: path11.posix.basename(found.from) });
+}
+function updaterReport(apps, now = Date.now(), floor = updaterFloor) {
+  const report2 = { found: [], refusals: [], warnings: [] };
+  for (const { arch, platform, updater } of apps) {
+    report2.found.push(
+      updater ? `${platform}/${arch}: ToDesktop updater ${updater.version} (${updater.from})` : `${platform}/${arch}: ToDesktop updater not found (looked in the app, Cargo.lock and node_modules), so its version isn\u2019t checked`
+    );
+    const problem = updaterProblem(updater, now, floor);
+    const list = problem?.refused ? report2.refusals : report2.warnings;
+    if (problem && !list.includes(problem.message)) list.push(problem.message);
+  }
+  return report2;
+}
+
+// package.json
+var package_default = {
+  name: "@todesktop/v2",
+  version: "0.5.0",
+  description: "ToDesktop v2's todesktop command: set an app up from its repository, follow its builds, and upload from CI (`todesktop upload`, also the ToDesktop/upload-action GitHub action). Answers in JSON for coding agents",
+  private: true,
+  type: "module",
+  bin: {
+    todesktop: "src/cli.ts"
+  },
+  scripts: {
+    "build:action": "node scripts/build-action.ts",
+    format: "env NODE_NO_WARNINGS=1 oxfmt && env NODE_NO_WARNINGS=1 oxlint --fix",
+    lint: "env NODE_NO_WARNINGS=1 oxfmt --check && env NODE_NO_WARNINGS=1 oxlint",
+    test: 'node --test "test/**/*.test.ts"',
+    typecheck: "tsgo --noEmit",
+    "pack:npm": "node scripts/pack-npm.ts",
+    "smoke:npm": "node scripts/smoke-npm.ts"
+  },
+  license: "UNLICENSED",
+  engines: {
+    node: ">= 24"
+  },
+  devDependencies: {
+    "@todesktop/config": "workspace:^",
+    "@todesktop/dev-config": "workspace:^",
+    "@todesktop/v2-contracts": "workspace:^",
+    "@todesktop/v2-recipes": "workspace:^",
+    "@types/node": "^24.19.1",
+    "@typescript/native-preview": "catalog:",
+    esbuild: "^0.28.0",
+    oxfmt: "catalog:",
+    oxlint: "catalog:"
+  }
+};
+
+// src/version.ts
+var cliVersion = package_default.version;
+
+// src/workflowCommands.ts
+import { randomBytes } from "node:crypto";
+function plain(text3) {
+  return text3.replaceAll(/\r\n?|[\u0085\u2028\u2029]/g, "\n").replaceAll(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "");
+}
+function line(text3) {
+  return plain(text3).replaceAll(/[\n\t]+/g, " ").replaceAll("##[", "# #[").replace(/^\s*::/, ": :").trim();
+}
+var blockToken = () => randomBytes(16).toString("hex");
+function block(text3, token = blockToken()) {
+  return `::stop-commands::${token}
+${plain(text3)}
+::${token}::`;
+}
+var escapeData = (text3) => plain(text3).replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
+var escapeProperty = (text3) => escapeData(text3).replaceAll(":", "%3A").replaceAll(",", "%2C");
+function annotation(kind, title, message) {
+  return `::${kind} title=${escapeProperty(title)}::${escapeData(message)}`;
+}
+function fenced(text3) {
+  const body = plain(text3);
+  const longest = Math.max(
+    0,
+    ...(body.match(/`+/g) ?? []).map((run4) => run4.length)
+  );
+  const fence2 = "`".repeat(Math.max(3, longest + 1));
+  return `${fence2}text
+${body}
+${fence2}`;
+}
+function codeSpan(text3) {
+  const body = line(text3).replaceAll("|", "\\|");
+  if (!body) return "";
+  const longest = Math.max(
+    0,
+    ...(body.match(/`+/g) ?? []).map((run4) => run4.length)
+  );
+  const fence2 = "`".repeat(longest + 1);
+  const pad = body.startsWith("`") || body.endsWith("`") ? " " : "";
+  return `${fence2}${pad}${body}${pad}${fence2}`;
+}
+
 // src/upload.ts
 var run2 = promisify2(execFile3);
 var platforms = ["linux", "mac", "windows"];
@@ -30114,12 +30429,12 @@ function platformMismatch(file3, loadedByPlatform) {
 async function inspect(config3, platform, arch, appPath2) {
   if (platform === "mac") {
     const plist = await plistStrings(
-      path11.join(appPath2, "Contents", "Info.plist")
+      path12.join(appPath2, "Contents", "Info.plist")
     );
     const executable2 = plist.CFBundleExecutable;
     if (!executable2) throw new Error(`${appPath2} has no CFBundleExecutable`);
     const actual2 = await machOArch(
-      path11.join(appPath2, "Contents", "MacOS", executable2)
+      path12.join(appPath2, "Contents", "MacOS", executable2)
     );
     if (actual2 !== arch) {
       throw new Error(`mac.apps.${arch} is ${appPath2}, but it's ${actual2}`);
@@ -30141,7 +30456,7 @@ async function inspect(config3, platform, arch, appPath2) {
   );
   if (missing) throw new Error(missing);
   const actual = await (platform === "windows" ? peArch : elfArch)(
-    path11.join(appPath2, executable)
+    path12.join(appPath2, executable)
   );
   if (actual !== arch) {
     throw new Error(
@@ -30234,13 +30549,13 @@ var iconNames = {
   windows: "icon.ico"
 };
 async function macIconFile(app) {
-  const named = (await plistStrings(path11.join(app, "Contents", "Info.plist"))).CFBundleIconFile;
+  const named = (await plistStrings(path12.join(app, "Contents", "Info.plist"))).CFBundleIconFile;
   if (!named || named.includes("/") || named.startsWith(".")) return void 0;
-  const file3 = path11.join(
+  const file3 = path12.join(
     app,
     "Contents",
     "Resources",
-    path11.extname(named) ? named : `${named}.icns`
+    path12.extname(named) ? named : `${named}.icns`
   );
   const info = await lstat(file3).catch(() => null);
   return info?.isFile() && info.size <= MAX_ICON_SOURCE_BYTES ? file3 : void 0;
@@ -30248,7 +30563,7 @@ async function macIconFile(app) {
 function iconFor(loaded, platform) {
   const icon = platform === "mac" ? void 0 : loaded.config[platform]?.icon;
   if (!icon) return void 0;
-  const file3 = path11.resolve(loaded.configDir, icon);
+  const file3 = path12.resolve(loaded.configDir, icon);
   if (!statSync2(file3, { throwIfNoEntry: false })?.isFile()) {
     throw new Error(
       `${platform}.icon is ${icon}, but there's no such file (${file3}): ToDesktop's builders need it to brand the app`
@@ -30257,12 +30572,12 @@ function iconFor(loaded, platform) {
   return file3;
 }
 async function preparedTar(loaded, app, version3, work, icon) {
-  const name = app.platform === "mac" ? path11.basename(app.path) : "app";
-  const staging = path11.join(work, `${app.platform}-${app.arch}`);
-  const copy = path11.join(staging, name);
+  const name = app.platform === "mac" ? path12.basename(app.path) : "app";
+  const staging = path12.join(work, `${app.platform}-${app.arch}`);
+  const copy = path12.join(staging, name);
   await cp(app.path, copy, { recursive: true, verbatimSymlinks: true });
   let iconName = icon && app.platform !== "mac" ? iconNames[app.platform] : void 0;
-  if (icon && iconName) await copyFile4(icon, path11.join(staging, iconName));
+  if (icon && iconName) await copyFile4(icon, path12.join(staging, iconName));
   if (app.platform === "mac") await embedProvisioningProfiles(loaded, copy);
   await stageFileTypeIcons(loaded.config, loaded.configDir, app.platform, copy);
   const hook = loaded.hooks.prepareApp;
@@ -30286,12 +30601,12 @@ async function preparedTar(loaded, app, version3, work, icon) {
     const macIcon = await macIconFile(copy);
     if (macIcon) {
       iconName = iconNames.mac;
-      await copyFile4(macIcon, path11.join(staging, iconNames.mac));
+      await copyFile4(macIcon, path12.join(staging, iconNames.mac));
     }
   }
   const tar = `${staging}.tar`;
   const macTar = process8.platform === "darwin" ? ["--no-mac-metadata"] : [];
-  const stagingName = path11.basename(staging);
+  const stagingName = path12.basename(staging);
   await run2(
     "tar",
     [
@@ -30356,8 +30671,53 @@ function uploadsLine(status2) {
   const started = Object.entries(build2?.platforms ?? {}).filter(([, state]) => state !== "uploading").map(([platform]) => platform);
   return build2 && started.length > 0 ? `${waiting}. Build ${build2.buildNumber} (${build2.buildId}) has started ${started.join(" and ")}` : waiting;
 }
+async function checkUpdaters(found, configDir) {
+  const updaters = /* @__PURE__ */ new Map();
+  for (const app of found) {
+    const updater = await bundledUpdater({
+      app: app.path,
+      arch: app.arch,
+      ...app.builtFrom ? { builtFrom: app.builtFrom } : {},
+      configDir,
+      platform: app.platform
+    });
+    if (updater) updaters.set(app, updater);
+  }
+  const report2 = updaterReport(
+    found.map((app) => {
+      const updater = updaters.get(app);
+      return {
+        arch: app.arch,
+        platform: app.platform,
+        ...updater ? { updater } : {}
+      };
+    })
+  );
+  for (const line2 of report2.found) console.info(`  ${line2}`);
+  const onGitHub = process8.env.GITHUB_ACTIONS === "true";
+  for (const warning of report2.warnings) {
+    console.warn(
+      onGitHub ? annotation("warning", "ToDesktop: this app\u2019s updater is old", warning) : `Warning: ${warning}`
+    );
+  }
+  if (report2.refusals.length > 0) {
+    if (onGitHub) {
+      for (const refusal of report2.refusals) {
+        console.info(
+          annotation(
+            "error",
+            "ToDesktop: this app\u2019s updater is too old",
+            refusal
+          )
+        );
+      }
+    }
+    throw new Error(`Not uploaded. ${report2.refusals.join("\n")}`);
+  }
+  return updaters;
+}
 async function upload(options) {
-  const file3 = path11.resolve(options.configFile);
+  const file3 = path12.resolve(options.configFile);
   const loadedByPlatform = Object.fromEntries(
     await Promise.all(
       platforms.map(
@@ -30378,7 +30738,7 @@ async function upload(options) {
   const json2 = configJson(config3);
   const unbuildable = ciConfigProblem(config3);
   if (unbuildable) throw new Error(unbuildable);
-  const work = await mkdtemp2(path11.join(tmpdir2(), "todesktop-upload-"));
+  const work = await mkdtemp2(path12.join(tmpdir2(), "todesktop-upload-"));
   try {
     const expected = [];
     const found = [];
@@ -30392,12 +30752,16 @@ async function upload(options) {
       );
       for (const [arch, appPath2] of Object.entries(apps)) {
         expected.push(pieceKey(platform, arch));
-        if (!existsSync8(appPath2)) continue;
+        if (!existsSync9(appPath2)) continue;
         if (loadedHere.assemble[platform]) {
-          const appDir = path11.join(work, "assembled", `${platform}-${arch}`);
+          const appDir = path12.join(work, "assembled", `${platform}-${arch}`);
           if (await assembleApp(loadedHere, platform, arch, appPath2, appDir)) {
             console.info(`  ${platform}/${arch}: made from ${appPath2}`);
-            found.push(await inspect(config3, platform, arch, appDir));
+            found.push({
+              // oxlint-disable-next-line no-await-in-loop
+              ...await inspect(config3, platform, arch, appDir),
+              builtFrom: appPath2
+            });
           }
         } else {
           found.push(await inspect(config3, platform, arch, appPath2));
@@ -30426,6 +30790,7 @@ async function upload(options) {
       `${config3.appId} ${version3}${options.test ? " (a test build: smoke-tested, never released)" : ""}: ${found.map((app) => `${app.platform}/${app.arch}`).join(", ")} here, of ${expected.join(", ")}`
     );
     if (options.dryRun) printSources(loaded);
+    const updaters = await checkUpdaters(found, loaded.configDir);
     const auth = options.dryRun ? void 0 : await uploadToken(options.url, config3.appId, options.dashboard);
     if (auth) {
       console.info(`  CI run ${auth.group}`);
@@ -30445,9 +30810,11 @@ async function upload(options) {
         work,
         icons.get(app.platform)
       );
+      const updater = updaters.get(app);
       const manifest = {
         arch: app.arch,
         ...app.bundleId ? { bundleId: app.bundleId } : {},
+        cli: cliVersion,
         config: config3,
         configSha256: createHash("sha256").update(json2).digest("hex"),
         // The config holds the entitlements' paths; builders get the plists.
@@ -30459,6 +30826,7 @@ async function upload(options) {
         sha256: tar.sha256,
         size: tar.size,
         ...options.test ? { test: true } : {},
+        ...updater ? { updater } : {},
         version: version3
       };
       if (!auth) {
@@ -30500,8 +30868,8 @@ async function upload(options) {
 }
 
 // src/agent/clients.ts
-import { existsSync as existsSync9 } from "node:fs";
-import { readFile as readFile11 } from "node:fs/promises";
+import { existsSync as existsSync10 } from "node:fs";
+import { readFile as readFile12 } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 var clientSources = {
   dart: [
@@ -30562,7 +30930,7 @@ function clientsDir() {
   return [
     new URL("clients/", import.meta.url),
     new URL("../../../updater/clients/", import.meta.url)
-  ].map((url2) => fileURLToPath(url2)).find((dir) => existsSync9(dir));
+  ].map((url2) => fileURLToPath(url2)).find((dir) => existsSync10(dir));
 }
 function withoutTests(manifest) {
   return manifest.replace(/,\s*\.testTarget\([\s\S]*?\n\s*\)(?=,?\s*\n\s*\])/, "").replace(
@@ -30574,15 +30942,15 @@ async function clientFiles(kind) {
   const dir = clientsDir();
   if (!dir) return [];
   const files = await Promise.all(
-    clientSources[kind].map(async ({ from, language, path: path14 }) => {
-      const content = await readFile11(`${dir}${from}`, "utf8").catch(
+    clientSources[kind].map(async ({ from, language, path: path15 }) => {
+      const content = await readFile12(`${dir}${from}`, "utf8").catch(
         () => void 0
       );
       if (content === void 0) return void 0;
       return {
         content: from.endsWith("Package.swift") ? withoutTests(content) : content,
         language,
-        path: path14
+        path: path15
       };
     })
   );
@@ -30698,8 +31066,8 @@ function sortSnippets(snippets) {
 }
 var trustDescription = "Only runs from this repository can upload builds, signed in with GitHub\u2019s own token. No secrets to store.";
 async function planOf(values, { withoutApp = false } = {}) {
-  const dir = path12.resolve(values.dir ?? ".");
-  if (!existsSync10(dir)) {
+  const dir = path13.resolve(values.dir ?? ".");
+  if (!existsSync11(dir)) {
     throw new CliError("no-dir", `${dir} doesn't exist.`, {
       exit: exitCodes.usage
     });
@@ -30739,8 +31107,8 @@ async function planOf(values, { withoutApp = false } = {}) {
   const recipe = recipeOf(framework.id);
   const id = appId ?? "your-app-id";
   const name = app.name ?? appId ?? "Your App";
-  const root = detection.appDir ? path12.resolve(dir, ...detection.appDir.split("/").map(() => "..")) : dir;
-  const configApps = framework.id === "other" && detection.config ? await configAppsOf(path12.join(dir, detection.config)) : void 0;
+  const root = detection.appDir ? path13.resolve(dir, ...detection.appDir.split("/").map(() => "..")) : dir;
+  const configApps = framework.id === "other" && detection.config ? await configAppsOf(path13.join(dir, detection.config)) : void 0;
   const ships = framework.id === "electron-builder" ? detection.electronBuilder : void 0;
   const recipeApp = {
     ...configApps ? { configApps } : {},
@@ -30805,7 +31173,7 @@ async function planOf(values, { withoutApp = false } = {}) {
   const configNotes = [];
   if (detection.config) {
     configNotes.push(
-      legacyConfigFileNames.includes(detection.config) ? `${detection.config} is here already, under the old name: rename it to todesktop.config${path12.extname(detection.config)}.` : `${detection.config} is here already: compare it with this one. integrate --write leaves it as it is.`
+      legacyConfigFileNames.includes(detection.config) ? `${detection.config} is here already, under the old name: rename it to todesktop.config${path13.extname(detection.config)}.` : `${detection.config} is here already: compare it with this one. integrate --write leaves it as it is.`
     );
   }
   if (detection.v1Config && !detection.config) {
@@ -30856,13 +31224,13 @@ async function planOf(values, { withoutApp = false } = {}) {
   if (client && !detection.updater) {
     const files = await clientFiles(client);
     const project = client === "dotnet" ? detection.native?.project ?? detection.project : detection.native?.project;
-    const folder = (client === "dotnet" || client === "dart") && project ? path12.posix.dirname(project) : ".";
+    const folder = (client === "dotnet" || client === "dart") && project ? path13.posix.dirname(project) : ".";
     updates.files.push(
       ...files.map(({ content, language, path: file3 }) => ({
         client: true,
         content,
         language,
-        path: path12.posix.join(folder, file3)
+        path: path13.posix.join(folder, file3)
       }))
     );
     updateNotes.push(clientNote(client, files.length > 0));
@@ -31077,7 +31445,7 @@ async function planOf(values, { withoutApp = false } = {}) {
 }
 async function uploadingWorkflow(root, workflows, appDir) {
   for (const workflow of workflows) {
-    const text3 = await readFile12(path12.join(root, workflow), "utf8").catch(
+    const text3 = await readFile13(path13.join(root, workflow), "utf8").catch(
       () => ""
     );
     const uploads = /ToDesktop\/upload-action@|todesktop upload\b/.test(text3);
@@ -31150,7 +31518,7 @@ async function configAppsOf(file3) {
   try {
     const platforms3 = ["mac", "windows", "linux"];
     const loaded = await Promise.all(
-      platforms3.map((platform) => loadConfig(path12.resolve(file3), { platform }))
+      platforms3.map((platform) => loadConfig(path13.resolve(file3), { platform }))
     );
     const apps = Object.fromEntries(
       platforms3.map((platform, index) => [
@@ -31171,22 +31539,22 @@ async function writeFiles(appDir, files, {
   const written = [];
   for (const file3 of files) {
     const dir = file3.path.startsWith(".github/") ? root : appDir;
-    const target = path12.join(dir, file3.path);
+    const target = path13.join(dir, file3.path);
     if (file3.path === workflowPath && uploading) {
       written.push({ action: "exists", path: uploading });
       continue;
     }
-    const taken = existsSync10(target) || file3.path === "todesktop.config.ts" && configExists;
+    const taken = existsSync11(target) || file3.path === "todesktop.config.ts" && configExists;
     if (taken && file3.path === workflowPath) {
-      const beside = path12.join(
-        path12.dirname(file3.path),
+      const beside = path13.join(
+        path13.dirname(file3.path),
         "release.todesktop.yml"
       );
-      if (existsSync10(path12.join(dir, beside))) {
+      if (existsSync11(path13.join(dir, beside))) {
         written.push({ action: "exists", path: beside });
         continue;
       }
-      await writeFile3(path12.join(dir, beside), file3.content, { flag: "wx" });
+      await writeFile3(path13.join(dir, beside), file3.content, { flag: "wx" });
       written.push({ action: "created", beside, path: file3.path });
       continue;
     }
@@ -31194,7 +31562,7 @@ async function writeFiles(appDir, files, {
       written.push({ action: "exists", path: file3.path });
       continue;
     }
-    await mkdir5(path12.dirname(target), { recursive: true });
+    await mkdir5(path13.dirname(target), { recursive: true });
     await writeFile3(target, file3.content, { flag: "wx" });
     written.push({ action: "created", path: file3.path });
   }
@@ -31286,12 +31654,12 @@ var integrate = {
     const left = steps.filter((each) => !each.done);
     let written;
     if (values.write) {
-      const config3 = plan.detection.config ? await readFile12(
-        path12.join(plan.dir, plan.detection.config),
+      const config3 = plan.detection.config ? await readFile13(
+        path13.join(plan.dir, plan.detection.config),
         "utf8"
       ).catch(() => "") : "";
       const named = steps.filter((each) => each.done && each.key === "config").flatMap((each) => each.files).filter(
-        (file3) => file3.path !== "todesktop.config.ts" && config3.includes(`'${file3.path}'`) && !existsSync10(path12.join(plan.dir, file3.path))
+        (file3) => file3.path !== "todesktop.config.ts" && config3.includes(`'${file3.path}'`) && !existsSync11(path13.join(plan.dir, file3.path))
       );
       written = await writeFiles(
         plan.dir,
@@ -31466,8 +31834,8 @@ async function appChecks(loaded, unchecked) {
     }
     for (const [arch, appPath2] of Object.entries(apps2)) {
       const name = `${platform}/${arch}`;
-      const shown2 = path12.relative(process9.cwd(), appPath2) || ".";
-      if (!existsSync10(appPath2)) {
+      const shown2 = path13.relative(process9.cwd(), appPath2) || ".";
+      if (!existsSync11(appPath2)) {
         const why = whyUnbuilt(platform, arch, shown2);
         unchecked.push({ arch, path: shown2, platform, why });
         checks.push({
@@ -31512,10 +31880,10 @@ async function appChecks(loaded, unchecked) {
   return checks;
 }
 async function assembledCheck(loaded, platform, arch, source, name) {
-  const shown2 = path12.relative(process9.cwd(), source) || ".";
-  const scratch = await mkdtemp3(path12.join(tmpdir3(), "todesktop-check-"));
+  const shown2 = path13.relative(process9.cwd(), source) || ".";
+  const scratch = await mkdtemp3(path13.join(tmpdir3(), "todesktop-check-"));
   try {
-    const appDir = path12.join(scratch, "app");
+    const appDir = path13.join(scratch, "app");
     if (!await assembleApp(loaded, platform, arch, source, appDir)) {
       return {
         detail: `${shown2}: no ${platform} build in it on this machine (skipped)`,
@@ -31582,10 +31950,10 @@ var configCheck = {
   async run({ values }) {
     const dir = values.dir ?? ".";
     const file3 = values.config ?? findConfigFile(dir);
-    if (!file3 || !existsSync10(file3)) {
+    if (!file3 || !existsSync11(file3)) {
       throw new CliError(
         "no-config",
-        `No todesktop.config.ts ${file3 ? `at ${file3}` : `in ${path12.resolve(dir)}`}.`,
+        `No todesktop.config.ts ${file3 ? `at ${file3}` : `in ${path13.resolve(dir)}`}.`,
         {
           exit: exitCodes.usage,
           fix: [
@@ -31606,7 +31974,7 @@ var configCheck = {
           platforms2.map(
             async (platform) => [
               platform,
-              await loadConfig(path12.resolve(file3), { platform })
+              await loadConfig(path13.resolve(file3), { platform })
             ]
           )
         )
@@ -31688,50 +32056,6 @@ import process11 from "node:process";
 
 // src/pullRequestComment.ts
 import process10 from "node:process";
-
-// src/workflowCommands.ts
-import { randomBytes } from "node:crypto";
-function plain(text3) {
-  return text3.replaceAll(/\r\n?|[\u0085\u2028\u2029]/g, "\n").replaceAll(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "");
-}
-function line(text3) {
-  return plain(text3).replaceAll(/[\n\t]+/g, " ").replaceAll("##[", "# #[").replace(/^\s*::/, ": :").trim();
-}
-var blockToken = () => randomBytes(16).toString("hex");
-function block(text3, token = blockToken()) {
-  return `::stop-commands::${token}
-${plain(text3)}
-::${token}::`;
-}
-var escapeData = (text3) => plain(text3).replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
-var escapeProperty = (text3) => escapeData(text3).replaceAll(":", "%3A").replaceAll(",", "%2C");
-function annotation(kind, title, message) {
-  return `::${kind} title=${escapeProperty(title)}::${escapeData(message)}`;
-}
-function fenced(text3) {
-  const body = plain(text3);
-  const longest = Math.max(
-    0,
-    ...(body.match(/`+/g) ?? []).map((run4) => run4.length)
-  );
-  const fence2 = "`".repeat(Math.max(3, longest + 1));
-  return `${fence2}text
-${body}
-${fence2}`;
-}
-function codeSpan(text3) {
-  const body = line(text3).replaceAll("|", "\\|");
-  if (!body) return "";
-  const longest = Math.max(
-    0,
-    ...(body.match(/`+/g) ?? []).map((run4) => run4.length)
-  );
-  const fence2 = "`".repeat(longest + 1);
-  const pad = body.startsWith("`") || body.endsWith("`") ? " " : "";
-  return `${fence2}${pad}${body}${pad}${fence2}`;
-}
-
-// src/pullRequestComment.ts
 function runPlace(env = process10.env) {
   const repository = env.GITHUB_REPOSITORY ?? "";
   const sha = env.GITHUB_SHA ?? "";
@@ -31819,10 +32143,10 @@ async function refusalOf2(response) {
   const said = await response.json().catch(() => null);
   return typeof said?.message === "string" ? `: ${line(said.message).slice(0, 200)}` : "";
 }
-async function github(place, token, doing, method, path14, body) {
+async function github(place, token, doing, method, path15, body) {
   let response;
   try {
-    response = await fetch(`${place.api}${path14}`, {
+    response = await fetch(`${place.api}${path15}`, {
       ...body === void 0 ? {} : { body: JSON.stringify(body) },
       headers: {
         "accept": "application/vnd.github+json",
@@ -32378,9 +32702,9 @@ ${logText(told)}`);
 
 // src/tauriBridge.ts
 import { execFile as execFile4 } from "node:child_process";
-import { existsSync as existsSync11 } from "node:fs";
-import { mkdir as mkdir6, readdir as readdir6, readFile as readFile13, writeFile as writeFile4 } from "node:fs/promises";
-import path13 from "node:path";
+import { existsSync as existsSync12 } from "node:fs";
+import { mkdir as mkdir6, readdir as readdir7, readFile as readFile14, writeFile as writeFile4 } from "node:fs/promises";
+import path14 from "node:path";
 import process12 from "node:process";
 import { promisify as promisify3 } from "node:util";
 var run3 = promisify3(execFile4);
@@ -32406,7 +32730,7 @@ async function tauriSign(file3, keyFile) {
     process12.env.TAURI_SIGNING_PRIVATE_KEY_PASSWORD ?? "",
     file3
   ]);
-  return (await readFile13(`${file3}.sig`, "utf8")).trim();
+  return (await readFile14(`${file3}.sig`, "utf8")).trim();
 }
 async function tauriBridge(options) {
   await mkdir6(options.out, { recursive: true });
@@ -32414,30 +32738,30 @@ async function tauriBridge(options) {
   if (!response.ok) {
     throw new Error(`${options.from}: ${response.status}`);
   }
-  const zip = path13.join(options.out, "build.zip");
+  const zip = path14.join(options.out, "build.zip");
   await writeFile4(zip, new Uint8Array(await response.arrayBuffer()));
-  const unpacked = path13.join(options.out, "unpacked");
+  const unpacked = path14.join(options.out, "unpacked");
   await run3("ditto", ["-x", "-k", zip, unpacked]);
-  const appName = (await readdir6(unpacked)).find(
+  const appName = (await readdir7(unpacked)).find(
     (name2) => name2.endsWith(".app")
   );
   if (!appName) throw new Error(`${options.from} holds no .app`);
-  const app = path13.join(unpacked, appName);
-  const plist = await plistStrings(path13.join(app, "Contents", "Info.plist"));
+  const app = path14.join(unpacked, appName);
+  const plist = await plistStrings(path14.join(app, "Contents", "Info.plist"));
   const version3 = plist.CFBundleShortVersionString;
   const executable = plist.CFBundleExecutable;
   if (!version3 || !executable) {
     throw new Error(`${appName}'s Info.plist lacks a version or executable`);
   }
-  if (!existsSync11(path13.join(app, "Contents", "Resources", "todesktop-build.json"))) {
+  if (!existsSync12(path14.join(app, "Contents", "Resources", "todesktop-build.json"))) {
     throw new Error(
       `${appName} isn't a ToDesktop build (no todesktop-build.json)`
     );
   }
-  const arch = await machOArch(path13.join(app, "Contents", "MacOS", executable));
+  const arch = await machOArch(path14.join(app, "Contents", "MacOS", executable));
   const base = appName.replace(/\.app$/, "").replaceAll(/[^\w.-]+/g, "-");
   const name = `${base}-${version3}-mac-${arch}.app.tar.gz`;
-  const tarball = path13.join(options.out, name);
+  const tarball = path14.join(options.out, name);
   await run3(
     "tar",
     ["--no-mac-metadata", "-czf", tarball, "-C", unpacked, appName],
@@ -32458,7 +32782,7 @@ async function tauriBridge(options) {
     pub_date: (/* @__PURE__ */ new Date()).toISOString(),
     version: version3
   };
-  const latest = path13.join(options.out, "latest.json");
+  const latest = path14.join(options.out, "latest.json");
   await writeFile4(latest, `${JSON.stringify(manifest, null, 2)}
 `);
   process12.stdout.write(
