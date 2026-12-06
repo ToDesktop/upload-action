@@ -21996,7 +21996,7 @@ var linuxFormats = [
   "tar.gz",
   "appimage"
 ];
-var macFormats = ["dmg", "pkg"];
+var macFormats = ["dmg", "installer", "pkg"];
 var windowsFormats = ["exe", "msi", "msix", "msix-store"];
 var deprecatedWindowsFormats = { nsis: "exe" };
 var linuxPlatform = external_exports.strictObject({
@@ -22099,10 +22099,16 @@ var macPlatform = external_exports.strictObject({
    * Formats besides the zip, which is always built because the updater
    * installs it: `dmg` for people, `pkg` for IT teams (installs into
    * /Applications; signed with a Developer ID Installer identity when
-   * the build has one). All hold the same signed app. CI builds make
-   * all three on Linux (td-builder's mac/pkg.rs); a signed CI build
-   * needs the app's Developer ID Installer certificate for a pkg
-   * (contracts macSigning.ts). `v2-runner build` makes one on a Mac.
+   * the build has one) and `installer`, the web installer: a small
+   * universal app, signed with the app's Developer ID, that downloads
+   * and installs the app's latest release when it runs, so a copy
+   * downloaded long ago still installs today's build. The dmg and pkg
+   * hold the same signed app as the zip. CI builds make all of them on
+   * Linux (td-builder's mac/pkg.rs and mac/installer.rs); a signed CI
+   * build needs the app's Developer ID Installer certificate for a pkg
+   * (contracts macSigning.ts). `v2-runner build` makes the dmg and pkg
+   * on a Mac, not the installer. New apps' configs ask for `dmg` and
+   * `installer`.
    */
   formats: external_exports.array(external_exports.enum(macFormats)).default([])
 });
@@ -23807,7 +23813,7 @@ async function tauriPresetConfig(project, configDir) {
         )
       },
       entitlements: entitlements2 ? relative(path2.resolve(project.dir, entitlements2)) : void 0,
-      formats: ["dmg"]
+      formats: ["dmg", "installer"]
     }),
     maintainer: authors || asString2(sharedBundle.publisher),
     productName: productNameOf(project, project.shared),
@@ -24686,7 +24692,12 @@ var noRunReasons = {
   "unavailable": `Smoke tests aren't available for this app yet, ${NOTHING_SHOWS}. ToDesktop turns them on for an account: ask ToDesktop for them, then push again.`
 };
 var pieceKey = (platform, arch) => `${platform}/${arch}`;
-var ciMacFormats = ["dmg", "pkg", "zip"];
+var ciMacFormats = [
+  "dmg",
+  "installer",
+  "pkg",
+  "zip"
+];
 function requestedMacFormats(config3) {
   const formats = config3?.mac?.formats;
   return Array.isArray(formats) ? formats.filter((format) => typeof format === "string") : [];
@@ -25724,6 +25735,11 @@ function fitWorkflow(app, workflow) {
   }
   return text3;
 }
+var macFormats2 = (app) => [
+  "dmg",
+  ...app.macWebInstaller === false ? [] : ["installer"],
+  ...app.macPkg ? ["pkg"] : []
+];
 var builds = (app, platform) => !app.platforms || app.platforms.includes(platform);
 var shellArg = (value) => /^[\w.-]+$/.test(value) ? value : shellWord(value);
 var linuxExecutableArg = (app) => app.setLinuxExecutable && app.linuxExecutable && builds(app, "linux") ? ` -c.linux.executableName=${shellArg(app.linuxExecutable)}` : "";
@@ -25780,9 +25796,8 @@ function electronBuilderPlatforms(app) {
     apps: { ${macApps} },
     entitlements: ${str(app.entitlementsFile ?? "entitlements.plist")},${app.macPkg ? `
     // v1 built a pkg for IT teams: signed with your Developer ID Installer
-    // certificate (Account \u203A Signing).
-    formats: ['dmg', 'pkg'],` : `
-    formats: ['dmg'],`}
+    // certificate (Account \u203A Signing).` : ""}
+    formats: [${macFormats2(app).map(str).join(", ")}],
   },`
     ] : [],
     ...builds(app, "windows") ? [
@@ -25835,9 +25850,9 @@ function presetConfig(app) {
     ],
     ...app.macPkg ? [
       `    // v1 built a pkg for IT teams: signed with your Developer ID Installer`,
-      `    // certificate (Account \u203A Signing).`,
-      `    formats: ['dmg', 'pkg'],`
-    ] : [`    formats: ['dmg'],`]
+      `    // certificate (Account \u203A Signing).`
+    ] : [],
+    `    formats: [${macFormats2(app).map(str).join(", ")}],`
   ] : [];
   const windows = builds(app, "windows") ? [
     ...app.migrateFromAppId ? [
@@ -25970,7 +25985,7 @@ function otherPlatforms(app) {
     // Your unsigned .app, relative to this file: ToDesktop signs it.${arches.includes("universal") ? `
     // One universal app (arm64 and x64 in one); or per-arch apps instead.` : ""}
     ${apps("mac", arches)}
-    formats: ['dmg'],
+    formats: ['dmg', 'installer'],
   },`,
     windows: (arches) => `  windows: {
     ${apps("windows", arches)}
@@ -26394,7 +26409,7 @@ ${uploadStep(app, edgeUrl)}${reportJob(app, edgeUrl)}`,
   mac: {
     apps: { arm64: ${str(`out/${app.name}-darwin-arm64/${app.name}.app`)} },
     entitlements: 'entitlements.plist',
-    formats: ['dmg'],
+    formats: ['dmg', 'installer'],
   },
   windows: {
     apps: { x64: ${str(`out/${app.name}-win32-x64`)} },
@@ -26457,7 +26472,7 @@ ${uploadStep(app, edgeUrl)}${reportJob(app, edgeUrl)}`,
   mac: {
     apps: { arm64: ${str(`dist/${app.name}-darwin-arm64/${app.name}.app`)} },
     entitlements: 'entitlements.plist',
-    formats: ['dmg'],
+    formats: ['dmg', 'installer'],
   },
   windows: {
     apps: { x64: ${str(`dist/${app.name}-win32-x64`)} },
@@ -26508,7 +26523,7 @@ ${uploadStep(app, edgeUrl)}${reportJob(app, edgeUrl)}`,
           `  mac: {
     // Your unsigned .app, relative to this file: ToDesktop signs it.
     apps: { arm64: ${str(`dist/mac-arm64/${app.name}.app`)} },
-    formats: ['dmg'],
+    formats: ['dmg', 'installer'],
   },
   windows: {
     apps: { x64: 'dist/windows-x64' },
@@ -26699,7 +26714,7 @@ export default defineConfig({
   mac: {
     // What xcodebuild makes in step 4, unsigned: ToDesktop signs it.
     apps: { universal: ${str(`build/Build/Products/Release/${app.name}.app`)} },
-    formats: ['dmg'],
+    formats: ['dmg', 'installer'],
     // Your app target's entitlements, as Xcode has them:
     // entitlements: 'YourApp/YourApp.entitlements',
     // Extensions, XPC services and login items with their own:
@@ -30334,7 +30349,7 @@ function updaterReport(apps, now = Date.now(), floor = updaterFloor) {
 // package.json
 var package_default = {
   name: "@todesktop/v2",
-  version: "0.5.0",
+  version: "0.6.0",
   description: "ToDesktop v2's todesktop command: set an app up from its repository, follow its builds, and upload from CI (`todesktop upload`, also the ToDesktop/upload-action GitHub action). Answers in JSON for coding agents",
   private: true,
   type: "module",
