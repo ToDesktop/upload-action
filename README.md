@@ -1,12 +1,13 @@
-# ToDesktop upload
+# ToDesktop Upload Action
 
-Uploads the apps a GitHub Actions job built to ToDesktop, which signs,
-notarizes, packages, smoke tests and releases them. Each job of a workflow run
-adds to one build, so a job per platform or per arch works.
+Uploads prebuilt desktop apps from GitHub Actions to ToDesktop for code signing,
+notarization, packaging, smoke testing, and release. Every job in a workflow run
+contributes to the same build, so matrix and per-platform jobs work out of the
+box.
 
 ```yaml
 permissions:
-  id-token: write # lets ToDesktop check the job is yours
+  id-token: write # lets ToDesktop verify this job's identity
   contents: read
 
 jobs:
@@ -14,35 +15,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - run: ./build.sh # your build, unsigned: ToDesktop signs
+      - run: ./build.sh # your unsigned build; ToDesktop signs it
       - uses: ToDesktop/upload-action@v1
         with:
-          # A tag (v1.2.3) names the version; other runs use todesktop.config.ts's.
+          # Use the tag name (e.g. v1.2.3) as the version; other runs fall back to todesktop.config.ts.
           version: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
 ```
 
 The action reads `todesktop.config.ts` (or `todesktop.config.json`) from the
-working directory, checks each app it lists that is on this runner, runs the
-config's `prepareApp` hook on a copy, and uploads it. It authenticates with the
-job's GitHub OIDC token, so there are no secrets to add: connect the repository
-to your app in the ToDesktop dashboard and allow the branches or tags that
-release.
+working directory, validates each configured app present on the runner, runs the
+`prepareApp` hook on a copy, and uploads it. Authentication uses GitHub OIDC, so
+no secrets are required—just connect your repository in the ToDesktop dashboard
+and trust the branches or tags allowed to upload.
 
-## Waiting for the result
+## Waiting for build results
 
-The upload ends when the apps are in: ToDesktop signs, packages and smoke-tests
-the build afterwards. To have the workflow run itself say how that went, add a
-last job that waits. It uploads nothing and needs no checkout, only the job's
-own identity:
+By default, the upload step finishes as soon as the apps are uploaded while
+ToDesktop signs, packages, and smoke-tests the build asynchronously. To report
+the final result directly in the workflow run, add a final job with
+`wait: only`. It uploads nothing, needs no checkout, and authenticates with the
+job's OIDC token:
 
 ```yaml
-report: # waits for ToDesktop's result of a test build, and fails with the reason
-  needs: release # every job that uploads
+report: # waits for the test build result and fails with the reason if it does not pass
+  needs: release # all jobs that upload
   if: ${{ github.ref == 'refs/heads/todesktop-test' }}
   runs-on: ubuntu-latest
   permissions:
     id-token: write
-    pull-requests: write # lets this job write the result on the pull request
+    pull-requests: write # allows posting the result as a pull request comment
   steps:
     - uses: ToDesktop/upload-action@v1
       with:
@@ -50,43 +51,42 @@ report: # waits for ToDesktop's result of a test build, and fails with the reaso
         app: your-app-id
 ```
 
-The `if` keeps it to test builds (`test: true`), here the pushes to the
-`todesktop-test` branch. Without it the job waits for every run's build.
+The `if` condition limits reporting to test builds (`test: true`) pushed to
+`todesktop-test`. Remove it to wait on every workflow run.
 
-The job prints a line when something changes (uploads, each platform's build,
-each smoke-test machine), then the result, which is also the job's summary:
+The job logs status updates as they change (uploads, platform builds, smoke test
+machines) and writes the final result to the job log and summary:
 
-| Result                                         | The job                                       |
-| ---------------------------------------------- | --------------------------------------------- |
-| The build passed its smoke test                | passes                                        |
-| The build failed, or its smoke test did        | fails, with the reason as an error on the run |
-| It was built, and no smoke test tested it      | passes, with a warning that says why          |
-| No result after `wait-timeout` minutes         | fails; not a verdict, re-run the job to wait  |
-| ToDesktop can't say (a server without results) | passes, with a warning                        |
+| Result                                   | Job outcome                                          |
+| ---------------------------------------- | ---------------------------------------------------- |
+| Build passed its smoke test              | Passes                                               |
+| Build or smoke test failed               | Fails with the error annotated on the run            |
+| Built, but no smoke test ran             | Passes with a warning explaining why                 |
+| Timed out after `wait-timeout` minutes   | Fails; build is still running (re-run job to resume) |
+| Server does not support result reporting | Passes with a warning                                |
 
-Anyone who can read the run can read the result, so a coding agent with access
-to the repository needs no ToDesktop sign-in to learn why a test build failed.
+Anyone who can read the workflow run can see the result—so coding agents with
+repository access don't need a ToDesktop sign-in to diagnose a failed test
+build.
 
-A failed smoke test's report has what the test machine saw: the step that
-failed, whose code was running, and the end of the app's output. That output is
-your app's own, and a public repository's logs are public, so by default it is
-printed only when the repository is private (`details`).
+A failed smoke test report includes the failing step, which version was running,
+and the tail of the app's output. Because public repository logs are public, app
+output is printed by default only in private repositories (controlled by
+`details`).
 
-`wait: true` does the same at the end of an upload step, in a workflow whose one
-job uploads everything.
+If your workflow uploads everything from a single job, you can use `wait: true`
+on the upload step instead of adding a separate job.
 
-### The result on the pull request
+### Pull request comments
 
-When the result is final, the job also writes it as a comment on the open pull
-request whose head is the run's commit: whether the build passed, failed or
-wasn't smoke-tested, each test machine's journeys, the reason for a failure, and
-links to the build in ToDesktop and to the workflow run. There is one comment
-per app, and later runs update it instead of adding more. A run whose commit is
-no open pull request's head (a test branch that is ahead of the pull request's,
-say) writes none.
+When a build reaches a final state, the job also posts a summary comment on any
+open pull request whose head commit matches the workflow run. The comment shows
+the build status, a per-machine smoke test table, failure details, and links to
+the build in ToDesktop and the workflow log. Each app maintains a single comment
+that is updated automatically on subsequent runs. Runs whose commit is not the
+head of an open pull request do not post a comment.
 
-The comment is written with the job's own token (`github-token`), so the job
-needs one more permission:
+Posting comments uses the job's GitHub token (`github-token`), which requires:
 
 ```yaml
 permissions:
@@ -94,30 +94,30 @@ permissions:
   pull-requests: write
 ```
 
-The comment never changes how the job ends. Without the permission, with no open
-pull request for the commit, or for a pull request from a fork, the log has one
-line saying why there is no comment, and the job passes or fails on the build's
-result as before. A wait that runs out of time writes no comment.
-`comment: false` turns it off.
+Comment failures never affect the job's exit code. If the permission is missing,
+no open pull request matches the commit, or the pull request comes from a fork,
+the action logs a single line explaining why the comment was skipped. Timed-out
+waits never post a comment. Set `comment: false` to disable pull request
+comments.
 
-What your app said (a failure's message, the end of its output) is shown only
-inside code blocks, where GitHub notifies nobody and links nothing, and the end
-of its output is there only when the log has it (`details`).
+App-generated text (failure messages and app output) is always wrapped in code
+blocks so GitHub does not trigger `@mentions`, render HTML, or auto-link URLs.
+App output is included only when `details` allows it in the log.
 
 ## Inputs
 
-| Input          | Default                                | What                                                                                                                                                        |
-| -------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `version`      | the config's, or the Mac app's         | The version to release; a leading `v` is dropped.                                                                                                           |
-| `test`         | `false`                                | `true` makes a test build: built, signed and smoke-tested, never released. Every job of the run passes the same value. Without a version it's `0.0.0-test`. |
-| `config`       | `todesktop.config.ts` in the directory | Path to the config file.                                                                                                                                    |
-| `wait`         | `false`                                | `true` uploads, then waits for the build's result. `only` uploads nothing and waits for the result of this workflow run's build.                            |
-| `wait-timeout` | `90`                                   | Minutes to wait. Running out fails the job without a verdict; re-running it waits again.                                                                    |
-| `app`          | read from the config                   | The app's ID, for `wait: only` in a job with no checkout.                                                                                                   |
-| `details`      | `auto`                                 | Whether a failed smoke test prints the end of the app's output: `auto` (only in a private repository), `true` or `false`.                                   |
-| `comment`      | `true`                                 | With `wait`: `false` stops the job writing the result as a comment on the commit's open pull request. Needs `pull-requests: write`.                         |
-| `github-token` | the job's token (`github.token`)       | The token that writes the comment. Used for nothing else, and not at all without `wait`.                                                                    |
-| `url`          | `https://updates.todesktop.com`        | Where to upload. Leave it unset unless ToDesktop gives you another URL.                                                                                     |
+| Input          | Default                              | Description                                                                                                                                      |
+| -------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `version`      | config value, or macOS app version   | Release version; a leading `v` is stripped automatically.                                                                                        |
+| `test`         | `false`                              | Set to `true` for a test build (built, signed, and smoke-tested, never released). Must match across all jobs in a run. Defaults to `0.0.0-test`. |
+| `config`       | `todesktop.config.ts` in working dir | Path to the config file.                                                                                                                         |
+| `wait`         | `false`                              | `true` uploads then waits for the build result. `only` skips uploading and waits for this workflow run's build result.                           |
+| `wait-timeout` | `90`                                 | Maximum minutes to wait. Timing out fails the job while the build continues; re-run the job to resume waiting.                                   |
+| `app`          | read from config                     | App ID, used with `wait: only` in jobs without a checkout.                                                                                       |
+| `details`      | `auto`                               | Whether to print failed app output: `auto` (private repos only), `true`, or `false`.                                                             |
+| `comment`      | `true`                               | When waiting, set to `false` to disable posting results as a pull request comment. Requires `pull-requests: write`.                              |
+| `github-token` | `${{ github.token }}`                | Token used to post pull request comments. Not used for anything else, and unused when `wait` is `false`.                                         |
+| `url`          | `https://updates.todesktop.com`      | Upload host URL. Leave unset unless instructed otherwise by ToDesktop.                                                                           |
 
-`v1` follows the latest 1.x release; pin a full tag (`v1.2.3`) or a commit SHA
-to stay on one.
+`@v1` tracks the latest 1.x release. Pin a specific tag (`v1.2.3`) or commit SHA
+if you prefer immutable versions.
