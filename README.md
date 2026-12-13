@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -38,7 +38,7 @@ job's OIDC token:
 
 ```yaml
 report: # waits for the test build result and fails with the reason if it does not pass
-  needs: release # all jobs that upload
+  needs: build # all jobs that upload
   if: ${{ github.ref == 'refs/heads/todesktop-test' }}
   runs-on: ubuntu-latest
   permissions:
