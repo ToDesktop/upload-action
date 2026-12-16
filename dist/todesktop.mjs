@@ -727,8 +727,8 @@ var require_parse = __commonJS({
     }
     function unicodeEscape() {
       let buffer2 = "";
-      let count = 4;
-      while (count-- > 0) {
+      let count2 = 4;
+      while (count2-- > 0) {
         const c2 = peek();
         if (!util.isHexDigit(c2)) {
           throw invalidChar(read());
@@ -1720,8 +1720,8 @@ var require_Node = __commonJS({
         };
         const res = toJS.toJS(this, "", ctx);
         if (typeof onAnchor === "function")
-          for (const { count, res: res2 } of ctx.anchors.values())
-            onAnchor(res2, count);
+          for (const { count: count2, res: res2 } of ctx.anchors.values())
+            onAnchor(res2, count2);
         return typeof reviver === "function" ? applyReviver.applyReviver(reviver, { "": res }, "", res) : res;
       }
     };
@@ -1829,13 +1829,13 @@ var require_Alias = __commonJS({
         const anchor = anchors2 && source && anchors2.get(source);
         return anchor ? anchor.count * anchor.aliasCount : 0;
       } else if (identity.isCollection(node)) {
-        let count = 0;
+        let count2 = 0;
         for (const item of node.items) {
           const c = getAliasCount(doc, item, anchors2);
-          if (c > count)
-            count = c;
+          if (c > count2)
+            count2 = c;
         }
-        return count;
+        return count2;
       } else if (identity.isPair(node)) {
         const kc = getAliasCount(doc, node.key, anchors2);
         const vc = getAliasCount(doc, node.value, anchors2);
@@ -4788,8 +4788,8 @@ var require_Document = __commonJS({
         };
         const res = toJS.toJS(this.contents, jsonArg ?? "", ctx);
         if (typeof onAnchor === "function")
-          for (const { count, res: res2 } of ctx.anchors.values())
-            onAnchor(res2, count);
+          for (const { count: count2, res: res2 } of ctx.anchors.values())
+            onAnchor(res2, count2);
         return typeof reviver === "function" ? applyReviver.applyReviver(reviver, { "": res }, "", res) : res;
       }
       /**
@@ -4866,12 +4866,12 @@ var require_errors = __commonJS({
         lineStr = prev + lineStr;
       }
       if (/[^ ]/.test(lineStr)) {
-        let count = 1;
+        let count2 = 1;
         const end = error46.linePos[1];
         if (end?.line === line2 && end.col > col) {
-          count = Math.max(1, Math.min(end.col - col, 80 - ci));
+          count2 = Math.max(1, Math.min(end.col - col, 80 - ci));
         }
-        const pointer = " ".repeat(ci) + "^".repeat(count);
+        const pointer = " ".repeat(ci) + "^".repeat(count2);
         error46.message += `:
 
 ${lineStr}
@@ -12776,8 +12776,8 @@ function az_default() {
 }
 
 // ../../node_modules/.pnpm/zod@4.1.12/node_modules/zod/v4/locales/be.js
-function getBelarusianPlural(count, one, few, many) {
-  const absCount = Math.abs(count);
+function getBelarusianPlural(count2, one, few, many) {
+  const absCount = Math.abs(count2);
   const lastDigit = absCount % 10;
   const lastTwoDigits = absCount % 100;
   if (lastTwoDigits >= 11 && lastTwoDigits <= 19) {
@@ -16695,8 +16695,8 @@ function pt_default() {
 }
 
 // ../../node_modules/.pnpm/zod@4.1.12/node_modules/zod/v4/locales/ru.js
-function getRussianPlural(count, one, few, many) {
-  const absCount = Math.abs(count);
+function getRussianPlural(count2, one, few, many) {
+  const absCount = Math.abs(count2);
   const lastDigit = absCount % 10;
   const lastTwoDigits = absCount % 100;
   if (lastTwoDigits >= 11 && lastTwoDigits <= 19) {
@@ -24975,6 +24975,10 @@ var topics = [
     "section": "ci",
     "summary": "Authorize GitHub Actions repositories and refs with secretless OIDC so only trusted workflows can upload builds.",
     "title": "Trusted workflows",
+    "commands": [
+      "trust show",
+      "trust set"
+    ],
     "errors": [
       "not-trusted"
     ],
@@ -25057,6 +25061,10 @@ var topics = [
     "section": "builds",
     "summary": "Inspect commit diffs, package size regressions, changed app files, and Linux ELF library and glibc requirements between two builds.",
     "title": "Compare builds",
+    "commands": [
+      "builds contents",
+      "builds compare"
+    ],
     "pages": [
       "build-compare"
     ],
@@ -25194,7 +25202,8 @@ var topics = [
     "summary": "How releasing a build signs its record, updates edge routing rules, sets a channel baseline, and supersedes older rollouts.",
     "title": "Releases and the baseline",
     "commands": [
-      "release"
+      "release",
+      "releases log"
     ],
     "pages": [
       "releases",
@@ -25280,6 +25289,11 @@ var topics = [
     "section": "releasing",
     "summary": "Create Stable and custom release channels, configure whether channels inherit from Stable, and let installs switch between them.",
     "title": "Channels",
+    "commands": [
+      "channels list",
+      "channels set",
+      "channels remove"
+    ],
     "pages": [
       "releases",
       "release-flow"
@@ -25359,7 +25373,8 @@ var topics = [
       "health-ready",
       "rollouts",
       "rollbacks",
-      "release-health"
+      "release-health",
+      "update-reporting"
     ]
   },
   {
@@ -25445,6 +25460,11 @@ var topics = [
     "section": "releasing",
     "summary": "Let teammates without release permission request that a ready build be released, and review or decline requests from the build page.",
     "title": "Release requests",
+    "commands": [
+      "requests open",
+      "requests withdraw",
+      "requests decline"
+    ],
     "pages": [
       "build"
     ],
@@ -25703,13 +25723,32 @@ var topics = [
     ]
   },
   {
+    "id": "update-reporting",
+    "order": 16,
+    "section": "updater",
+    "summary": "Choose how much an installed copy tells ToDesktop about itself: everything, only what rollout guardrails need, or nothing beyond its update checks.",
+    "title": "Limit what installs report",
+    "pages": [
+      "analytics"
+    ],
+    "related": [
+      "installed-base",
+      "release-health",
+      "guardrails",
+      "it-deployment",
+      "updater-api"
+    ]
+  },
+  {
     "id": "smoke-tests",
     "order": 1,
     "section": "testing",
     "summary": "Install, launch, and update every finished build automatically on real macOS, Windows, and Linux machines before releasing it.",
     "title": "Smoke tests",
     "commands": [
-      "smoke show"
+      "smoke show",
+      "smoke run",
+      "smoke settings"
     ],
     "errors": [
       "smoke-failed",
@@ -25804,6 +25843,16 @@ var topics = [
     "section": "testing",
     "summary": "Launch any build on live macOS, Windows, and Linux machines, drive it with plain-English commands, watch the stream, and save steps as app tests.",
     "title": "App lab",
+    "commands": [
+      "lab show",
+      "lab start",
+      "lab send",
+      "lab stop",
+      "lab restart",
+      "lab fresh-profile",
+      "lab keep-open",
+      "lab end"
+    ],
     "pages": [
       "build-lab"
     ],
@@ -25819,6 +25868,11 @@ var topics = [
     "section": "testing",
     "summary": "Store plain and AES-GCM encrypted variables for App tests and App lab without exposing secret values to the AI model.",
     "title": "Test variables",
+    "commands": [
+      "variables list",
+      "variables set",
+      "variables delete"
+    ],
     "pages": [
       "settings-smoke-tests",
       "build-lab"
@@ -25844,7 +25898,9 @@ var topics = [
       "mac-signing",
       "mac-entitlements",
       "it-deployment",
-      "download-links"
+      "download-links",
+      "personalization",
+      "personalized-app-icons"
     ]
   },
   {
@@ -25950,7 +26006,9 @@ var topics = [
       "mac-formats",
       "windows-formats",
       "blocked-updates",
-      "installed-base"
+      "installed-base",
+      "personalization",
+      "update-reporting"
     ]
   },
   {
@@ -25980,11 +26038,58 @@ var topics = [
     ]
   },
   {
+    "id": "personalization",
+    "order": 10,
+    "section": "distribution",
+    "summary": "Deploy a private PKG per organization, approve branding with a security key and request signed installers and updates on demand through the V2 API.",
+    "title": "Personalize Mac installers and updates",
+    "commands": [
+      "config check"
+    ],
+    "config": [
+      "personalization"
+    ],
+    "pages": [
+      "build",
+      "release-flow",
+      "releases"
+    ],
+    "related": [
+      "personalized-app-icons",
+      "mac-formats",
+      "it-deployment",
+      "security-keys",
+      "cli-sign-in"
+    ]
+  },
+  {
+    "id": "personalized-app-icons",
+    "order": 11,
+    "section": "distribution",
+    "summary": "Choose PNG or Apple Icon Composer artwork, package a .icon document and upload an icon for one organization.",
+    "title": "Prepare a personalized Mac app icon",
+    "config": [
+      "personalization.branding.icon"
+    ],
+    "pages": [
+      "settings-general"
+    ],
+    "related": [
+      "personalization",
+      "mac-formats",
+      "it-deployment"
+    ]
+  },
+  {
     "id": "installed-base",
     "order": 1,
     "section": "analytics",
     "summary": "Understand active, online, new, and lost install counts, adoption curves, breakdowns, and managed-device metrics.",
     "title": "Installed base",
+    "commands": [
+      "installs",
+      "telemetry"
+    ],
     "pages": [
       "analytics",
       "overview"
@@ -25993,7 +26098,8 @@ var topics = [
       "release-health",
       "downloads-funnel",
       "install-sources",
-      "it-deployment"
+      "it-deployment",
+      "update-reporting"
     ]
   },
   {
@@ -26002,6 +26108,9 @@ var topics = [
     "section": "analytics",
     "summary": "Monitor launch counts, healthy launch rates, and categorized update failures per build and platform.",
     "title": "Release health",
+    "commands": [
+      "telemetry"
+    ],
     "pages": [
       "analytics"
     ],
@@ -26049,6 +26158,10 @@ var topics = [
     "section": "hooks",
     "summary": "Receive signed Standard Webhooks HTTPS POST notifications for builds, smoke tests, and releases, and verify webhook signatures.",
     "title": "Webhooks",
+    "commands": [
+      "hooks list",
+      "hooks test"
+    ],
     "pages": [
       "settings-hooks"
     ],
@@ -26079,6 +26192,12 @@ var topics = [
     "section": "hooks",
     "summary": "Inspect delivery states, retry back-off schedules, auto-disable rules, manual resends, and zero-downtime secret rotation.",
     "title": "Hook deliveries",
+    "commands": [
+      "hooks deliveries",
+      "hooks delivery",
+      "hooks resend",
+      "hooks test"
+    ],
     "pages": [
       "settings-hooks"
     ],
@@ -26319,6 +26438,7 @@ var topics = [
     "related": [
       "config",
       "presets",
+      "personalization",
       "mac-formats",
       "windows-formats",
       "linux-formats"
@@ -26415,7 +26535,7 @@ function searchTopics(query, limit = 8) {
 }
 
 // src/cli.ts
-import process15 from "node:process";
+import process16 from "node:process";
 import { parseArgs } from "node:util";
 
 // ../contracts/src/appIcon.ts
@@ -26423,6 +26543,10 @@ var MAX_ICON_SOURCE_BYTES = 4 * 1024 * 1024;
 var MAX_ICON_BYTES = 1024 * 1024;
 var ICON_TAIL_BYTES = MAX_ICON_SOURCE_BYTES + 512 + 20 * 512;
 var decoder = new TextDecoder();
+
+// ../contracts/src/testVariables.ts
+var testVariableNamePattern = /^[A-Z][A-Z0-9_]{0,63}$/;
+var encryptedByDefault = (name) => /PASSWORD|PASSCODE|SECRET|TOKEN|KEY|PIN/.test(name);
 
 // ../contracts/src/appTests.ts
 var MAX_IMAGE_CHARS = 8 * 1024 * 1024;
@@ -26453,12 +26577,12 @@ var phaseUnits = {
 function phaseText(spec) {
   const match = /^(\d+)([smhd]?):(\d{1,3})$/.exec(spec);
   if (!match) return spec;
-  const [, amount, unit, percent] = match;
-  const count = Number(amount);
-  const share = Number(percent) >= 100 ? "everyone" : `${Math.min(100, Number(percent))}%`;
-  if (count === 0) return `${share} now`;
+  const [, amount, unit, percent2] = match;
+  const count2 = Number(amount);
+  const share = Number(percent2) >= 100 ? "everyone" : `${Math.min(100, Number(percent2))}%`;
+  if (count2 === 0) return `${share} now`;
   const [one, many] = phaseUnits[unit ?? ""];
-  return `${share} after ${count} ${count === 1 ? one : many}`;
+  return `${share} after ${count2} ${count2 === 1 ? one : many}`;
 }
 function buildName(buildId, build2) {
   if (!build2?.version) return `build ${buildId}`;
@@ -26571,12 +26695,75 @@ var updateJourneySkipped = {
   noRelease: "No release yet: nothing to update from."
 };
 function smokeJourneysToShow(machines) {
-  const sent = machines.flatMap(
+  const sent2 = machines.flatMap(
     (machine) => machine.journeys?.update ? [machine.journeys.update] : []
   );
-  const noRelease = sent.length > 0 && sent.every(({ skipped }) => skipped === updateJourneySkipped.noRelease);
+  const noRelease = sent2.length > 0 && sent2.every(({ skipped }) => skipped === updateJourneySkipped.noRelease);
   return smokeJourneysToRead.filter((id) => !(id === "update" && noRelease));
 }
+var smokeMachines = [
+  {
+    arch: "x64",
+    id: "ubuntu-22.04-x64-appimage",
+    image: "ubuntu:22.04",
+    method: "appimage",
+    name: "Ubuntu 22.04",
+    platform: "linux",
+    provider: "container"
+  },
+  // Groundbox's VM is macOS 26. The ID is still macos-15's, from GitHub's
+  // runner before it: apps' settings, App lab configs and dashboard links
+  // name machines by it.
+  {
+    arch: "arm64",
+    id: "macos-15-arm64-dmg",
+    image: "groundbox-macos-6vcpu",
+    method: "dmg",
+    name: "macOS 26",
+    platform: "mac",
+    provider: "github"
+  },
+  {
+    arch: "x64",
+    id: "windows-2025-x64-exe",
+    image: "groundbox-windows",
+    method: "exe",
+    name: "Windows Server 2025",
+    platform: "windows",
+    provider: "github"
+  },
+  // Optional ones last: the defaults keep their places.
+  {
+    arch: "x64",
+    id: "ubuntu-24.04-x64-appimage",
+    image: "ubuntu:24.04",
+    method: "appimage",
+    name: "Ubuntu 24.04",
+    optional: true,
+    platform: "linux",
+    provider: "container"
+  },
+  {
+    arch: "x64",
+    id: "debian-12-x64-appimage",
+    image: "debian:12",
+    method: "appimage",
+    name: "Debian 12",
+    optional: true,
+    platform: "linux",
+    provider: "container"
+  }
+];
+var defaultSmokeLimits = {
+  healthySeconds: 60,
+  launchPercent: 30,
+  memoryPercent: 20
+};
+var defaultSmokeSettings = {
+  blockOnFailure: true,
+  enabled: true,
+  limits: defaultSmokeLimits
+};
 
 // ../contracts/src/ci.ts
 var NOTHING_SHOWS = "so nothing shows this build launches";
@@ -26668,6 +26855,7 @@ var encoder = new TextEncoder();
 var LIVE_SOCKET_GRACE_MS = 10 * 6e4;
 
 // ../contracts/src/releases.ts
+var channelIdPattern = /^[a-z0-9][a-z0-9-]{0,31}$/;
 function goesBackFrom(current, record2, channel = "stable") {
   const baseline = channel === "stable" ? current.baseline : current.channels?.find((candidate) => candidate.id === channel)?.baseline;
   if (!baseline || baseline.buildNumber <= record2.buildNumber) return [];
@@ -26800,7 +26988,7 @@ function docsCommandOf(code, docs) {
   return isTopicId(docs.topic) ? `${cli()} docs ${docs.topic}` : docs.url;
 }
 var cli = () => process2.env.npm_command === "exec" ? "npx @todesktop/v2" : "todesktop";
-var usageOf = (usage2) => usage2.replace(/^todesktop(?= )/, cli());
+var usageOf = (usage4) => usage4.replace(/^todesktop(?= )/, cli());
 var wantsJson = (flag) => flag ?? !process2.stdout.isTTY;
 var nextLines = (next, label) => next?.length ? `
 ${next.map(
@@ -30264,6 +30452,10 @@ async function journeyReports(run4, filesUrl, { full = false } = {}) {
             }))
           };
           const unread = [];
+          const screenshot = journey.after?.screenshot ?? journey.steps.findLast((each) => each.screenshot)?.screenshot ?? journey.before?.screenshot;
+          if (filesUrl && screenshot) {
+            report2.screenshotUrl = fileUrl(id, screenshot);
+          }
           if (filesUrl && journey.output) {
             report2.outputUrl = fileUrl(id, journey.output);
             const read = await readFile9(report2.outputUrl);
@@ -30341,24 +30533,61 @@ function journeyLine(journey, report2) {
 function withFileUrls(run4, filesUrl) {
   if (!filesUrl) return run4;
   const url2 = (machine, name) => name && !/^https?:/.test(name) ? `${filesUrl}/${encodeURIComponent(machine)}/${encodeURIComponent(name)}` : name;
+  const linked = (machine, value, ...keys) => {
+    const out = { ...value };
+    for (const key of keys) {
+      const name = out[key];
+      if (typeof name === "string") {
+        out[key] = url2(machine, name);
+      }
+    }
+    return out;
+  };
   return {
     ...run4,
+    ...run4.lab ? {
+      lab: {
+        ...run4.lab,
+        commands: run4.lab.commands.map((command) => ({
+          ...command,
+          machines: Object.fromEntries(
+            Object.entries(command.machines).map(([id, step]) => [
+              id,
+              linked(id, step, "screenshot")
+            ])
+          )
+        }))
+      }
+    } : {},
     machines: run4.machines.map((result) => {
       const { id } = result.machine;
       const journeys = Object.fromEntries(
         Object.entries(result.journeys).map(([key, journey]) => [
           key,
           {
-            ...journey,
-            ...journey.output ? { output: url2(id, journey.output) } : {},
-            ...journey.log ? { log: url2(id, journey.log) } : {}
+            ...linked(id, journey, "output", "log"),
+            ...journey.before ? { before: linked(id, journey.before, "screenshot") } : {},
+            ...journey.after ? { after: linked(id, journey.after, "screenshot") } : {},
+            steps: journey.steps.map((step) => linked(id, step, "screenshot"))
           }
         ])
       );
       return {
-        ...result,
-        journeys,
-        ...result.log ? { log: url2(id, result.log) } : {}
+        ...linked(id, result, "log"),
+        ...result.appTests ? {
+          appTests: {
+            ...result.appTests,
+            tests: result.appTests.tests.map((test) => ({
+              ...linked(id, test, "video"),
+              steps: test.steps.map(
+                (step) => linked(id, step, "screenshot")
+              )
+            }))
+          }
+        } : {},
+        // While it runs: its latest screen.
+        ...result.current ? { current: linked(id, result.current, "frame") } : {},
+        journeys
       };
     })
   };
@@ -30397,6 +30626,7 @@ function machineLines(result, reports) {
   );
   for (const report2 of inReadingOrder) {
     out.push(journeyLine(result.journeys[report2.journey], report2));
+    if (report2.screenshotUrl) out.push(`    screen: ${report2.screenshotUrl}`);
   }
   for (const warning of result.warnings ?? []) {
     out.push(`  warning: ${warningText(warning)}`);
@@ -31755,7 +31985,7 @@ var agentCommands = [
 // ../docs/src/generated/content.ts
 var topicContent = {
   "how-v2-works": "# How ToDesktop v2 works\n\nToDesktop v2 ships any prebuilt desktop app \u2014 Electron, Tauri, Xcode, WinUI, Qt,\nGo, Rust, Flutter, or a background daemon. You build unsigned app binaries in\nyour own CI; ToDesktop handles code signing, notarization, installer packaging,\nsmoke testing, hosting, rollouts, and auto-updates.\n\n## End-to-end flow\n\n1. **Your CI builds unsigned, unpacked apps.** GitHub Actions compiles your app\n   for each target platform and architecture (`.app` on macOS, unpacked folder\n   on Windows and Linux). You do not build installers, hold signing certificates\n   in CI secrets, or publish releases.\n\n2. **Upload with GitHub OIDC (`ToDesktop/upload-action@v1`).** Each CI job runs\n   `todesktop upload`, which validates `todesktop.config.ts`, verifies binary\n   architectures (Mach-O, PE, ELF), checks your bundled updater version, runs\n   any local `hooks.prepareApp` on a copy, and exchanges GitHub's short-lived\n   OIDC token for a 1-hour run-scoped upload token. No static CI secrets are\n   needed.\n\n3. **Signing and packaging on ToDesktop.** All jobs in a GitHub Actions workflow\n   run are grouped into one build (`b<number>-<hash>`). As soon as a platform's\n   architectures finish uploading, ToDesktop signs binaries using your account's\n   non-exportable signing identities, notarizes macOS builds with Apple, and\n   packages every configured format (`dmg`, `pkg`, web `installer`, `exe`,\n   `msi`, `msix`, `msix-store`, `deb`, `rpm`, `pacman`, `appimage`, `tar.gz`).\n\n4. **Automatic smoke tests.** Before you release, ToDesktop installs and\n   launches the finished build on fresh macOS, Windows, and Linux machines. It\n   verifies fresh install, updating from your currently live release,\n   self-updating onto the next build, URL schemes/file types, launch time,\n   memory usage, and optional plain-English [App tests](/v2/docs/app-tests).\n   [Smoke tests](/v2/docs/smoke-tests) are on for every app by default; you can\n   turn them off in **Settings \u203A Smoke tests**.\n\n5. **Release with rollouts and guardrails.** When you release from the dashboard\n   or CLI (protected by a security key), ToDesktop signs an immutable build\n   record with your app's update key (and Linux repository indexes with your\n   OpenPGP key) and updates edge routing rules. Ship to everyone at once or\n   phase by percentage, platform, architecture, region, channel, or cohort, with\n   automatic health guardrails, instant pause/freeze, and cryptographically\n   signed rollbacks.\n\n6. **Installed apps update themselves.** Installed copies check\n   `https://updates.todesktop.com`, verify the signed build record and code\n   signature against pinned update keys and accepted publishers, download binary\n   deltas or full archives, swap safely in place, and report launch health back\n   to your dashboard.\n\n## How v2 differs from v1\n\n- **Bring any framework** \u2014 v1 builds Electron apps from source on ToDesktop\n  servers; v2 takes prebuilt unsigned outputs from your CI for any desktop\n  toolchain.\n- **No CI signing secrets** \u2014 CI authenticates via\n  [Trusted workflows](/v2/docs/trust) (GitHub OIDC), and signing keys live in\n  non-exportable account [Signing identities](/v2/docs/signing-identities).\n- **Immutable builds + dynamic rules** \u2014 releasing, rolling out, freezing, or\n  rolling back updates edge rules in seconds without rebuilding or re-uploading.",
-  "setup": "# Set up an app\n\nSetting up a v2 app takes five steps. You can follow them from the app's\n**Overview** page, run `todesktop integrate` yourself, or hand them to a coding\nagent with [Set up with a coding agent](/v2/docs/agent-setup).\n\n## Choose a goal\n\nThe dashboard prompt defaults to a test. Use `--goal test` with `integrate`,\n`ci workflow`, `config check` and `status` for a branch-only workflow. Trust\nonly `refs/heads/todesktop-test` for a new integration. Stop after smoke passes\nfor the pushed commit. Use `--goal release` to prepare a release separately,\nreviewing existing publishing and trusted refs before tagging.\n\n## The five setup steps\n\n1. **`config` \u2014 Add `todesktop.config.ts`.** Describes your app ID, metadata,\n   unsigned build output paths, installer formats, and update policy. Verify\n   locally with `todesktop config check`.\n\n2. **`updates` \u2014 Add ToDesktop updates.** Install the ToDesktop updater for your\n   framework, start it at launch, call `healthReady` once your app is usable,\n   and [remove your old updater](/v2/docs/remove-old-updater).\n\n3. **`trust` \u2014 Trust your ToDesktop workflow.** On the dashboard Overview (or\n   **Settings \u203A General**), connect GitHub (account owner only) and trust your\n   repository and refs (by default `refs/tags/v*` and\n   `refs/heads/todesktop-test`). Requires a security key.\n\n4. **`workflow` \u2014 Build and upload in GitHub Actions.** Add\n   `.github/workflows/todesktop.yml` to build each platform unsigned and upload\n   with `ToDesktop/upload-action@v1`.\n\n5. **`push` \u2014 Verify a test build.** Push to the `todesktop-test` branch first\n   to verify building, signing, and smoke tests without creating a releasable\n   build.\n\n```bash\ngit push origin HEAD:refs/heads/todesktop-test\nnpx @todesktop/v2 builds wait latest --until smoke --goal test\nnpx @todesktop/v2 status --goal test\n```\n\n## `todesktop integrate`\n\nInspects your repository, detects your framework, fetches your app settings, and\noutputs a tailored setup plan:\n\n```bash\nnpx @todesktop/v2 integrate --app <appId> --goal test\n```\n\nFlags:\n\n- `--write` \u2014 creates `todesktop.config.ts`, `.github/workflows/todesktop.yml`\n  (or `todesktop-build.yml` if `todesktop.yml` already exists without\n  ToDesktop), entitlements, and any bundled native updater client\n  (`ToDesktopUpdater` Swift package, `ToDesktopUpdater.cs`,\n  `todesktop_updater.go`, `todesktopupdater.{h,cpp}`, or\n  `todesktop_updater.dart`). Never overwrites existing files and leaves v1\n  `todesktop.json` untouched.\n- `--step config|updates|trust|workflow|push` \u2014 show or write a single step.\n- `--framework ID` \u2014 override auto-detection (`electron-builder`,\n  `electron-forge`, `electron-packager`, `node`, `tauri`, `xcode`, `winui`,\n  `qt`, or `other`).\n- `--dir DIR` \u2014 target a subdirectory in a monorepo.\n- `--app ID` \u2014 specify the app ID before `todesktop.config.ts` exists.\n\n## `todesktop status`\n\nChecks setup progress (`config`, `trust`, `upload`, `build`, `release`), shows\nthe latest build, flags any refused CI uploads, and prints a pre-filled\ndashboard trust link if your repository or workflow refs are not yet trusted:\n\n```bash\nnpx @todesktop/v2 status\nnpx @todesktop/v2 status --wait-for trust --timeout 30m\n```\n\n- `--dir DIR` \u2014 use the same project folder you passed to `integrate`.\n- `--goal test` \u2014 check the newest test build for the commit pushed to\n  `todesktop-test`. Smoke warnings count as a pass. Review the warnings in the\n  build\u2019s smoke results. Skipped tests leave setup incomplete.\n- `--wait-for config|trust|upload|build|release` \u2014 polls every 10 seconds until\n  the step completes. For `trust`, also waits until any prior refused upload\n  from this repo is covered.\n- `--timeout DURATION` \u2014 defaults to `30m` on a TTY, `110s` in non-TTY /\n  `--json` mode.\n\n## Errors\n\n- **`trust-link-incomplete`** (exit `4`) \u2014 `status --wait-for trust` cannot\n  determine the repository to trust. Check the GitHub `origin` remote and make\n  sure the project folder matches `--app`. In test mode you can request trust\n  before creating a config.\n- **`invalid-goal`** (exit `2`) \u2014 use `--goal test` for a test build or\n  `--goal release` to prepare a release.\n- **`invalid-step`** (exit `2`) \u2014 `--step` is not one of `config`, `updates`,\n  `trust`, `workflow`, `push`.\n- **`invalid-framework`** (exit `2`) \u2014 `--framework` is not one of\n  `electron-builder`, `electron-forge`, `electron-packager`, `node`, `tauri`,\n  `xcode`, `winui`, `qt`, `other`.\n- **`no-dir`** (exit `2`) \u2014 the path passed to `--dir` does not exist.",
+  "setup": "# Set up an app\n\nSetting up a v2 app takes five steps. You can follow them from the app's\n**Overview** page, run `todesktop integrate` yourself, or hand them to a coding\nagent with [Set up with a coding agent](/v2/docs/agent-setup).\n\n## Choose a goal\n\nThe dashboard prompt defaults to a test. Use `--goal test` with `integrate`,\n`ci workflow`, `config check` and `status` for a branch-only workflow. Trust\nonly `refs/heads/todesktop-test` for a new integration. Stop after smoke passes\nfor the pushed commit. Use `--goal release` to prepare a release separately,\nreviewing existing publishing and trusted refs before tagging.\n\n## The five setup steps\n\n1. **`config` \u2014 Add `todesktop.config.ts`.** Describes your app ID, metadata,\n   unsigned build output paths, installer formats, and update policy. Verify\n   locally with `todesktop config check`.\n\n2. **`updates` \u2014 Add ToDesktop updates.** Install the ToDesktop updater for your\n   framework, start it at launch, call `healthReady` once your app is usable,\n   and [remove your old updater](/v2/docs/remove-old-updater).\n\n3. **`trust` \u2014 Trust your ToDesktop workflow.** On the dashboard Overview (or\n   **Settings \u203A General**), connect GitHub (account owner only) and trust your\n   repository and refs (by default `refs/tags/v*` and\n   `refs/heads/todesktop-test`). Requires a security key.\n\n4. **`workflow` \u2014 Build and upload in GitHub Actions.** Add\n   `.github/workflows/todesktop.yml` to build each platform unsigned and upload\n   with `ToDesktop/upload-action@v1`.\n\n5. **`push` \u2014 Verify a test build.** Push to the `todesktop-test` branch first\n   to verify building, signing, and smoke tests without creating a releasable\n   build.\n\n```bash\ngit push origin HEAD:refs/heads/todesktop-test\nnpx @todesktop/v2 builds wait latest --until smoke --goal test\nnpx @todesktop/v2 status --goal test\n```\n\n## `todesktop integrate`\n\nInspects your repository, detects your framework, fetches your app settings, and\noutputs a tailored setup plan:\n\n```bash\nnpx @todesktop/v2 integrate --app <appId> --goal test\n```\n\nFlags:\n\n- `--write` \u2014 creates `todesktop.config.ts`, `.github/workflows/todesktop.yml`\n  (or `todesktop-build.yml` if `todesktop.yml` already exists without\n  ToDesktop), entitlements, and any bundled native updater client\n  (`ToDesktopUpdater` Swift package, `ToDesktopUpdater.cs`,\n  `todesktop_updater.go`, `todesktopupdater.{h,cpp}`, or\n  `todesktop_updater.dart`). Never overwrites existing files and leaves v1\n  `todesktop.json` untouched. It also adds a short ToDesktop section to the end\n  of `AGENTS.md` (and of a `CLAUDE.md` you have), once, for coding agents.\n- `--step config|updates|trust|workflow|push` \u2014 show or write a single step.\n- `--framework ID` \u2014 override auto-detection (`electron-builder`,\n  `electron-forge`, `electron-packager`, `node`, `tauri`, `xcode`, `winui`,\n  `qt`, or `other`).\n- `--dir DIR` \u2014 target a subdirectory in a monorepo.\n- `--app ID` \u2014 specify the app ID before `todesktop.config.ts` exists.\n\n## `todesktop status`\n\nChecks setup progress (`config`, `trust`, `upload`, `build`, `release`), shows\nthe latest build, flags any refused CI uploads, and prints a pre-filled\ndashboard trust link if your repository or workflow refs are not yet trusted:\n\n```bash\nnpx @todesktop/v2 status\nnpx @todesktop/v2 status --wait-for trust --timeout 30m\n```\n\n- `--dir DIR` \u2014 use the same project folder you passed to `integrate`.\n- `--goal test` \u2014 check the newest test build for the commit pushed to\n  `todesktop-test`. Smoke warnings count as a pass. Review the warnings in the\n  build\u2019s smoke results. Skipped tests leave setup incomplete.\n- `--wait-for config|trust|upload|build|release` \u2014 polls every 10 seconds until\n  the step completes. For `trust`, also waits until any prior refused upload\n  from this repo is covered.\n- `--timeout DURATION` \u2014 defaults to `30m` on a TTY, `110s` in non-TTY /\n  `--json` mode.\n\n## Errors\n\n- **`trust-link-incomplete`** (exit `4`) \u2014 `status --wait-for trust` cannot\n  determine the repository to trust. Check the GitHub `origin` remote and make\n  sure the project folder matches `--app`. In test mode you can request trust\n  before creating a config.\n- **`invalid-goal`** (exit `2`) \u2014 use `--goal test` for a test build or\n  `--goal release` to prepare a release.\n- **`invalid-step`** (exit `2`) \u2014 `--step` is not one of `config`, `updates`,\n  `trust`, `workflow`, `push`.\n- **`invalid-framework`** (exit `2`) \u2014 `--framework` is not one of\n  `electron-builder`, `electron-forge`, `electron-packager`, `node`, `tauri`,\n  `xcode`, `winui`, `qt`, `other`.\n- **`no-dir`** (exit `2`) \u2014 the path passed to `--dir` does not exist.",
   "agent-setup": '# Set up with a coding agent\n\nYou can hand the entire v2 integration to a coding agent (Claude Code, Codex,\nCursor, etc.). ToDesktop serves a machine-readable setup specification at\n`https://app.todesktop.com/agent-setup.md` that guides the agent through\n`todesktop integrate`, `config check`, test builds, and smoke test verification.\n\n## Copy-paste prompt\n\nPaste this prompt into your coding agent (replace `<APP_ID>` with your app ID\nfrom **Overview** or **Settings \u203A General**):\n\n```text\nFetch and follow the instructions at https://app.todesktop.com/agent-setup.md for ToDesktop app <APP_ID>. Get a test build passing on todesktop-test. Preserve the existing release pipeline. Stop after smoke passes for your commit. Do not tag or publish. Report the build link, signing status, checks and remaining migration work. Ask before pushing.\n```\n\nIf you want the agent to commit and push a test build automatically once local\nchecks pass, replace \u201CAsk before pushing.\u201D with the following permission.\n\n```text\nYou may commit and push only to todesktop-test after local checks pass.\n```\n\n## What the agent does\n\nFollowing `/agent-setup.md`, the agent works toward six verifiable outcomes:\n\n1. **Creates `todesktop.config.ts`** (using `todesktop integrate --write` and\n   presets where available), builds locally, and proves the config with\n   `todesktop config check`.\n2. **Wires the updater** \u2014 installs the updater package or bundled client,\n   starts it on launch, calls `healthReady`, and disables other updaters in the\n   test build while preserving production publishing.\n3. **Writes `.github/workflows/todesktop.yml`** \u2014 builds unsigned outputs on\n   `ubuntu-22.04`, `macos-15`, and `windows-latest` with\n   `permissions: id-token: write`, triggering only on `todesktop-test` with\n   `test: true`.\n4. **Hands you the trust link early** \u2014 immediately after CLI sign-in, gives you\n   a pre-filled dashboard `#trust` URL so you can approve CI trust while it\n   writes code.\n5. **Pushes a test build and waits for smoke tests** \u2014 pushes\n   `HEAD:refs/heads/todesktop-test` and checks\n   `todesktop builds wait latest --until smoke --goal test` (or\n   `todesktop smoke show` if anything fails).\n6. **Reports behavioral changes** \u2014 flags any dropped capabilities (custom\n   update dialogs, existing installs on another updater, app store targets, or\n   extra GitHub Release assets) before you ship.\n\n## What the agent always pauses for\n\nAgents never receive signing keys, secrets, or release authority. The CLI\nenforces human checkpoints by returning exit code `3` (`needs.kind: "browser"`\nor `"dashboard"`) with a link for you to open:\n\n- **CLI sign-in (`todesktop login`)** \u2014 you approve a device code in your\n  browser and select which apps and access level (`read` or `write`) the machine\n  gets.\n- **CI trust (`#trust`)** \u2014 trusting a repository or widening trusted refs\n  requires your dashboard sign-in and security key.\n- **Pushing, tagging, and releasing** \u2014 unless you explicitly grant go-ahead,\n  the agent asks before pushing. The checkbox only authorizes the test branch.\n  Tags require separate approval. Releasing via the CLI creates a dashboard\n  [approval request](/v2/docs/approvals) that requires your security key.\n\n> Without a TTY, the wait commands (`status --wait-for`, `builds wait`,\n> `approvals wait`) default to a `110s` timeout so they fit inside agent tool\n> timeouts. On timeout they exit `5`; re-running the command resumes waiting.\n> `login` works differently: the first run returns the sign-in link at once\n> (exit `3`), and the next run waits up to `110s` for your approval. If you\n> haven\'t approved by then, it returns the same link again (exit `3`), so the\n> agent runs it again once you have. It exits `5` only if the 10-minute sign-in\n> code expires.',
   "config": "# todesktop.config.ts\n\n`todesktop.config.ts` declares what goes into a ToDesktop build (your unsigned\napp binaries) and what comes out (signed installers, packages, and update\npolicy).\n\n## Supported filenames\n\nPlace one config file at your project root (or pass `--config FILE`):\n\n- `todesktop.config.ts` _(recommended)_, `.mts`, `.js`, `.mjs`, or `.json`.\n- Having more than one `todesktop.config.*` file is an error.\n- A legacy `todesktop.json` from ToDesktop v1 (containing a string `id` key) is\n  ignored when `todesktop.config.*` is present so both can coexist during\n  migration.\n\nInstall `@todesktop/config` as a dev dependency for TypeScript types and\nautocomplete (the CLI resolves it internally during upload):\n\n```bash\nnpm install --save-dev @todesktop/config@latest\n```\n\n## Example `todesktop.config.ts`\n\n```ts\nimport { defineConfig } from '@todesktop/config';\n\nexport default defineConfig({\n  appId: 'acme-notes',\n  productName: 'Acme Notes',\n  description: 'Fast offline notes for desktop',\n  maintainer: 'Acme Inc <support@acme.com>',\n  homepage: 'https://acme.com/notes',\n\n  mac: {\n    apps: { arm64: 'dist/mac-arm64/Acme Notes.app' },\n    formats: ['dmg', 'installer'],\n  },\n  windows: {\n    apps: { x64: 'dist/win-unpacked' },\n    executable: 'Acme Notes.exe',\n    formats: ['exe'],\n    icon: 'assets/icon.ico',\n  },\n  linux: {\n    apps: { x64: 'dist/linux-unpacked' },\n    executable: 'acme-notes',\n    formats: ['appimage', 'deb', 'rpm', 'tar.gz'],\n    icon: 'assets/icon.png',\n  },\n});\n```\n\nFor `todesktop.config.json`, add `\"$schema\"` for editor validation (ignored at\nruntime; also exported at `@todesktop/config/schema.json`):\n\n```json\n{\n  \"$schema\": \"./node_modules/@todesktop/config/schema.json\",\n  \"appId\": \"acme-notes\",\n  \"productName\": \"Acme Notes\",\n  \"description\": \"Fast offline notes for desktop\",\n  \"maintainer\": \"Acme Inc <support@acme.com>\"\n}\n```\n\n## Core metadata fields\n\n- **`$schema`** _(optional)_ \u2014 JSON Schema URI for editor IntelliSense in\n  `.json` configs.\n- **`appId`** _(required)_ \u2014 `2\u201363` lowercase letters, digits, and dashes\n  (`^[a-z0-9][a-z0-9-]{1,62}$`). Cannot be `ci`, `runtime`, or `v2`. Used in\n  URLs, Linux package names, and state directories.\n- **`productName`** _(required)_ \u2014 human-readable app name shown in installers\n  and shortcuts.\n- **`description`** _(required)_ \u2014 concise one-line summary used in Linux\n  packages (`config check` rejects the placeholder `'What your app does'`).\n- **`maintainer`** _(required)_ \u2014 `\"Name <email>\"` used in Linux packages\n  (`config check` rejects the placeholder\n  `'Your Company <support@example.com>'`).\n- **`homepage`** _(optional)_ \u2014 valid URI for your app's website.\n\n## How TS/JS configs execute\n\n- TypeScript and JavaScript configs are bundled with esbuild (Node 24 ESM) at\n  load time; native `.node` addons cannot be imported inside the config file.\n- All relative paths in config fields resolve against the config file's\n  directory. If your TS/JS code reads files directly with `fs`, resolve relative\n  to `import.meta.url` or `import.meta.dirname` (not `process.cwd()`).\n- The default export can be an object or a function `(context) => config`, but\n  **the resolved JSON must be identical across `mac`, `windows`, and `linux`** \u2014\n  each build stores one `config.json` shared by all CI jobs.\n\n## `hooks.prepareApp`\n\n`hooks.prepareApp` (TS/JS only \u2014 never stored with the build and never run on\nToDesktop's servers) runs on your CI runner on a **copy** of each app directory\nright before uploading:\n\n```ts\nimport fs from 'node:fs/promises';\nimport path from 'node:path';\nimport { defineConfig } from '@todesktop/config';\n\nexport default defineConfig({\n  appId: 'acme-notes',\n  productName: 'Acme Notes',\n  description: 'Fast offline notes for desktop',\n  maintainer: 'Acme Inc <support@acme.com>',\n  hooks: {\n    async prepareApp({ appDir, platform, arch, version }) {\n      await fs.writeFile(\n        path.join(appDir, 'build-meta.json'),\n        JSON.stringify({ platform, arch, version }),\n      );\n    },\n  },\n  // ...\n});\n```\n\n- Context fields: `{ appDir, arch, config, platform, version }`.\n- Execution order: preset `assemble` \u2192 macOS provisioning profile embedding &\n  file-type icons \u2192 preset `prepareApp` hooks \u2192 your `hooks.prepareApp` \u2192\n  entitlements check, tar, and upload.\n- `prepareApp` is the only supported key under `hooks`.\n\n## Validating with `todesktop config check`\n\nRun after building locally (or anytime while editing config):\n\n```bash\nnpx @todesktop/v2 config check [--config FILE] [--dir DIR] [--app ID]\n```\n\n`config check` verifies:\n\n- Config syntax, strict schema (no unknown keys), and identical output across\n  `mac`, `windows`, and `linux`.\n- `appId` matches `--app` and your ToDesktop account (when signed in).\n- No placeholder `description` or `maintainer`.\n- Configured icons exist, and `mac.entitlements` does not enable\n  `com.apple.security.app-sandbox`.\n- Every built app present on disk matches its declared Mach-O/PE/ELF\n  architecture and contains its declared executable (`Info.plist`\n  `CFBundleExecutable`, `windows.executable`, `linux.executable`). Apps for\n  other OSes are listed as `unchecked` (built in CI).\n\n## Errors\n\n- **`no-config`** (exit `2`) \u2014 no `todesktop.config.*` found in `--dir`, or the\n  file at `--config` does not exist. Run `todesktop integrate --write` or pass\n  `--config`.\n- **`config-check-failed`** (exit `4`) \u2014 one or more validation checks failed;\n  each failed item prints its reason and docs link.",
   "presets": "# Presets and extends\n\nUse `extends` in `todesktop.config.ts` (TS/JS configs only; not supported in\n`.json`) to inherit defaults from built-in framework presets or your own shared\npreset objects.\n\n```ts\nimport { defineConfig, tauriConfig } from '@todesktop/config';\n\nexport default defineConfig({\n  extends: tauriConfig(),\n  appId: 'acme-notes',\n  maintainer: 'Acme Inc <support@acme.com>',\n  linux: { formats: ['appimage', 'deb', 'tar.gz'] },\n});\n```\n\n## Merge rules\n\n`extends` accepts a single `Preset` or an array of presets (`Preset[]`), applied\nin order (up to nesting depth 8), with your own `todesktop.config.ts` applied\nlast:\n\n- **Plain objects** deep-merge key by key (later layers win).\n- **Arrays** replace the entire array from earlier layers.\n- **`apps` maps** (`mac.apps`, `windows.apps`, `linux.apps`) replace whole\n  rather than merging architectures across layers.\n- **`undefined`** deletes a field inherited from a preset (for example,\n  `mac: undefined` disables macOS builds).\n- **`hooks.prepareApp`** chains in layer order (presets run before your config's\n  hook).\n- **Preset `assemble` hooks** \u2014 at most one preset may assemble a given\n  platform.\n\nRun `npx @todesktop/v2 upload --dry-run` to print every resolved value alongside\nits source (`\u2190 preset-name`, `\u2190 todesktop.config.ts`, or `\u2190 default`).\n\n## `tauriConfig(path?)`\n\nReads `tauri.conf.json`, `tauri.conf.json5`, or `Tauri.toml` (at `path`,\n`src-tauri/`, or beside `todesktop.config.ts`), merges platform overrides\n(`tauri.<os>.conf.*`), and inspects `cargo metadata`:\n\n- Populates `productName`, `version`, `description`, `homepage`, `maintainer`,\n  `urlSchemes`, `fileAssociations`, icons, macOS `.app` path + `entitlements`,\n  Windows/Linux executables, and Linux `depends` + `usrLib`.\n- **Assembles Windows and Linux app folders** during `todesktop upload` and\n  `config check` from `tauri build --no-bundle`: copies the binary, strips\n  target triples from `bundle.externalBin` sidecars, places `bundle.resources`\n  (and Windows `fixedRuntime` WebView2), and bundles `libayatana-appindicator3`\n  via `patchelf` when Cargo's `tray-icon` feature is enabled with non-`deb`\n  formats.\n- Defaults `linux.formats` to `['deb']`; override `linux.formats` to include\n  `'appimage'` for Linux smoke tests.\n\n```ts\nimport { defineConfig, tauriConfig } from '@todesktop/config';\n\nexport default defineConfig({\n  extends: tauriConfig('apps/desktop/src-tauri'),\n  appId: 'acme-notes',\n  maintainer: 'Acme Inc <support@acme.com>',\n  linux: { formats: ['appimage', 'deb', 'tar.gz'] },\n});\n```\n\n## `electronBuilderConfig(options?)`\n\nReads your existing Electron Builder config via your project's installed\n`app-builder-lib` (v22\u2013v27, including `.js`/`.ts`/`.yml`/`package.json` `build`\nand `extends`), with a direct data-file fallback when `electron-builder` isn't\ninstalled:\n\n```ts\nimport { defineConfig, electronBuilderConfig } from '@todesktop/config';\n\nexport default defineConfig({\n  extends: electronBuilderConfig({\n    mac: ['arm64', 'x64'], // or ['universal'], or false; default: ['arm64']\n    windows: ['x64'], // default: ['x64']\n    linux: ['x64'], // default: ['x64']\n    // config: 'electron-builder.yml',\n    // projectDir: '.',\n  }),\n  appId: 'acme-notes',\n  mac: { formats: ['dmg', 'installer'] },\n  linux: { formats: ['appimage', 'deb', 'rpm', 'tar.gz'] },\n});\n```\n\n- Populates `productName`, `version`, `description`, `maintainer`, `urlSchemes`\n  (from `protocols`), `fileAssociations`, `mac.entitlements` (from config or\n  `build/entitlements.mac.plist`), unpacked `--dir` paths (expanding\n  `directories.output` macros), executables, and `.ico`/`.png` icons.\n- Does **not** set `appId` or installer `formats` \u2014 set those in\n  `todesktop.config.ts`.\n- Matches the CLI flags you pass to `electron-builder --dir`; if your workflow\n  passes `-c.linux.executableName=...`, mirror it in `todesktop.config.ts`.\n\n## Writing a custom preset\n\nShare common company metadata or variant defaults by exporting a `Preset`:\n\n```ts\nimport type { Preset } from '@todesktop/config';\n\nexport const companyDefaults: Preset = {\n  name: 'company-defaults',\n  config: ({ warn }) => {\n    return {\n      maintainer: 'Acme Inc <support@acme.com>',\n      homepage: 'https://acme.com',\n      updates: { check: { every: '1h' }, install: 'on-quit' },\n    };\n  },\n};\n```\n\nUse it in `todesktop.config.ts` and `todesktop.staging.config.ts`:\n\n```ts\nimport { defineConfig, electronBuilderConfig } from '@todesktop/config';\nimport { companyDefaults } from './todesktop.shared';\n\nexport default defineConfig({\n  extends: [companyDefaults, electronBuilderConfig()],\n  appId: 'acme-notes-staging',\n  productName: 'Acme Notes Staging',\n});\n```",
@@ -31784,7 +32014,7 @@ var topicContent = {
   "update-keys": "# Update and repository keys\n\nWhen you create a v2 app, ToDesktop automatically provisions two non-exportable,\nper-app signing identities in Key Vault. They cannot be unassigned or deleted\nwhile the app exists.\n\n## 1. App update key (`todesktop-update-key`, slot `updates`)\n\n- **Key type** \u2014 ECDSA P-256 (`ES256`), non-exportable.\n- **What it signs** \u2014 every released build record (`record.json`, listing every\n  artifact's SHA-256, size, version, and `buildNumber`) and every signed\n  [rollback](/v2/docs/rollbacks) statement (`rollbacks/<id>.json`).\n- **How installs verify it** \u2014 every build embeds `updateKeys` in\n  `todesktop-build.json`. Updaters reject any update record or rollback\n  statement not signed by a key in `updateKeys`, even if ToDesktop's CDN or\n  transport were compromised.\n\n### Offline recovery key\n\nEvery build embeds two public keys in `updateKeys`:\n`[appPublicKey, recoveryPublicKey]`.\n\nToDesktop's recovery key is an EC-HSM P-256 key stored in a separate vault with\npurge protection and no standing access permissions. It is never used for normal\nreleases; it exists strictly so a recorded recovery ceremony can co-sign a\nkey-rotation build if an app's update key were ever lost or compromised.\n\n### Post-quantum dual signing\n\nWhen post-quantum updates are enabled for an app, the `updates` identity carries\na second **SLH-DSA-SHA2-128s** (FIPS 205) key paired with an offline\npost-quantum recovery key (`pqUpdateKeys` in `todesktop-build.json`). Installs\nof those builds require valid signatures from **both** the classical P-256 key\nand the SLH-DSA-SHA2-128s key before accepting any update or rollback.\n\n## 2. Linux repository key (`todesktop-linux-repository-key`, slot `linuxRepository`)\n\n- **Key type** \u2014 RSA 3072 (`RS256` OpenPGP), non-exportable, with a stable\n  fingerprint for the life of the app.\n- **What it signs** \u2014 `.rpm` packages (`rpmsign`) during builds, and `apt`\n  (`InRelease`, `Release.gpg`), `rpm` (`repomd.xml.asc`), and `pacman` (`.sig`)\n  repository indexes at release time.\n- **Public key endpoints** \u2014 published permanently at:\n  - `https://updates.todesktop.com/v2/<appId>/key.asc` (ASCII-armored, used by\n    `dnf` and `pacman`)\n  - `https://updates.todesktop.com/v2/<appId>/key.gpg` (binary keyring, used by\n    `apt` in `/etc/apt/keyrings/<appId>.gpg`)",
   "accepted-publishers": "# Accepted publishers\n\nIn addition to verifying ToDesktop's update signature, the updater verifies the\nOS code signature of every downloaded update before installing it:\n\n- **macOS** \u2014 checks the bundle's 10-character Apple Developer Team ID.\n- **Windows** \u2014 checks Authenticode validity (`WinVerifyTrust`) and the signing\n  certificate's Common Name (CN).\n\nEvery signed build embeds an `acceptedPublishers` list in `todesktop-build.json`\ncontaining the publisher that signed that build plus any extra publishers\nconfigured in **App \u203A Settings \u203A Signing \u203A Accepted publishers**.\n\n## When you need to change this\n\n- **Renewing under the same name / Team ID** \u2014 no action needed. Existing\n  installs automatically accept the renewed certificate.\n- **Changing legal entity, Windows CN, or Apple Team ID** \u2014 installed copies\n  only trust publishers already embedded in their running build. If you switch\n  certificates immediately, existing installs will reject updates with a\n  `signature` error.\n\n## Safe rotation workflow\n\nRequires **Can release** (`canRelease`) or account owner permission:\n\n1. **Add the upcoming publisher** in **App \u203A Settings \u203A Signing \u203A Accepted\n   publishers** (up to **3** extra publishers per platform):\n   - **macOS** \u2014 exact 10 uppercase alphanumeric characters (`^[A-Z0-9]{10}$`,\n     e.g. `A1B2C3D4E5`).\n   - **Windows** \u2014 exact certificate CN (1\u201364 characters, no leading/trailing\n     spaces or control characters, e.g. `Acme Software LLC`).\n2. **Build and release** a normal update signed with your **current**\n   certificate. The new build embeds both the current and upcoming publisher\n   names.\n3. **Wait for adoption** \u2014 Settings \u203A Signing displays the percentage of 30-day\n   active installs running a build that accepts the new publisher, with a switch\n   target of **95%**.\n4. **Assign the new signing identity** in Settings \u203A Signing and ship your next\n   release. Both the old installs (now accepting the new name) and new installs\n   update smoothly. For a new Apple team, assign that team's notarization key\n   too.\n5. **Clean up later** \u2014 removing an extra publisher only affects future builds;\n   existing installs keep whatever was embedded in their running build.\n\n## Moving a macOS app to a new Apple team\n\n- **Same account** \u2014 add the new team's Developer ID certificates and\n  notarization key in **Account \u203A Signing** while the old team's stay in use. An\n  account can hold several teams. ToDesktop refuses to assign a certificate from\n  a team that the app's latest released macOS build doesn't accept, so release a\n  build after step 1 before you do step 4.\n- **Keep the old team's identities until you've switched** \u2014 the app keeps\n  releasing with them while installs adopt the new team. Deleting one removes it\n  from every app that uses it, and you can\u2019t restore it from the dashboard.\n- **Keep the bundle ID** \u2014 the updater accepts a new team, but only for an app\n  with the installed app's signing identifier (its bundle ID). An update with a\n  different bundle ID is refused.\n- **Expect permission prompts** \u2014 macOS ties privacy permissions and Keychain\n  access to the app's signature, team included, so users may be asked to grant\n  them again after the update that changes team.\n\n## Expiry reminders\n\nFor CA-issued Windows certificates and macOS Developer ID certificates (skipped\nfor Azure Artifact Signing, which renews daily), Settings \u203A Signing starts\nprompting **90 days** before expiry (escalating at **30 days** and **7 days**).\nClick **Same name, no change needed** to dismiss if your renewal keeps the same\nCN/Team ID, or **Name will change\u2026** to pre-register the new publisher.",
   "unsigned-builds": "# Unsigned builds\n\nYou can build and test an app before configuring macOS or Windows signing\nidentities, but ToDesktop **never releases unsigned macOS or Windows binaries**\nto end users (macOS blocks downloaded ad-hoc apps via Gatekeeper, and Windows\ntriggers SmartScreen or enterprise blocks).\n\n## What happens during the build\n\n- **macOS without Developer ID Application + Notarization key** \u2014 built with an\n  ad-hoc signature (`rcodesign, ad-hoc`), skips notarization and stapling, and\n  records `mac` in `unsignedPlatforms`.\n- **Windows without a Windows signing identity** \u2014 builds unsigned installers\n  and archives, and records `windows` in `unsignedPlatforms`.\n- **Linux** \u2014 always signed with your app's automatically provisioned OpenPGP\n  repository key, so Linux is never blocked for missing code-signing\n  certificates.\n\nUnsigned builds are downloadable from the build page and run through smoke tests\nnormally.\n\n## Releasing signed platforms only\n\nIf one platform's signing identity isn't ready yet (for example, you want to\nship Linux while waiting on a Windows EV certificate), release a targeted\nrollout that excludes the unsigned platforms:\n\n- **Dashboard** \u2014 the Release Flow flags unsigned platforms inline with a\n  one-click **Exclude** button.\n- **CLI** \u2014 pass `--platforms` with only the signed platforms:\n\n```bash\nnpx @todesktop/v2 release latest --platforms linux\n```\n\n> **Rollbacks** always cover every platform, so you can never roll back to a\n> build that has any unsigned platform.\n\n## Error: `unsigned`\n\nReturned with HTTP `409` from the release signer (and HTTP\n`400 failed-precondition` from the API) if you attempt to release or roll back\nto a build containing an unsigned platform in scope:\n\n```text\nb4-9a1f2c's windows part isn't signed, so it can't be released. Set up signing in the app's Settings \u203A Signing and build again, or release it to its other platforms only.\n```\n\nTo fix:\n\n1. Assign the missing signing identity in **App \u203A Settings \u203A Signing** and run a\n   new build, **or**\n2. Release only the signed platforms using `--platforms` (or the dashboard's\n   **Exclude** button).",
-  "releases": "# Releases and the baseline\n\nIn ToDesktop v2, builds are immutable and releasing is a signed rule change.\nWhen you release a build, ToDesktop signs its build record (`record.json`) with\nyour app's update key, signs Linux repository indexes (`apt`, `rpm`, `pacman`)\nwith your OpenPGP key, and updates the edge's routing rules atomically.\n\n## Baseline vs. rollout\n\n- **Baseline** \u2014 the default build for a channel (for example, Stable). Every\n  install on that channel without a newer eligible rollout receives the\n  baseline, and download links serve it immediately.\n- **Rollout** \u2014 a phased or targeted release (percentage schedule, platforms,\n  architectures, countries, continents, or cohorts) layered on top of the\n  baseline. See [Rollouts and phases](/v2/docs/rollouts).\n\nWhen an installed copy checks for updates, ToDesktop evaluates the channel's\nbaseline (plus Stable's baseline if the channel inherits from Stable) and all\nactive rollouts reaching that install, and offers the **highest eligible\n`buildNumber`** strictly greater than the running build.\n\n## Preconditions before releasing\n\n- **Permissions & security key** \u2014 requires **Can release** (`canRelease`) or\n  owner permission plus a [security key](/v2/docs/security-keys) in the\n  dashboard (or an owner [approval](/v2/docs/approvals) when called from the\n  CLI).\n- **Active plan** \u2014 requires an active, trialing, or past-due subscription.\n- **Not a test build** \u2014 builds from `todesktop-test` are refused\n  (`test-build`).\n- **Signed platforms** \u2014 macOS and Windows platforms must be signed\n  (`unsigned`); otherwise exclude them via `--platforms`.\n- **Smoke-test release gate** \u2014 if enabled (`blockOnFailure: true`), shipped\n  targets must pass smoke tests unless overridden with a reason (`--anyway`).\n  See [The release gate](/v2/docs/release-gate).\n- **Pinned identifiers** \u2014 `appId`, `macBundleId`, and `windowsAppId` are\n  permanently pinned on your first release.\n\n## Superseding earlier rollouts\n\nReleasing a newer build only affects rollouts in the **same channel**:\n\n- Setting a channel's baseline to a build that already has an active rollout\n  marks that rollout `completed`.\n- Older rollouts with a lower `buildNumber` whose audience is covered by the new\n  release are marked `superseded` (or narrowed to non-overlapping\n  platforms/architectures).\n- Rollouts with a higher `buildNumber` are left untouched.\n\n## Releasing an older build\n\nReleasing a build to everyone that is older than the channel's current baseline\nis a [rollback](/v2/docs/rollbacks). ToDesktop signs a rollback statement for\nthe builds you're going back from (the current baseline, and any builds an\nearlier rollback sent to it), quarantines them, and installs on them downgrade\nto the build you released.\n\nOn a custom channel, this stays in that channel. On **Stable**, it applies to\n**every channel**: a build that's bad on Stable is the same binary everywhere,\nso installs on it in any channel go back, no channel can release it again, and\nother channels change where they had it:\n\n- A channel whose own baseline is one of those builds gets the older build as\n  its baseline, including channels that don't follow Stable (pinned or LTS\n  channels).\n- A channel's rollouts of those builds end.\n- Channels on a different build, such as a beta channel on a newer one, are\n  untouched.\n\nThe release flow and `todesktop release` list the channels this changes before\nyou confirm. Because the builds are quarantined in every channel, you can't undo\nonly Stable's release and keep the build on another channel: to move a channel\nforward again, release a newer build.\n\n## CLI: `todesktop release`\n\n```bash\n# Release the latest build to everyone on Stable\nnpx @todesktop/v2 release latest --notes \"Bug fixes and faster startup.\"\n\n# Phased rollout by build number\nnpx @todesktop/v2 release 14 --phases 0:10,24h:50,3d:100 --notes \"v2.4.0\"\n\n# Targeted release to specific platforms on a custom channel\nnpx @todesktop/v2 release b14-9a1f2c --platforms mac,linux --channel beta\n\n# Mark as required or override the smoke-test release gate\nnpx @todesktop/v2 release 14 --required --anyway \"Linux AppImage fix verified manually\"\n```\n\nFlags:\n\n- `BUILD` \u2014 build ID (`b14-9a1f2c`), build number (`14` or `#14`), or `latest`\n  (default).\n- `--phases SPEC` \u2014 comma-separated `<delay>:<percent>` phases (e.g.\n  `0:10,24h:50,3d:100`). Sets `downloads: true` once at 100%.\n- `--platforms LIST` \u2014 comma-separated subset of `mac`, `windows`, `linux`.\n- `--notes TEXT` \u2014 release notes (max 10,000 characters).\n- `--channel ID` \u2014 target channel (default `stable`). Releasing an older build\n  to Stable goes back in every channel: the command says which channels change\n  before it asks for approval, and its JSON has them in `data.wentBack`.\n- `--required` \u2014 mark the release as a\n  [required update](/v2/docs/required-updates).\n- `--anyway REASON` \u2014 override the smoke-test release gate (max 1,000\n  characters; recorded on the release event).\n- `--app ID` \u2014 override the detected app ID.",
+  "releases": "# Releases and the baseline\n\nIn ToDesktop v2, builds are immutable and releasing is a signed rule change.\nWhen you release a build, ToDesktop signs its build record (`record.json`) with\nyour app's update key, signs Linux repository indexes (`apt`, `rpm`, `pacman`)\nwith your OpenPGP key, and updates the edge's routing rules atomically.\n\n## Baseline vs. rollout\n\n- **Baseline** \u2014 the default build for a channel (for example, Stable). Every\n  install on that channel without a newer eligible rollout receives the\n  baseline, and download links serve it immediately.\n- **Rollout** \u2014 a phased or targeted release (percentage schedule, platforms,\n  architectures, countries, continents, or cohorts) layered on top of the\n  baseline. See [Rollouts and phases](/v2/docs/rollouts).\n\nWhen an installed copy checks for updates, ToDesktop evaluates the channel's\nbaseline (plus Stable's baseline if the channel inherits from Stable) and all\nactive rollouts reaching that install, and offers the **highest eligible\n`buildNumber`** strictly greater than the running build.\n\nFor [personalized Mac packages](/v2/docs/personalization), releasing the build\nis the first step. Approve personalization separately with your security key.\nBundled variants with in-app updates also require the organization's pin to\nmatch the eligible build. Releasing alone generates no private packages.\n\n## Preconditions before releasing\n\n- **Permissions & security key** \u2014 requires **Can release** (`canRelease`) or\n  owner permission plus a [security key](/v2/docs/security-keys) in the\n  dashboard (or an owner [approval](/v2/docs/approvals) when called from the\n  CLI).\n- **Active plan** \u2014 requires an active, trialing, or past-due subscription.\n- **Not a test build** \u2014 builds from `todesktop-test` are refused\n  (`test-build`).\n- **Signed platforms** \u2014 macOS and Windows platforms must be signed\n  (`unsigned`); otherwise exclude them via `--platforms`.\n- **Smoke-test release gate** \u2014 if enabled (`blockOnFailure: true`), shipped\n  targets must pass smoke tests unless overridden with a reason (`--anyway`).\n  See [The release gate](/v2/docs/release-gate).\n- **Pinned identifiers** \u2014 `appId`, `macBundleId`, and `windowsAppId` are\n  permanently pinned on your first release.\n\n## Superseding earlier rollouts\n\nReleasing a newer build only affects rollouts in the **same channel**:\n\n- Setting a channel's baseline to a build that already has an active rollout\n  marks that rollout `completed`.\n- Older rollouts with a lower `buildNumber` whose audience is covered by the new\n  release are marked `superseded` (or narrowed to non-overlapping\n  platforms/architectures).\n- Rollouts with a higher `buildNumber` are left untouched.\n\n## Releasing an older build\n\nReleasing a build to everyone that is older than the channel's current baseline\nis a [rollback](/v2/docs/rollbacks). ToDesktop signs a rollback statement for\nthe builds you're going back from (the current baseline, and any builds an\nearlier rollback sent to it), quarantines them, and installs on them downgrade\nto the build you released.\n\nOn a custom channel, this stays in that channel. On **Stable**, it applies to\n**every channel**: a build that's bad on Stable is the same binary everywhere,\nso installs on it in any channel go back, no channel can release it again, and\nother channels change where they had it:\n\n- A channel whose own baseline is one of those builds gets the older build as\n  its baseline, including channels that don't follow Stable (pinned or LTS\n  channels).\n- A channel's rollouts of those builds end.\n- Channels on a different build, such as a beta channel on a newer one, are\n  untouched.\n\nThe release flow and `todesktop release` list the channels this changes before\nyou confirm. Because the builds are quarantined in every channel, you can't undo\nonly Stable's release and keep the build on another channel: to move a channel\nforward again, release a newer build.\n\n## CLI: `todesktop release`\n\n```bash\n# Release the latest build to everyone on Stable\nnpx @todesktop/v2 release latest --notes \"Bug fixes and faster startup.\"\n\n# Phased rollout by build number\nnpx @todesktop/v2 release 14 --phases 0:10,24h:50,3d:100 --notes \"v2.4.0\"\n\n# Targeted release to specific platforms on a custom channel\nnpx @todesktop/v2 release b14-9a1f2c --platforms mac,linux --channel beta\n\n# Mark as required or override the smoke-test release gate\nnpx @todesktop/v2 release 14 --required --anyway \"Linux AppImage fix verified manually\"\n```\n\nFlags:\n\n- `BUILD` \u2014 build ID (`b14-9a1f2c`), build number (`14` or `#14`), or `latest`\n  (default).\n- `--phases SPEC` \u2014 comma-separated `<delay>:<percent>` phases (e.g.\n  `0:10,24h:50,3d:100`). Sets `downloads: true` once at 100%.\n- `--platforms LIST` \u2014 comma-separated subset of `mac`, `windows`, `linux`.\n- `--notes TEXT` \u2014 release notes (max 10,000 characters).\n- `--channel ID` \u2014 target channel (default `stable`). Releasing an older build\n  to Stable goes back in every channel: the command says which channels change\n  before it asks for approval, and its JSON has them in `data.wentBack`.\n- `--required` \u2014 mark the release as a\n  [required update](/v2/docs/required-updates).\n- `--anyway REASON` \u2014 override the smoke-test release gate (max 1,000\n  characters; recorded on the release event).\n- `--app ID` \u2014 override the detected app ID.",
   "rollouts": "# Rollouts and phases\n\nA rollout ships a build to a growing percentage of installs over scheduled\nphases instead of everyone at once.\n\n## How percentage bucketing works\n\nEvery install is assigned a deterministic bucket from `0` to `9,999` using a\n32-bit FNV-1a hash of `<rolloutId>:<installId>`:\n\n- An install is eligible when its bucket is below `percent * 100`.\n- Salting with `rolloutId` ensures different installs go first on each release.\n- Raising the percentage is strictly monotonic \u2014 an install that becomes\n  eligible in an earlier phase is never dropped in a later phase.\n- Requests without an `installId` (such as browser download links) only match\n  once a rollout reaches **100%** (and has `downloads: true`).\n\n## Phase schedules\n\nYou can configure up to **12 phases** with strictly increasing percentages\n(`1\u2013100`):\n\n- **Steady** \u2014 `10%` (1 day) \u2192 `50%` (2 days) \u2192 `100%`\n- **Careful** \u2014 `5%` (1 day) \u2192 `25%` (1 day) \u2192 `50%` (2 days) \u2192 `100%`\n- **Slow** \u2014 `1%` (2 days) \u2192 `5%` (2 days) \u2192 `25%` (3 days) \u2192 `100%`\n- **Test** \u2014 `20%` (2 min) \u2192 `60%` (2 min) \u2192 `100%`\n- **Custom** \u2014 specify exact delays (`s`, `m`, `h`, or `d`) and percentages.\n\n## Controlling a running rollout\n\n- **Pause** _(no security key needed)_ \u2014 stops offering the build to new\n  installs immediately. Installs that already updated keep the build.\n- **Resume** _(security key / approval required)_ \u2014 shifts all future phase\n  timestamps forward by the pause duration so the percentage never jumps\n  unexpectedly.\n- **Advance** _(security key / approval required)_ \u2014 moves the next upcoming\n  phase to now and shifts all later phases earlier by the same delta, preserving\n  spacing between remaining phases.\n- **Cancel** _(no security key needed)_ \u2014 permanently ends the rollout\n  (`state: 'cancelled'`). Installs that already updated keep the build until a\n  newer release or a [rollback](/v2/docs/rollbacks).\n\n## CLI commands\n\nIf only one rollout is running, you can omit `ROLLOUT`.\n\n```bash\n# List active and recent rollouts, baseline, and freeze status\nnpx @todesktop/v2 rollouts list\n\n# Immediate safety actions (no security-key approval needed)\nnpx @todesktop/v2 rollouts pause [ROLLOUT]\nnpx @todesktop/v2 rollouts cancel [ROLLOUT]\n\n# Forward actions (require security-key approval)\nnpx @todesktop/v2 rollouts resume [ROLLOUT]\nnpx @todesktop/v2 rollouts advance [ROLLOUT]\n```\n\nStart a phased rollout with `todesktop release --phases`:\n\n```bash\nnpx @todesktop/v2 release latest --phases 0:10,24h:50,3d:100\n```\n\nEach entry in `--phases` follows `<delay>[s|m|h|d]:<percent>` (bare numbers mean\nseconds).\n\nA rollout gets a [health guardrail](/v2/docs/guardrails) by default, which\npauses it if healthy launches drop. Tune it with `--guardrail`, or turn it off\nwith `--no-guardrail`.\n\n## Errors\n\n- **`invalid-phases`** (exit `2`) \u2014 `--phases` is empty or an entry does not\n  match `^\\d+[smhd]?:\\d{1,3}$`. Use comma-separated specs like\n  `0:10,24h:50,3d:100`.\n- **`which-rollout`** (exit `2`) \u2014 `ROLLOUT` was omitted while more than one\n  rollout is running. Run `todesktop rollouts list` and pass the rollout ID\n  explicitly.\n- **`no-rollout`** (exit `2`) \u2014 `ROLLOUT` was omitted and no rollout is\n  currently running.",
   "targeting": "# Targeting installs\n\nAny release can target a subset of installs. Adding any targeting condition\nautomatically creates a rollout rather than replacing the channel's baseline.\n\n## Match conditions\n\nWhen multiple dimensions are specified, **all** specified dimensions must match\n(logical AND across fields, logical OR within each list; omitted fields match\neverything):\n\n- **`platforms`** \u2014 `mac`, `windows`, `linux`. Useful for platform-specific\n  hotfixes or shipping signed platforms while another platform is unsigned.\n- **`arches`** \u2014 `arm64`, `x64`, `universal`. A `universal` macOS artifact\n  matches both `arm64` and `x64` installs automatically.\n- **`countries`** \u2014 uppercase ISO 3166-1 alpha-2 country codes (`US`, `DE`,\n  `GB`, `JP`, \u2026) resolved from the incoming request's geolocation.\n- **`continents`** \u2014 Cloudflare continent codes: `AF`, `AN`, `AS`, `EU`, `NA`,\n  `OC`, `SA`. (In the dashboard Release Flow, choose either countries or\n  continents.)\n- **`cohorts`** \u2014 installs reporting one or more matching\n  [cohort](/v2/docs/cohorts) names.\n\n## Automatic macOS OS version filtering\n\nYou do not need to target macOS versions manually. Every macOS build records\n`LSMinimumSystemVersion` (`minimumSystemVersion`) from `Info.plist`, and the\nedge automatically compares it against each install's `x-td-os-version` header,\nskipping installs on older macOS versions (`os-too-old`).\n\n> Browser download links do not receive the visitor's macOS version, so\n> OS-version filtering applies to in-app update checks and the macOS web\n> installer (`GET /v2/<appId>/install`).\n\n## Targeting from the CLI\n\nUse `--platforms` on `todesktop release`:\n\n```bash\n# Release to macOS and Linux only (100% of those platforms immediately)\nnpx @todesktop/v2 release latest --platforms mac,linux\n\n# Combine platform targeting with phased rollout\nnpx @todesktop/v2 release latest --platforms windows --phases 0:10,24h:100\n```\n\nPassing `--platforms` without `--phases` creates a 100% rollout (`0:100`) with\n`downloads: true` for those platforms.\n\n## Error: `invalid-platforms`\n\nReturned by the CLI (exit `2`) when `--platforms` is empty or contains any value\nother than `mac`, `windows`, or `linux`. Pass a comma-separated subset such as\n`--platforms mac,windows`.",
   "cohorts": '# Cohorts\n\nA **cohort** is a short string identifier (`^[\\w-]{1,64}$`, such as `internal`,\n`acme-corp`, or `early-access`) that an installed app reports on update checks\n(`x-td-cohorts`) so you can target rollouts at specific groups without creating\na separate channel.\n\n## Cohorts vs. channels\n\n- Use a **[channel](/v2/docs/channels)** (`beta`, `lts`) when you want a\n  permanent named release track with its own baseline, download links, and\n  dashboard tab.\n- Use a **cohort** when you want an ad-hoc audience for targeted rollouts (for\n  example, internal dogfooders or a single customer testing a hotfix).\n\n## How an install joins a cohort\n\n- **From your app** \u2014 call `joinChannel(\'<name>\')` via the updater API; the\n  updater persists the name in `install.json` and sends it on every update\n  check. See [Let users join a channel](/v2/docs/join-channel).\n- **Linux `install.sh`** \u2014 pass `?cohort=<name>` (or\n  `sh -s -- --cohort=<name>`). For `apt`, `dnf`, and `pacman`, `install.sh`\n  encodes the cohort directly into the per-install repository URL\n  (`/v2/<appId>/r/<installId>/<cohort>/...`). For `tar.gz`, it writes the cohort\n  into `install.json`.\n- **Sticky cohorts** \u2014 if an install sends no cohort or channel header, is\n  already running a build newer than Stable\'s baseline (and at least as new as\n  Stable\'s newest rollout), and **exactly one** channel baseline or\n  single-cohort rollout currently offers that build, the edge automatically\n  evaluates it in that cohort and returns `"cohort": "<name>"` so the updater\n  saves it permanently.\n\n```bash\ncurl -fsSL "https://dl.todesktop.com/<appId>/install.sh?cohort=internal" | sh\n```\n\n## Targeting a cohort\n\nIn the dashboard **Release Flow \u203A Audience**, enter one or more cohort names\nunder **Cohorts** to restrict the rollout to installs reporting at least one of\nthose names.\n\n> Because cohorts are reported by the client and trusted by the edge as sent,\n> treat them as release-routing labels rather than access-control secrets.',
@@ -31792,7 +32022,7 @@ var topicContent = {
   "download-links": "# Download links\n\nToDesktop hosts permanent download links on `https://dl.todesktop.com` (or your\n[custom domain](/v2/docs/custom-domains), which omits `<appId>` from the path).\nEvery download link responds with an uncached `302 Found`\n(`Cache-Control: no-store`) redirecting to an immutable, content-addressed file\nURL (`/files/<sha256>/<filename>`).\n\n## URL patterns\n\n### Short links (Stable channel)\n\n- `https://dl.todesktop.com/<appId>` \u2014 auto-detects visitor OS\n  (`Sec-CH-UA-Platform`, then `User-Agent`, fallback `windows`) and picks the\n  default format.\n- `https://dl.todesktop.com/<appId>/<platform>` \u2014 `mac`, `windows`, or `linux`,\n  with default format and arch.\n- `https://dl.todesktop.com/<appId>/<platform>/<format>` \u2014 specific format\n  (`dmg`, `zip`, `pkg`, `installer`, `exe`, `msi`, `msix`, `msix-store`, `deb`,\n  `rpm`, `pacman`, `appimage`, `tar.gz`; `nsis` aliases to `exe`).\n- `https://dl.todesktop.com/<appId>/<platform>/<format>/<arch>` \u2014 explicit\n  architecture (`arm64`, `x64`, or `universal`).\n\n### Explicit v2 and channel links\n\n- `https://dl.todesktop.com/v2/<appId>/download/<platform>/<format>[?arch=arm64|x64|universal]`\n- `https://dl.todesktop.com/v2/<appId>/c/<channel>/download/<platform>/<format>[?arch=...]`\n- `https://dl.todesktop.com/<appId>/install.sh[?cohort=<channel>][&method=tarball]`\n\nWith a custom domain (e.g. `https://downloads.acme.com`), drop `/<appId>`:\n`https://downloads.acme.com/mac/dmg/arm64` or\n`https://downloads.acme.com/install.sh`.\n\n## Default formats when omitted\n\n- **macOS** \u2014 `dmg`, then `zip`, then `pkg`\n- **Windows** \u2014 `exe`\n- **Linux** \u2014 `appimage`, then `deb`, `rpm`, `pacman`, `tar.gz`\n\nDelta files are never served on download links (returns `404`).\n\n## Which build is served\n\nA download link has no `installId`, so it serves the newest of:\n\n1. The channel's **baseline** release, or\n2. A matching rollout that has reached **100%** and has **Serve on download\n   links at 100%** (`downloads: true`) enabled.\n\nA rollout below 100% never changes download links. Before any release exists on\nthe channel, download links return `404`.\n\nWhile [updates are frozen](/v2/docs/freeze), download links keep serving the\nbuild they served when you froze, and releases made during the freeze reach them\nwhen you unfreeze.\n\n## Architecture detection on macOS\n\nWhen `arch` is omitted:\n\n- **macOS** prefers `universal` \u2192 `arm64` \u2192 `x64`. If the build ships separate\n  `arm64` and `x64` files, ToDesktop sends `Accept-CH: Sec-CH-UA-Arch` and\n  `Critical-CH: Sec-CH-UA-Arch` so Chromium browsers retry with the real CPU\n  arch (only the retried request is counted in analytics). Because **Safari and\n  Firefox do not send `Sec-CH-UA-Arch`**, they default to `arm64` \u2014 add an\n  explicit Intel (`.../mac/dmg/x64`) link on your download page if you ship\n  separate Mac builds.\n- **Windows and Linux** ignore browser arch hints and prefer `universal` \u2192 `x64`\n  \u2192 `arm64`.",
   "release-notes": '# Release notes\n\nRelease notes attach human-readable changelog text to a channel baseline or a\nrollout. Because notes are stored in the routing rules rather than inside the\nsigned build record, you can edit or clear them at any time after releasing\nwithout re-signing or rebuilding.\n\n## Writing and editing notes\n\n- **Maximum length** \u2014 10,000 characters (trimmed).\n- **Dashboard** \u2014 write notes in step 1 of the Release Flow (use **Fill from\n  commits** to pre-populate from GitHub commits since the previous release) or\n  edit them anytime from the **Releases** page. Editing release notes does\n  **not** require a security key.\n- **CLI (`todesktop notes set`)**:\n\n```bash\n# Update notes on the Stable baseline\nnpx @todesktop/v2 notes set "Fixed startup crash on Windows 11."\n\n# Update notes on a specific rollout\nnpx @todesktop/v2 notes set "Expanded rollout notes." --rollout r-20261209120000-a1b2c3d4\n\n# Update notes on a custom channel baseline\nnpx @todesktop/v2 notes set "Beta 2 fixes." --channel beta\n```\n\nTo clear release notes completely, clear the field in the dashboard (the CLI\nrequires non-empty text).\n\n## How your app receives notes\n\nWhen an update is offered (`GET /v2/<appId>/update`), notes arrive on\n`state.update.notes` (omitted on rollbacks and when empty) and in webhook/GitHub\nevent payloads as `release.notes`.\n\n```js\nupdates.onChange((state) => {\n  if (state.status === \'ready\' && state.update.notes) {\n    renderPlainTextNotes(state.update.notes);\n  }\n});\n```\n\n> **Security note:** Release notes are unsigned metadata. Render\n> `state.update.notes` as plain text (or with a strict, sanitized Markdown\n> renderer that never injects raw HTML or executable links).',
   "required-updates": "# Required updates\n\nMarking a release as **required** sets `required: true` on the update offer\n(`state.update.required`) and in webhook/GitHub event payloads\n(`release.required`). Use it for critical security fixes or breaking API changes\nwhere older clients should urge users to update.\n\n## Marking a release as required\n\n- **Dashboard** \u2014 in the release flow's **Notes** step, tick **Required\n  update**. The Review step, the approval page and the rollout card show it as\n  **Required**. It can't be changed once the release is out; releasing a rollout\n  to everyone keeps it.\n- **CLI** \u2014 pass `--required` to `todesktop release`:\n\n```bash\nnpx @todesktop/v2 release latest --required --notes \"Critical security fix.\"\n```\n\n## What installed apps do with `required: true`\n\n1. **Daily urgent checks even in manual mode.** When `updates.check` is\n   `'manual'` and `updates.urgent` is `'check-daily'` (the default), the updater\n   still checks once every 24 hours. Ordinary releases are ignored silently,\n   while a `required: true` release (or a signed rollback) transitions the\n   updater to `status: 'available'` so your app can alert the user. The daily\n   check doesn't download it: call `updates.download()` when the user agrees.\n   Set `updates.urgent: 'off'` to disable this behavior. Apps that check on a\n   schedule (the default) take a required release like any other.\n\n2. **Your app decides how to enforce it.** The updater never kills an\n   interactive app on its own solely because `required` is `true` (`required` is\n   unsigned metadata alongside the signed build record). Read\n   `state.update.required` in your update UI to show a prominent banner or\n   modal:\n\n```js\nupdates.onChange((state) => {\n  if (\n    (state.status === 'available' || state.status === 'ready') &&\n    state.update.required\n  ) {\n    showRequiredUpdateModal(state.update.version, state.status === 'ready');\n  }\n});\n```\n\n## What required doesn't change\n\n- **The rollout.** A required release still reaches installs at the pace you\n  set: at 10%, only 10% of installs are offered it.\n- **Later releases.** Required belongs to one release. If you release an\n  ordinary update after a required one, installs that hadn't updated yet are\n  offered the newer release, without `required`.",
-  "guardrails": "# Health guardrails\n\nA health guardrail watches a [rollout](/v2/docs/rollouts)'s launch health\n(checked every **30 seconds**) and automatically **pauses** the rollout if\nhealthy launches drop significantly.\n\n> Guardrails only **pause** a rollout \u2014 they never automatically roll back. Once\n> paused, inspect [Release health](/v2/docs/release-health), then either resume,\n> cancel, or [roll back](/v2/docs/rollbacks).\n\n## Which releases are guarded\n\nEvery rollout gets a guardrail with the default settings below, whether you\nstart it from the dashboard, the CLI or the API, unless you turn it off:\n\n- **Dashboard:** untick the guardrail in **Release Flow \u203A Schedule**.\n- **CLI:** pass `--no-guardrail` to `todesktop release`.\n\nA release to everyone at once (the dashboard's **All at once** for everyone, or\n`todesktop release` without `--phases` or `--platforms`) has no guardrail:\nthere's no rollout to pause, and every install gets it at once. To have a\nrelease watched, release it in phases.\n\n`todesktop rollouts list` and the rollout cards under **Releases** say whether\neach running rollout is guarded.\n\n## Default settings and allowed bounds\n\nChange the settings for a rollout in **Release Flow \u203A Schedule**, or with\n`--guardrail` on `todesktop release`:\n\n- **`floor`** _(default: `98%`, range `50%\u2013100%`)_ \u2014 minimum healthy-launch rate\n  when no baseline comparison is available.\n- **`maxDrop`** _(default: `0.5` percentage points, range `0\u201350`)_ \u2014 maximum\n  allowed drop below the channel's baseline healthy-launch rate.\n- **`minLaunches`** _(default: `200`, range `10\u20131,000,000`)_ \u2014 minimum launches\n  required on the rollout build before judging.\n- **`windowMinutes`** _(default: `360` / 6 hours, range `15\u201310,080` / 15 min to\n  7 days)_ \u2014 sliding observation window.\n\nFrom the CLI, give any of the settings you want to change; the rest keep their\ndefaults:\n\n```bash\nnpx @todesktop/v2 release latest --phases 0:10,24h:50,3d:100 \\\n  --guardrail floor=97,max-drop=1,min-launches=500,window=12h\n```\n\n`floor` and `max-drop` are in percent and percentage points, as in the\ndashboard. `window` is minutes, or a number with `m`, `h` or `d`.\n\n## How breaches are judged\n\nTo avoid false alarms from small samples, guardrails use a one-sided statistical\ntest (`Z = 3.29`, ~1 in 2,000 false-positive rate):\n\n1. **Wait for sample size** \u2014 no action is taken until the rollout build has at\n   least `minLaunches` launches within `windowMinutes`.\n2. **Baseline comparison mode** (when the channel's baseline also has\n   `>= minLaunches` in the window) \u2014 compares the rollout's healthy rate against\n   the baseline's using a pooled two-proportion z-test. Triggers only when the\n   drop exceeds `maxDrop` percentage points **and** `drop > 3.29 * SE`.\n3. **Absolute floor fallback** (when the baseline has fewer than `minLaunches`\n   or no baseline exists) \u2014 computes the upper Wilson score bound at `Z = 3.29`\n   and triggers when `upper < floor`.\n\n## Anti-forgery protections\n\n- Each install counts at most **once per build per hour**.\n- Rollout launches count only from installs that the edge actually offered that\n  rollout to; baseline launches count only from installs seen checking for\n  updates.\n- At most **10 distinct installs per `/24` IPv4 (or `/48` IPv6) network** are\n  counted so a single misbehaving office or bot cannot pause a rollout.\n\nWhen a guardrail pauses a rollout, it writes a pause reason (shown on the\nrollout's card and in `todesktop rollouts list`) and fires `release.paused`\n[webhooks](/v2/docs/webhooks) and [GitHub events](/v2/docs/github-events), with\n`by.type: \"guardrail\"`. Make sure your app calls\n[`healthReady`](/v2/docs/health-ready) so healthy launches are reported\naccurately.\n\n## Errors\n\n- **`invalid-guardrail`** (exit `2`) \u2014 `todesktop release` couldn't read\n  `--guardrail` (it takes `floor=98,max-drop=0.5,min-launches=200,window=6h`, or\n  some of them), got both `--guardrail` and `--no-guardrail`, or got either\n  without `--phases` or `--platforms`: a release to everyone has no rollout to\n  guard.",
+  "guardrails": "# Health guardrails\n\nA health guardrail watches a [rollout](/v2/docs/rollouts)'s launch health\n(checked every **30 seconds**) and automatically **pauses** the rollout if\nhealthy launches drop significantly.\n\n> Guardrails only **pause** a rollout \u2014 they never automatically roll back. Once\n> paused, inspect [Release health](/v2/docs/release-health), then either resume,\n> cancel, or [roll back](/v2/docs/rollbacks).\n\nGuardrails count launches from installs that report in full or in `health` mode.\nAn install whose [reporting](/v2/docs/update-reporting) is `off` still gets the\nrollout, but the guardrail never hears from it.\n\n## Which releases are guarded\n\nEvery rollout gets a guardrail with the default settings below, whether you\nstart it from the dashboard, the CLI or the API, unless you turn it off:\n\n- **Dashboard:** untick the guardrail in **Release Flow \u203A Schedule**.\n- **CLI:** pass `--no-guardrail` to `todesktop release`.\n\nA release to everyone at once (the dashboard's **All at once** for everyone, or\n`todesktop release` without `--phases` or `--platforms`) has no guardrail:\nthere's no rollout to pause, and every install gets it at once. To have a\nrelease watched, release it in phases.\n\n`todesktop rollouts list` and the rollout cards under **Releases** say whether\neach running rollout is guarded.\n\n## Default settings and allowed bounds\n\nChange the settings for a rollout in **Release Flow \u203A Schedule**, or with\n`--guardrail` on `todesktop release`:\n\n- **`floor`** _(default: `98%`, range `50%\u2013100%`)_ \u2014 minimum healthy-launch rate\n  when no baseline comparison is available.\n- **`maxDrop`** _(default: `0.5` percentage points, range `0\u201350`)_ \u2014 maximum\n  allowed drop below the channel's baseline healthy-launch rate.\n- **`minLaunches`** _(default: `200`, range `10\u20131,000,000`)_ \u2014 minimum launches\n  required on the rollout build before judging.\n- **`windowMinutes`** _(default: `360` / 6 hours, range `15\u201310,080` / 15 min to\n  7 days)_ \u2014 sliding observation window.\n\nFrom the CLI, give any of the settings you want to change; the rest keep their\ndefaults:\n\n```bash\nnpx @todesktop/v2 release latest --phases 0:10,24h:50,3d:100 \\\n  --guardrail floor=97,max-drop=1,min-launches=500,window=12h\n```\n\n`floor` and `max-drop` are in percent and percentage points, as in the\ndashboard. `window` is minutes, or a number with `m`, `h` or `d`.\n\n## How breaches are judged\n\nTo avoid false alarms from small samples, guardrails use a one-sided statistical\ntest (`Z = 3.29`, ~1 in 2,000 false-positive rate):\n\n1. **Wait for sample size** \u2014 no action is taken until the rollout build has at\n   least `minLaunches` launches within `windowMinutes`.\n2. **Baseline comparison mode** (when the channel's baseline also has\n   `>= minLaunches` in the window) \u2014 compares the rollout's healthy rate against\n   the baseline's using a pooled two-proportion z-test. Triggers only when the\n   drop exceeds `maxDrop` percentage points **and** `drop > 3.29 * SE`.\n3. **Absolute floor fallback** (when the baseline has fewer than `minLaunches`\n   or no baseline exists) \u2014 computes the upper Wilson score bound at `Z = 3.29`\n   and triggers when `upper < floor`.\n\n## Anti-forgery protections\n\n- Each install counts at most **once per build per hour**.\n- Rollout launches count only from installs that the edge actually offered that\n  rollout to; baseline launches count only from installs seen checking for\n  updates.\n- At most **10 distinct installs per `/24` IPv4 (or `/48` IPv6) network** are\n  counted so a single misbehaving office or bot cannot pause a rollout.\n\nWhen a guardrail pauses a rollout, it writes a pause reason (shown on the\nrollout's card and in `todesktop rollouts list`) and fires `release.paused`\n[webhooks](/v2/docs/webhooks) and [GitHub events](/v2/docs/github-events), with\n`by.type: \"guardrail\"`. Make sure your app calls\n[`healthReady`](/v2/docs/health-ready) so healthy launches are reported\naccurately.\n\n## Errors\n\n- **`invalid-guardrail`** (exit `2`) \u2014 `todesktop release` couldn't read\n  `--guardrail` (it takes `floor=98,max-drop=0.5,min-launches=200,window=6h`, or\n  some of them), got both `--guardrail` and `--no-guardrail`, or got either\n  without `--phases` or `--platforms`: a release to everyone has no rollout to\n  guard.",
   "freeze": "# Freeze updates\n\nFreezing updates stops all update offers across every channel immediately. Use\nit during an incident, outage, or release freeze window when no installed copy\nshould change versions.\n\n## What happens while frozen\n\n- **ToDesktop updater installs** (`GET /v2/<appId>/update`) receive\n  `{ update: false }` \u2014 no forward updates, rollouts, or rollbacks are offered.\n- **Linux package repositories (`apt`, `rpm`, `pacman`)** continue serving the\n  build each install was offered at the exact moment of the freeze (snapshotted\n  in `frozenFrom`), because package managers error if a repository disappears or\n  returns `404`. Any new releases made while frozen wait until you unfreeze.\n- **Download links and the Mac web installer** keep serving the release they\n  served at the moment of the freeze, so new users can still install your app.\n  Releases made while frozen reach download links when you unfreeze. An app\n  frozen before ToDesktop kept that snapshot serves no downloads until it's\n  unfrozen.\n- **Copies of a v1 app moving to this app** aren't offered the move while\n  frozen, since moving is an update.\n- **Instant safety control** \u2014 freezing does **not** require a security key and\n  always works even if the app's billing plan is inactive.\n- **Unfreezing** \u2014 thawing resumes normal rule evaluation and **requires a\n  security key** in the dashboard (or an owner approval from the CLI).\n\n## CLI commands\n\n```bash\n# Freeze updates immediately (requires write token, no security-key approval)\nnpx @todesktop/v2 freeze --reason \"Investigating crash on macOS 15\"\n\n# Unfreeze updates (requires security-key approval)\nnpx @todesktop/v2 unfreeze\n```\n\n`--reason` is optional (max 500 characters) and is recorded in the release log\nand emitted in `release.updates_frozen` hooks.\n\n## Freeze or roll back?\n\nA freeze stops installs from changing versions, but new users still download the\nrelease that was current when you froze. To take a bad build off download links,\n[roll it back](/v2/docs/rollbacks). That works while frozen too: download links\nswitch to the rollback's target right away, and installs move back when you\nunfreeze.",
   "rollbacks": '# Rollbacks\n\nBy default, ToDesktop updaters refuse any build with a lower `buildNumber` to\nprevent downgrade attacks. A **rollback** authorizes installs on specific bad\nbuilds to downgrade safely back to an earlier known-good build.\n\n## How signed rollbacks work\n\n1. **Cryptographic authorization.** ToDesktop\'s release signer signs a\n   `RollbackStatement` with your app\'s update key (and post-quantum key, if\n   enabled).\n2. **Rollback statements never expire.** They are scoped strictly to\n   `fromBuildNumbers`, so a laptop that stayed offline for months still rolls\n   back the first time it reconnects.\n3. **Automatic quarantine.** Every build listed in `fromBuildNumbers` is\n   quarantined \u2014 baselines and rollouts will never offer a quarantined build\n   again.\n4. **Forward releases win.** Once you ship a newer good build (higher\n   `buildNumber` than the bad build), installs jump straight forward to the new\n   build instead of rolling back.\n5. **Urgent delivery.** Even when `updates.check` is `\'manual\'`, daily urgent\n   checks (`updates.urgent: \'check-daily\'`) surface signed rollbacks as\n   `status: \'available\'`.\n\nExample signed `RollbackStatement` payload:\n\n```json\n{\n  "schema": 1,\n  "kind": "rollback",\n  "id": "rb-20261209120000-a1b2c3d4",\n  "appId": "acme-notes",\n  "fromBuildNumbers": [15],\n  "targetBuildId": "b14-9a1f2c",\n  "targetBuildNumber": 14,\n  "issuedAt": "2026-12-09T12:00:00.000Z"\n}\n```\n\n## Target build rules\n\n- `targetBuildNumber` must be strictly lower than every `fromBuildNumber`.\n- The target build must have been **previously released** and have **no unsigned\n  platforms** (rollbacks cover all platforms, so rolling back to an unsigned\n  build is refused with `unsigned`).\n- Rolling back requires **Can release** (`canRelease`) plus a\n  [security key](/v2/docs/security-keys) (or owner approval via CLI), and works\n  even if your subscription plan is inactive.\n\n## Releasing an older build\n\nReleasing an older build to everyone, from the dashboard or with\n`todesktop release`, creates a signed rollback statement covering the channel\'s\ncurrent baseline (and any builds an earlier rollback sent to it).\n\n- **On a custom channel** the rollback applies only to that channel.\n- **On Stable** it applies to **every channel**: installs on the bad builds in\n  any channel downgrade, the builds are quarantined everywhere, other channels\'\n  baselines on those builds (including channels that don\'t follow Stable) become\n  the older build, and their rollouts of those builds end. The release flow and\n  the CLI list the channels this changes before you confirm.\n\n[Webhooks](/v2/docs/webhooks) report this as `release.started` and\n`release.completed` with `release.wentBackFrom` (the build numbers installs went\nback from), not as `release.rolled_back`.\n\n> **Linux package managers (`apt`, `dnf`, `pacman`)** never downgrade packages\n> automatically. To revert package-manager installs, ship a new build with a\n> higher version number.\n\n## CLI: `todesktop rollback`\n\nRolls a running rollout\'s build back to its channel\'s current baseline (or\nStable\'s baseline if the channel inherits from Stable). A rollout on a custom\nchannel is rolled back in that channel only; a rollout on Stable is rolled back\nin every channel:\n\n```bash\nnpx @todesktop/v2 rollback [ROLLOUT] --reason "Crash on launch"\n```\n\nOmit `ROLLOUT` when only one rollout is running.\n\n## Error: `nothing-to-roll-back-to`\n\nReturned by `todesktop rollback` (exit `1`) when the rollout\'s channel has no\nbaseline release to revert to (for example, on the app\'s very first release).\nUse `todesktop rollouts pause` or `todesktop rollouts cancel` instead, then\nrelease a fixed build.',
   "pinned-identifiers": "# Pinned identifiers\n\nDesktop operating systems tie permissions, keychain entries, preferences,\ntaskbar pins, and notification identities to stable app identifiers. Changing\nthem mid-flight breaks updates or creates duplicate installs.\n\nToDesktop automatically pins three identifiers on your app's **first release**:\n\n- **`appId`** \u2014 from `todesktop.config.ts` (`^[a-z0-9][a-z0-9-]{1,62}$`,\n  excluding `ci`, `runtime`, `v2`). Baked into `todesktop-build.json`, state\n  directories, and signed build records.\n- **`macBundleId`** \u2014 `CFBundleIdentifier` from your macOS `.app`'s\n  `Info.plist`. Verified by the macOS updater and used by macOS for TCC\n  permissions, Keychain, and managed preferences.\n- **`windowsAppId`** \u2014 Windows `AppUserModelID`. Defaults to `appId` unless\n  `windows.migrateFrom.appId` overrides it (used when migrating from ToDesktop\n  v1 or electron-builder). Controls taskbar grouping, shortcuts, and Windows\n  notifications.\n\nBefore a platform is released for the first time, its identifier remains\nunpinned and can still be adjusted freely.\n\n## Where identifiers are enforced\n\nToDesktop checks pinned identifiers at three points (failing closed):\n\n1. During CI piece upload (`todesktop upload`).\n2. When joining a multi-platform build record.\n3. At release signing time.\n\n## Errors\n\n### `identifier-changed` (HTTP `409`)\n\nA build's `appId`, `macBundleId`, or `windowsAppId` does not match the value\npinned by an earlier release.\n\n- **Fix:** Restore the original identifier in `Info.plist`,\n  `todesktop.config.ts`, or `windows.migrateFrom` and rebuild. If you\n  intentionally want a new app identity, create a separate ToDesktop app (or a\n  [variant](/v2/docs/variants)).\n\n### `identifier-shared` (HTTP `409`)\n\nA [variant](/v2/docs/variants) build uses the same `macBundleId` or\n`windowsAppId` as its main (parent) app's pinned identifier. Because variants\ninstall side by side on the same machine, they must have distinct OS\nidentifiers.\n\n- **Fix:** Give the variant its own macOS bundle ID (for example\n  `com.acme.notes.staging` instead of `com.acme.notes`) and omit or change\n  `windows.migrateFrom` in the variant's config.",
@@ -31810,34 +32040,37 @@ var topicContent = {
   "lifecycle-hooks": "# Install, update and uninstall hooks\n\nEnable `updates.lifecycleHooks` in `todesktop.config.ts` if your app needs to\nrun setup, migration, or cleanup code during installation, after an update is\napplied, or before uninstallation.\n\n```ts\nimport { defineConfig } from '@todesktop/config';\n\nexport default defineConfig({\n  appId: 'your-app-id',\n  updates: {\n    lifecycleHooks: true,\n  },\n});\n```\n\n## When hooks run\n\nWhen `lifecycleHooks: true`, ToDesktop invokes your app's executable with\n`--todesktop-hook=<name>` (or `--todesktop-hook <name>`):\n\n- **`install`** \u2014 run by the Windows `.exe` installer immediately after\n  installing.\n- **`updated`** \u2014 run on the **new** version's executable once a self-update has\n  been swapped into place (macOS, Windows `.exe`, Linux `tar.gz` and AppImage).\n- **`uninstall`** \u2014 run by the Windows uninstaller before removing the app's\n  files.\n\n> Lifecycle hooks do not run for MSI or MSIX installs on Windows, or for Linux\n> `deb`, `rpm`, or `pacman` packages.\n\nHooks run with `stdin` closed, working directory set to the executable's parent\ndirectory, and a **30-second timeout** (killed if still running).\n\n## Handling hooks in your app\n\nCheck for a lifecycle hook **first thing** on startup \u2014 before creating windows,\ninitializing the updater, or locking single-instance resources \u2014 perform your\nwork, and exit immediately.\n\n### Electron\n\n```js\nconst { app } = require('electron');\nconst { requestedHook } = require('@todesktop/updater/electron');\n\nconst hook = requestedHook(); // 'install' | 'updated' | 'uninstall' | null\nif (hook) {\n  if (hook === 'uninstall') {\n    removeCustomScheduledTasks();\n  }\n  app.exit(0);\n}\n```\n\n### Node\n\n```js\nconst { requestedHook } = require('@todesktop/updater');\n\nconst hook = requestedHook(process.argv);\nif (hook) {\n  // Handle install, updated, or uninstall\n  process.exit(0);\n}\n```\n\n### Rust\n\n```rust\nuse todesktop_updater::hooks::{self, Hook};\n\nif let Some(hook) = hooks::requested() {\n    match hook {\n        Hook::Install => { /* first install setup */ }\n        Hook::Updated => { /* post-update migration */ }\n        Hook::Uninstall => { /* cleanup before removal */ }\n    }\n    std::process::exit(0);\n}\n```\n\n### Other languages\n\nParse `--todesktop-hook=<name>` (or `--todesktop-hook` followed by `<name>`)\nfrom `argv` at the start of `main`, handle `install`, `updated`, or `uninstall`,\nand exit `0`.\n\n## Simpler alternative: detect first run or update on normal launch\n\nIf you only need to run migrations or show a \"What's new\" screen on the **next\nnormal launch** (and don't need an uninstall hook), you do not need\n`updates.lifecycleHooks`. Read `info()` instead:\n\n```js\nconst { launch, previousBuildId, version } = updates.info();\n\nif (launch === 'first-run') {\n  // First launch of this install\n} else if (launch === 'updated') {\n  console.log(`Updated from build ${previousBuildId} to ${version}`);\n}\n```",
   "simulated-updates": "# Preview your update UI\n\nWhen you run your app from source (`electron .`, `tauri dev`, Xcode, or Visual\nStudio), `todesktop-build.json` does not exist, so real updates stay off. Use\nsimulated updates to test banners, progress bars, release notes, and restart\ndialogs during development.\n\n## Electron (`simulatedUpdates`)\n\n`@todesktop/updater/electron` exports `simulatedUpdates()`, which returns an\n`Updates`-compatible object that walks through the real state transitions\nwithout touching disk or network:\n\n```js\nconst { app } = require('electron');\nconst {\n  simulatedUpdates,\n  startUpdates,\n  updateReadyAction,\n} = require('@todesktop/updater/electron');\n\napp.whenReady().then(() => {\n  const updates = app.isPackaged\n    ? startUpdates(app)\n    : simulatedUpdates('update-available', {\n        version: '9.9.9',\n        notes: 'Faster startup and bug fixes.',\n        download: 'automatic',\n        install: 'on-quit',\n        stepMs: 500,\n      });\n\n  updateReadyAction(updates, {\n    showNotification: 'always',\n    showInstallAndRestartPrompt: 'whenInForeground',\n  });\n\n  updates.onChange((state) => {\n    win.webContents.send('update-state', state);\n  });\n\n  // startUpdates() calls start() automatically; simulatedUpdates() waits\n  // until you attach listeners so you don't miss initial transitions.\n  if (!app.isPackaged) updates.start();\n});\n```\n\n### `simulatedUpdates(scenario?, options?)`\n\n- **`scenario`** \u2014 `'update-available'` or `'update-not-available'` (default:\n  `'update-not-available'`). Often wired from an env var such as\n  `process.env.SIMULATE_UPDATES`.\n- **`options.version`** \u2014 simulated version string (default: `'9.9.9'`).\n- **`options.notes`** \u2014 simulated release notes (default: `'Simulated update'`).\n- **`options.download`** \u2014 `'automatic'` or `'manual'` (default: `'automatic'`).\n- **`options.install`** \u2014 `'on-quit'`, `'immediately'`, or `'manual'` (default:\n  `'on-quit'`).\n- **`options.stepMs`** \u2014 delay in milliseconds between `checking` and each\n  `downloading` progress step (`0`, `0.25`, `0.5`, `0.75`, `ready`; default:\n  `500`).\n\nCalling `restart()` or `installOnQuit()` on a simulated updater logs\n`[todesktop simulation] ...` to the console without quitting your dev process.\n`updates.info()` returns `buildId: 'simulated'`, `installKind: 'simulated'`, and\n`version: '0.0.0'`.\n\n> When running Electron from source, macOS notifications display Electron's\n> default app name and icon, and Windows may suppress notifications because no\n> packaged Start Menu shortcut exists for the `AppUserModelID`.\n\n## Native and sidecar clients\n\nWhen running from Xcode, Visual Studio, Go, Qt, Flutter, or `tauri dev`:\n\n- If no `todesktop-updater` sidecar binary is next to the executable, native\n  clients return `null` / `nil` / `nullptr` (`None` in Tauri Rust) so your app\n  runs cleanly with updates disabled.\n- If the real sidecar is present without `todesktop-build.json`, `hello` returns\n  `updates: false`, `state` returns `{ status: 'idle' }`, `healthReady` /\n  `windowShown` / `report` return `null`, and update calls return JSON-RPC error\n  `-32001`.\n- To preview full UI transitions in native apps, point your client's `sidecar`\n  option at a local script speaking the\n  [Updater sidecar protocol](/v2/docs/sidecar-protocol) (emitting `state`\n  notifications over stdout).",
   "update-policy": "# Update policy\n\nThe `updates` block in `todesktop.config.ts` is baked into every build's\n`todesktop-build.json` and controls how installed copies check for, download,\nand install updates.\n\n## Defaults\n\nIf you omit `updates`, ToDesktop uses:\n\n```ts\nimport { defineConfig } from '@todesktop/config';\n\nexport default defineConfig({\n  appId: 'your-app-id',\n  updates: {\n    check: { every: '1h' },\n    download: 'automatic',\n    install: 'on-quit',\n    urgent: 'check-daily',\n    lifecycleHooks: false,\n  },\n});\n```\n\n## Options\n\n### `updates`\n\nEither an object configuring individual fields, or the shorthand `'manual'`,\nwhich expands to:\n\n```ts\n{\n  check: 'manual',\n  download: 'manual',\n  install: 'manual',\n  urgent: 'check-daily',\n}\n```\n\n### `updates.check`\n\nControls background update polling:\n\n- `{ every: '<duration>' }` _(default: `{ every: '1h' }`)_ \u2014 checks on startup\n  and on the given interval. Durations match `^\\d+[smhd]$` (e.g. `'30m'`,\n  `'1h'`, `'6h'`, `'1d'`).\n- `'manual'` \u2014 disables scheduled checks. Only explicit `updates.check()` calls\n  (and daily urgent checks unless `urgent: 'off'`) contact ToDesktop.\n\n### `updates.download`\n\nControls what happens when a check finds a newer build:\n\n- `'automatic'` _(default)_ \u2014 downloads immediately in the background\n  (`status: 'downloading'` \u2192 `'ready'`). Requires `size * 3 + 64 MiB` of free\n  disk space before starting.\n- `'manual'` \u2014 stops at `status: 'available'` until your code calls\n  `updates.download()`.\n\n### `updates.install`\n\nControls when a verified, downloaded update (`status: 'ready'`) is installed:\n`'on-quit'` _(default)_, `'immediately'`, or `'manual'`. See\n[Install on quit or restart now](/v2/docs/install-timing).\n\n### `updates.urgent`\n\nControls background checks for critical releases when `updates.check` is\n`'manual'`:\n\n- `'check-daily'` _(default)_ \u2014 checks once every 24 hours. Ordinary releases\n  are ignored silently; releases marked **required** or signed **rollbacks**\n  transition state to `'available'` (never auto-downloaded).\n- `'off'` \u2014 disables daily urgent checks, so with `check: 'manual'` the updater\n  makes no background update checks. Launch and health reports, which rollout\n  health is measured from, are still sent (see\n  [Manual updates](/v2/docs/manual-updates)).\n\n### `updates.lifecycleHooks`\n\nBoolean (default `false`). When `true`, invokes your app with\n`--todesktop-hook=install|updated|uninstall`. See\n[Install, update and uninstall hooks](/v2/docs/lifecycle-hooks).\n\n## Precedence and overrides\n\n1. **IT admin policy wins over everything.** On managed devices,\n   `UpdatesDisabled = true` puts the updater in\n   `{ status: 'managed', by: 'policy' }`, and `AutomaticDownloads = false`\n   forces `download: 'manual'` and downgrades `install: 'immediately'` to\n   `'on-quit'`. See [IT deployment](/v2/docs/it-deployment).\n2. **Smoke tests override app policy.** When `TODESKTOP_SMOKE_TEST=1` is set\n   during ToDesktop [smoke tests](/v2/docs/smoke-tests), the updater checks\n   every 2 seconds, downloads automatically, and installs immediately.\n3. **Failure back-off.** Repeated local or verification failures for the same\n   build back off automatically (1 min \u2192 5 min \u2192 30 min \u2192 60 min, slowing to 24\n   hours after 3 in-process failures, \xB120% jitter). Transient\n   network/DNS/TLS/5xx errors do not count as strikes, and a newer build resets\n   back-off immediately.",
-  "tauri-plugin": '# Tauri plugin\n\nToDesktop provides a Tauri v2 plugin (`tauri-plugin-todesktop`) and JavaScript\nbindings (`@todesktop/tauri`). The plugin runs the updater in-process in Rust,\nemits state updates to your webview, wires exit/relaunch automatically, and\nhands off bundle swaps to the `todesktop-updater` sidecar.\n\n## 1. Install matching versions\n\nInstall the Rust crate and JS package at matching versions (`@tauri-apps/api` v2\nis a peer dependency):\n\n```bash\ncargo add tauri-plugin-todesktop --manifest-path src-tauri/Cargo.toml\nnpm install @todesktop/tauri\n```\n\n## 2. Register the plugin in Rust\n\nAdd `tauri_plugin_todesktop::init()` in `src-tauri/src/lib.rs`:\n\n```rust\nuse tauri_plugin_todesktop::TodesktopExt;\n\npub fn run() {\n    tauri::Builder::default()\n        .plugin(tauri_plugin_todesktop::init())\n        .setup(|app| {\n            // None during `tauri dev`; Some(&Updates) in ToDesktop builds.\n            if let Some(updates) = app.todesktop().updates() {\n                updates.on_change(|state| {\n                    println!("update state: {state:?}");\n                });\n            }\n            Ok(())\n        })\n        .run(tauri::generate_context!())\n        .expect("error running tauri application");\n}\n```\n\nThe plugin automatically:\n\n- Starts checking on launch according to `todesktop.config.ts`.\n- Calls `window_shown()` on the first `PageLoadEvent::Finished`.\n- Runs `on_quit()` on `RunEvent::Exit` and wires `relaunch_after_exit` for\n  `restart()`.\n- Exposes `globalThis.__TODESKTOP_SMOKE_TEST__` to your webview.\n- Emits `todesktop://update-state` (`STATE_EVENT`) on every state change.\n\n## 3. Add permissions\n\nAllow the plugin\'s commands in `src-tauri/capabilities/default.json`:\n\n```json\n{\n  "permissions": ["core:default", "todesktop:default"]\n}\n```\n\n`todesktop:default` enables all 10 commands (`allow-state`, `allow-check`,\n`allow-download`, `allow-restart`, `allow-install-on-quit`, `allow-info`,\n`allow-channel`, `allow-join-channel`, `allow-health-ready`, `allow-report`).\nEach has a matching `todesktop:deny-*` permission if you want to restrict\nspecific commands.\n\n## 4. Bundle the `todesktop-updater` sidecar\n\nDeclare the sidecar in `src-tauri/tauri.conf.json`:\n\n```json\n{\n  "bundle": {\n    "externalBin": ["binaries/todesktop-updater"]\n  }\n}\n```\n\nAdd `src-tauri/binaries/` to `.gitignore` and download the unsigned sidecar\nbinary for your target triple in CI (and locally before running `tauri build`):\n\n- macOS Apple Silicon:\n  `src-tauri/binaries/todesktop-updater-aarch64-apple-darwin`\n- macOS Universal: `src-tauri/binaries/todesktop-updater-universal-apple-darwin`\n- Windows x64: `src-tauri/binaries/todesktop-updater-x86_64-pc-windows-msvc.exe`\n- Linux x64: `src-tauri/binaries/todesktop-updater-x86_64-unknown-linux-gnu`\n  (download the static `x86_64-unknown-linux-musl` archive so it runs on any\n  glibc version)\n\n> If your project uses `tauri-build < 2.7.0` with `externalBin`, pin Rust\n> `1.99.0` or upgrade `tauri-build` to `>= 2.7.0`. Rust 1.100 changed Cargo\'s\n> build directory layout, causing older `tauri-build` versions to panic with\n> `"Is a directory"`.\n\n## 5. Call the JS API from your frontend\n\n```ts\nimport {\n  channels,\n  health,\n  install,\n  isSmokeTest,\n  updates,\n} from \'@todesktop/tauri\';\n\n// Required once your app UI is usable:\nawait health.ready();\n\n// Subscribe to update states (fires immediately with current state):\nconst unlisten = await updates.subscribe((state) => {\n  if (state.status === \'ready\') {\n    showRestartBanner(state.update.version, state.update.notes);\n  }\n});\n\n// On-demand actions:\nawait updates.check();\nawait updates.download();\nawait updates.restart();\nawait updates.installOnQuit();\n\n// Install info & channels:\nconst info = await install.info();\nconst channel = await channels.current(); // string | null\nawait channels.join(\'beta\'); // pass null for Stable\n\n// Skip quit-blocking confirmation dialogs during smoke tests only:\nif (!isSmokeTest && hasUnsavedWork) {\n  promptToSave();\n}\n```\n\n## Release profile recommendation\n\nIn `src-tauri/Cargo.toml`, keep `panic = "unwind"` (the default \u2014\n`panic = "abort"` would terminate the app if an updater background thread\npanicked). If you optimize for size with `opt-level = "z"`, keep hashing and\ndecompression fast:\n\n```toml\n[profile.release]\nopt-level = "z"\ncodegen-units = 1\nlto = true\nstrip = true\n\n[profile.release.package.sha2]\nopt-level = 3\n[profile.release.package.zstd]\nopt-level = 3\n[profile.release.package.zstd-safe]\nopt-level = 3\n[profile.release.package.zstd-sys]\nopt-level = "s"\n[profile.release.package.flate2]\nopt-level = 3\n[profile.release.package.miniz_oxide]\nopt-level = 3\n[profile.release.package.crc32fast]\nopt-level = 3\n[profile.release.package.adler2]\nopt-level = 3\n[profile.release.package.tar]\nopt-level = 3\n```',
-  "sidecar-protocol": '# Updater sidecar protocol\n\nAny desktop app in any language can use ToDesktop updates by spawning the\n`todesktop-updater` sidecar binary and exchanging newline-delimited JSON-RPC 2.0\nmessages over stdin and stdout.\n\nFor Swift, C# / .NET, Go, Qt C++, and Flutter / Dart, ToDesktop ships ready-made\nclient wrappers via `todesktop integrate --write`. Use this protocol directly if\nyou are building in another language or customizing the integration.\n\n## Spawning the sidecar\n\nLocate the binary beside your app executable (`Contents/MacOS/todesktop-updater`\non macOS, `todesktop-updater.exe` on Windows, `todesktop-updater` on Linux) and\nrun:\n\n```bash\ntodesktop-updater serve --pid <APP_PID> [--app-dir <DIR>]\n```\n\n- **Transport** \u2014 one JSON object per newline (`\\n`) on stdin (app \u2192 sidecar)\n  and stdout (sidecar \u2192 app). Diagnostic logs go to stderr.\n- **Windows** \u2014 spawn with `CREATE_NO_WINDOW` so no console window flashes.\n- **Startup handshake** \u2014 send `hello` first and **wait for its reply** before\n  sending `healthReady` or any other method. Messages sent before `hello`\n  finishes may be dropped.\n- **Concurrency** \u2014 requests run concurrently on worker threads and responses\n  may arrive **out of order**; match responses by `id`. Any method may be sent\n  as a notification (omit `id`) when you don\'t need a response.\n- **Lifetime** \u2014 let the sidecar outlive your app process when exiting for an\n  update; do not kill the sidecar child process on quit.\n\n## Methods (App \u2192 Sidecar)\n\n- `hello` \u2014 params `{ "protocol": 1, "args"?: string[] }`. Pass the CLI\n  arguments you want used on relaunch (`[]` for none). Returns\n  `{ "protocol": 1, "runtime": "0.5.0", "updates": boolean, "smokeTest": boolean, "methods": string[] }`.\n- `state` \u2014 params `{}`. Returns the current `UpdateState` (returns\n  `{ "status": "idle" }` when `updates: false`).\n- `check` \u2014 params `{}`. Checks for updates now (starts downloading if policy is\n  automatic). Returns resulting `UpdateState`.\n- `download` \u2014 params `{}`. Downloads the last available update (for\n  `download: \'manual\'`). Returns resulting `UpdateState`.\n- `restart` \u2014 params `{}`. Stages/applies a ready update, returns\n  `{ "quitting": true }`, then sends a `quit` notification. Fails (`-32000`) if\n  no update is ready or if the update was withdrawn.\n- `installOnQuit` \u2014 params `{}`. Marks a ready update to apply when the app\n  sends `shutdown` and exits. Returns `null`.\n- `info` \u2014 params `{}`. Returns `InstallInfo` (`version`, `buildNumber`,\n  `buildId`, `installId`, `installKind`, `channel`, `channelLocked?`, `launch`,\n  `previousBuildId?`).\n- `channel` \u2014 params `{}`. Returns current channel string or `null` (Stable).\n- `joinChannel` \u2014 params `{ "channel": string | null }`. Persists channel and\n  immediately checks. Returns `UpdateState`.\n- `healthReady` \u2014 params `{}`. Marks the current launch healthy. Returns `null`\n  (safe no-op when `updates: false`).\n- `windowShown` \u2014 params `{}`. Records first-window timing for smoke tests.\n  Returns `null`.\n- `report` \u2014 params `{ "event": "app-...", "data"?: object }`. Emits a custom\n  smoke test timeline event (`event` must match `^app-[a-z0-9-]+$`, max 64\n  chars). Returns `null`.\n- `shutdown` \u2014 params `{}`. Handled synchronously on the stdin loop. Marks clean\n  exit; closing stdin afterward triggers `on_quit()` to apply any pending\n  `installOnQuit` update.\n\n## Notifications (Sidecar \u2192 App)\n\n### `state`\n\nEmitted on every status or download progress change:\n\n```json\n{\n  "jsonrpc": "2.0",\n  "method": "state",\n  "params": {\n    "status": "downloading",\n    "progress": 0.42,\n    "update": {\n      "version": "1.2.0",\n      "buildNumber": 12,\n      "sizeBytes": 4194304,\n      "required": false,\n      "rollback": false\n    }\n  }\n}\n```\n\n### `quit`\n\nEmitted when an update is staged and waiting for the app to exit. Run your app\'s\nnormal quit path, send `shutdown`, close stdin, and exit within **30 seconds**:\n\n```json\n{ "jsonrpc": "2.0", "method": "quit", "params": { "reason": "update" } }\n```\n\n> Always send `shutdown` before closing stdin on normal exit. Closing stdin\n> without `shutdown` is recorded as an unclean exit (`exited-unclean`) in smoke\n> tests.\n\n## JSON-RPC error codes\n\n- `-32700` \u2014 Parse error (invalid JSON line; `id: null`).\n- `-32600` \u2014 Invalid request (missing `method`).\n- `-32601` \u2014 Method not found.\n- `-32602` \u2014 Invalid params (e.g. `report` event name does not start with\n  `app-`).\n- `-32000` \u2014 Operation failed (no update ready, download/apply/policy error).\n- `-32001` \u2014 Updates disabled (not a ToDesktop build / missing\n  `todesktop-build.json`).\n\n## Example session\n\n```json\n-> {"jsonrpc":"2.0","id":1,"method":"hello","params":{"protocol":1,"args":[]}}\n<- {"jsonrpc":"2.0","id":1,"result":{"protocol":1,"runtime":"0.5.0","updates":true,"smokeTest":false,"methods":["hello","state","check","download","restart","installOnQuit","info","channel","joinChannel","healthReady","windowShown","report","shutdown"]}}\n<- {"jsonrpc":"2.0","method":"state","params":{"status":"checking"}}\n<- {"jsonrpc":"2.0","method":"state","params":{"status":"ready","update":{"version":"1.2.0","buildNumber":12,"sizeBytes":4194304,"required":false,"rollback":false}}}\n-> {"jsonrpc":"2.0","id":2,"method":"windowShown"}\n<- {"jsonrpc":"2.0","id":2,"result":null}\n-> {"jsonrpc":"2.0","id":3,"method":"healthReady"}\n<- {"jsonrpc":"2.0","id":3,"result":null}\n-> {"jsonrpc":"2.0","id":4,"method":"restart"}\n<- {"jsonrpc":"2.0","id":4,"result":{"quitting":true}}\n<- {"jsonrpc":"2.0","method":"quit","params":{"reason":"update"}}\n-> {"jsonrpc":"2.0","method":"shutdown"}\n```\n\n## One-shot CLI mode (for scripts and daemons)\n\nIf you don\'t want a persistent JSON-RPC process, invoke the sidecar\nperiodically:\n\n```bash\ntodesktop-updater check [--app-dir DIR]\ntodesktop-updater update [--app-dir DIR] [--after-exit PID [--relaunch]]\n```\n\n`todesktop-updater update` prints a JSON status (`up-to-date`, `deferred`,\n`blocked`, `managed`, `updated`, or `staged`) and exits:\n\n- `0` \u2014 up to date, deferred, blocked, or managed (keep running).\n- `10` \u2014 update installed or staged; exit your process so the supervisor or\n  handoff helper starts the new version.\n- `1` \u2014 error.',
+  "tauri-plugin": '# Tauri plugin\n\nToDesktop provides a Tauri v2 plugin (`tauri-plugin-todesktop`) and JavaScript\nbindings (`@todesktop/tauri`). The plugin runs the updater in-process in Rust,\nemits state updates to your webview, wires exit/relaunch automatically, and\nhands off bundle swaps to the `todesktop-updater` sidecar.\n\n## 1. Install matching versions\n\nInstall the Rust crate and JS package at matching versions (`@tauri-apps/api` v2\nis a peer dependency):\n\n```bash\ncargo add tauri-plugin-todesktop --manifest-path src-tauri/Cargo.toml\nnpm install @todesktop/tauri\n```\n\n## 2. Register the plugin in Rust\n\nAdd `tauri_plugin_todesktop::init()` in `src-tauri/src/lib.rs`:\n\n```rust\nuse tauri_plugin_todesktop::TodesktopExt;\n\npub fn run() {\n    tauri::Builder::default()\n        .plugin(tauri_plugin_todesktop::init())\n        .setup(|app| {\n            // None during `tauri dev`; Some(&Updates) in ToDesktop builds.\n            if let Some(updates) = app.todesktop().updates() {\n                updates.on_change(|state| {\n                    println!("update state: {state:?}");\n                });\n            }\n            Ok(())\n        })\n        .run(tauri::generate_context!())\n        .expect("error running tauri application");\n}\n```\n\nThe plugin automatically:\n\n- Starts checking on launch according to `todesktop.config.ts`.\n- Calls `window_shown()` on the first `PageLoadEvent::Finished`.\n- Runs `on_quit()` on `RunEvent::Exit` and wires `relaunch_after_exit` for\n  `restart()`.\n- Exposes `globalThis.__TODESKTOP_SMOKE_TEST__` to your webview.\n- Emits `todesktop://update-state` (`STATE_EVENT`) on every state change.\n\n## 3. Add permissions\n\nAllow the plugin\'s commands in `src-tauri/capabilities/default.json`:\n\n```json\n{\n  "permissions": ["core:default", "todesktop:default"]\n}\n```\n\n`todesktop:default` enables all 12 commands (`allow-state`, `allow-check`,\n`allow-download`, `allow-restart`, `allow-install-on-quit`, `allow-info`,\n`allow-channel`, `allow-join-channel`, `allow-reporting`, `allow-set-reporting`,\n`allow-health-ready`, `allow-report`). Each has a matching `todesktop:deny-*`\npermission if you want to restrict specific commands.\n\n## 4. Bundle the `todesktop-updater` sidecar\n\nDeclare the sidecar in `src-tauri/tauri.conf.json`:\n\n```json\n{\n  "bundle": {\n    "externalBin": ["binaries/todesktop-updater"]\n  }\n}\n```\n\nAdd `src-tauri/binaries/` to `.gitignore` and download the unsigned sidecar\nbinary for your target triple in CI (and locally before running `tauri build`):\n\n- macOS Apple Silicon:\n  `src-tauri/binaries/todesktop-updater-aarch64-apple-darwin`\n- macOS Universal: `src-tauri/binaries/todesktop-updater-universal-apple-darwin`\n- Windows x64: `src-tauri/binaries/todesktop-updater-x86_64-pc-windows-msvc.exe`\n- Linux x64: `src-tauri/binaries/todesktop-updater-x86_64-unknown-linux-gnu`\n  (download the static `x86_64-unknown-linux-musl` archive so it runs on any\n  glibc version)\n\n> If your project uses `tauri-build < 2.7.0` with `externalBin`, pin Rust\n> `1.99.0` or upgrade `tauri-build` to `>= 2.7.0`. Rust 1.100 changed Cargo\'s\n> build directory layout, causing older `tauri-build` versions to panic with\n> `"Is a directory"`.\n\n## 5. Call the JS API from your frontend\n\n```ts\nimport {\n  channels,\n  health,\n  install,\n  isSmokeTest,\n  updates,\n} from \'@todesktop/tauri\';\n\n// Required once your app UI is usable:\nawait health.ready();\n\n// Subscribe to update states (fires immediately with current state):\nconst unlisten = await updates.subscribe((state) => {\n  if (state.status === \'ready\') {\n    showRestartBanner(state.update.version, state.update.notes);\n  }\n});\n\n// On-demand actions:\nawait updates.check();\nawait updates.download();\nawait updates.restart();\nawait updates.installOnQuit();\n\n// Install info & channels:\nconst info = await install.info();\nconst channel = await channels.current(); // string | null\nawait channels.join(\'beta\'); // pass null for Stable\n\n// Skip quit-blocking confirmation dialogs during smoke tests only:\nif (!isSmokeTest && hasUnsavedWork) {\n  promptToSave();\n}\n```\n\n## Release profile recommendation\n\nIn `src-tauri/Cargo.toml`, keep `panic = "unwind"` (the default \u2014\n`panic = "abort"` would terminate the app if an updater background thread\npanicked). If you optimize for size with `opt-level = "z"`, keep hashing and\ndecompression fast:\n\n```toml\n[profile.release]\nopt-level = "z"\ncodegen-units = 1\nlto = true\nstrip = true\n\n[profile.release.package.sha2]\nopt-level = 3\n[profile.release.package.zstd]\nopt-level = 3\n[profile.release.package.zstd-safe]\nopt-level = 3\n[profile.release.package.zstd-sys]\nopt-level = "s"\n[profile.release.package.flate2]\nopt-level = 3\n[profile.release.package.miniz_oxide]\nopt-level = 3\n[profile.release.package.crc32fast]\nopt-level = 3\n[profile.release.package.adler2]\nopt-level = 3\n[profile.release.package.tar]\nopt-level = 3\n```',
+  "sidecar-protocol": '# Updater sidecar protocol\n\nAny desktop app in any language can use ToDesktop updates by spawning the\n`todesktop-updater` sidecar binary and exchanging newline-delimited JSON-RPC 2.0\nmessages over stdin and stdout.\n\nFor Swift, C# / .NET, Go, Qt C++, and Flutter / Dart, ToDesktop ships ready-made\nclient wrappers via `todesktop integrate --write`. Use this protocol directly if\nyou are building in another language or customizing the integration.\n\n## Spawning the sidecar\n\nLocate the binary beside your app executable (`Contents/MacOS/todesktop-updater`\non macOS, `todesktop-updater.exe` on Windows, `todesktop-updater` on Linux) and\nrun:\n\n```bash\ntodesktop-updater serve --pid <APP_PID> [--app-dir <DIR>]\n```\n\n- **Transport** \u2014 one JSON object per newline (`\\n`) on stdin (app \u2192 sidecar)\n  and stdout (sidecar \u2192 app). Diagnostic logs go to stderr.\n- **Windows** \u2014 spawn with `CREATE_NO_WINDOW` so no console window flashes.\n- **Startup handshake** \u2014 send `hello` first and **wait for its reply** before\n  sending `healthReady` or any other method. Messages sent before `hello`\n  finishes may be dropped.\n- **Concurrency** \u2014 requests run concurrently on worker threads and responses\n  may arrive **out of order**; match responses by `id`. Any method may be sent\n  as a notification (omit `id`) when you don\'t need a response.\n- **Lifetime** \u2014 let the sidecar outlive your app process when exiting for an\n  update; do not kill the sidecar child process on quit.\n\n## Methods (App \u2192 Sidecar)\n\n- `hello` \u2014 params `{ "protocol": 1, "args"?: string[] }`. Pass the CLI\n  arguments you want used on relaunch (`[]` for none). Returns\n  `{ "protocol": 1, "runtime": "0.5.0", "updates": boolean, "smokeTest": boolean, "methods": string[] }`.\n- `state` \u2014 params `{}`. Returns the current `UpdateState` (returns\n  `{ "status": "idle" }` when `updates: false`).\n- `check` \u2014 params `{}`. Checks for updates now (starts downloading if policy is\n  automatic). Returns resulting `UpdateState`.\n- `download` \u2014 params `{}`. Downloads the last available update (for\n  `download: \'manual\'`). Returns resulting `UpdateState`.\n- `restart` \u2014 params `{}`. Stages/applies a ready update, returns\n  `{ "quitting": true }`, then sends a `quit` notification. Fails (`-32000`) if\n  no update is ready or if the update was withdrawn.\n- `installOnQuit` \u2014 params `{}`. Marks a ready update to apply when the app\n  sends `shutdown` and exits. Returns `null`.\n- `info` \u2014 params `{}`. Returns `InstallInfo` (`version`, `buildNumber`,\n  `buildId`, `installId`, `installKind`, `channel`, `channelLocked?`, `launch`,\n  `previousBuildId?`, and from 0.9.0 `reporting`, `reportingLocked?`).\n- `channel` \u2014 params `{}`. Returns current channel string or `null` (Stable).\n- `joinChannel` \u2014 params `{ "channel": string | null }`. Persists channel and\n  immediately checks. Returns `UpdateState`.\n- `reporting` \u2014 params `{}`. Returns how much the install reports: `"full"`,\n  `"health"` or `"off"` (0.9.0+; see\n  [Limit what installs report](/v2/docs/update-reporting)).\n- `setReporting` \u2014 params `{ "reporting": "full" | "health" | "off" }`. Saves it\n  for this install, from the next request on, and returns the mode now followed.\n  Fails (`-32000`) when the organization\'s policy sets it. Give the default for\n  installs that have saved none as the sidecar starts:\n  `serve --pid <PID> --reporting health`.\n- `healthReady` \u2014 params `{}`. Marks the current launch healthy. Returns `null`\n  (safe no-op when `updates: false`).\n- `windowShown` \u2014 params `{}`. Records first-window timing for smoke tests.\n  Returns `null`.\n- `report` \u2014 params `{ "event": "app-...", "data"?: object }`. Emits a custom\n  smoke test timeline event (`event` must match `^app-[a-z0-9-]+$`, max 64\n  chars). Returns `null`.\n- `shutdown` \u2014 params `{}`. Handled synchronously on the stdin loop. Marks clean\n  exit; closing stdin afterward triggers `on_quit()` to apply any pending\n  `installOnQuit` update.\n\n## Notifications (Sidecar \u2192 App)\n\n### `state`\n\nEmitted on every status or download progress change:\n\n```json\n{\n  "jsonrpc": "2.0",\n  "method": "state",\n  "params": {\n    "status": "downloading",\n    "progress": 0.42,\n    "update": {\n      "version": "1.2.0",\n      "buildNumber": 12,\n      "sizeBytes": 4194304,\n      "required": false,\n      "rollback": false\n    }\n  }\n}\n```\n\n### `quit`\n\nEmitted when an update is staged and waiting for the app to exit. Run your app\'s\nnormal quit path, send `shutdown`, close stdin, and exit within **30 seconds**:\n\n```json\n{ "jsonrpc": "2.0", "method": "quit", "params": { "reason": "update" } }\n```\n\n> Always send `shutdown` before closing stdin on normal exit. Closing stdin\n> without `shutdown` is recorded as an unclean exit (`exited-unclean`) in smoke\n> tests.\n\n## JSON-RPC error codes\n\n- `-32700` \u2014 Parse error (invalid JSON line; `id: null`).\n- `-32600` \u2014 Invalid request (missing `method`).\n- `-32601` \u2014 Method not found.\n- `-32602` \u2014 Invalid params (e.g. `report` event name does not start with\n  `app-`).\n- `-32000` \u2014 Operation failed (no update ready, download/apply/policy error).\n- `-32001` \u2014 Updates disabled (not a ToDesktop build / missing\n  `todesktop-build.json`).\n\n## Example session\n\n```json\n-> {"jsonrpc":"2.0","id":1,"method":"hello","params":{"protocol":1,"args":[]}}\n<- {"jsonrpc":"2.0","id":1,"result":{"protocol":1,"runtime":"0.5.0","updates":true,"smokeTest":false,"methods":["hello","state","check","download","restart","installOnQuit","info","channel","joinChannel","healthReady","windowShown","report","shutdown"]}}\n<- {"jsonrpc":"2.0","method":"state","params":{"status":"checking"}}\n<- {"jsonrpc":"2.0","method":"state","params":{"status":"ready","update":{"version":"1.2.0","buildNumber":12,"sizeBytes":4194304,"required":false,"rollback":false}}}\n-> {"jsonrpc":"2.0","id":2,"method":"windowShown"}\n<- {"jsonrpc":"2.0","id":2,"result":null}\n-> {"jsonrpc":"2.0","id":3,"method":"healthReady"}\n<- {"jsonrpc":"2.0","id":3,"result":null}\n-> {"jsonrpc":"2.0","id":4,"method":"restart"}\n<- {"jsonrpc":"2.0","id":4,"result":{"quitting":true}}\n<- {"jsonrpc":"2.0","method":"quit","params":{"reason":"update"}}\n-> {"jsonrpc":"2.0","method":"shutdown"}\n```\n\n## One-shot CLI mode (for scripts and daemons)\n\nIf you don\'t want a persistent JSON-RPC process, invoke the sidecar\nperiodically:\n\n```bash\ntodesktop-updater check [--app-dir DIR]\ntodesktop-updater update [--app-dir DIR] [--after-exit PID [--relaunch]]\n```\n\n`todesktop-updater update` prints a JSON status (`up-to-date`, `deferred`,\n`blocked`, `managed`, `updated`, or `staged`) and exits:\n\n- `0` \u2014 up to date, deferred, blocked, or managed (keep running).\n- `10` \u2014 update installed or staged; exit your process so the supervisor or\n  handoff helper starts the new version.\n- `1` \u2014 error.',
   "daemons": "# Daemons and tray apps\n\nBackground daemons and menu-bar/tray apps are rarely quit by users. Configure\n`updates.install: 'immediately'` so verified updates apply right away, and use\n`linux.service` to install and manage a `systemd` unit on Linux.\n\n## Immediate updates\n\nIn `todesktop.config.ts`, set `updates.install` to `'immediately'`:\n\n```ts\nimport { defineConfig } from '@todesktop/config';\n\nexport default defineConfig({\n  appId: 'acme-agent',\n  productName: 'Acme Agent',\n  description: 'Background sync agent for Acme',\n  maintainer: 'Acme Inc <support@acme.com>',\n  updates: {\n    check: { every: '1h' },\n    download: 'automatic',\n    install: 'immediately',\n  },\n  linux: {\n    apps: { x64: 'dist/linux-x64' },\n    executable: 'acme-agent',\n    formats: ['deb', 'rpm', 'pacman', 'tar.gz'],\n    service: {\n      description: 'Acme Agent',\n      args: ['--serve'],\n    },\n  },\n});\n```\n\nWith `install: 'immediately'`, as soon as an update finishes downloading and\npasses signature and hash verification, the updater triggers a restart\nautomatically.\n\n- **Electron**: `updateReadyAction()` automatically becomes a no-op when\n  `install: 'immediately'`.\n- **IT policy override**: If an organization sets `AutomaticDownloads = false`,\n  `install: 'immediately'` is downgraded to `'on-quit'`.\n\n## Supervised daemons (systemd, launchd, Windows Service)\n\nWhen an OS supervisor restarts your process automatically (`systemd`\n`Restart=always`, `launchd` `KeepAlive`, or Windows Service Manager), **exit\ncleanly** instead of spawning a second copy of your binary:\n\n### Rust (`todesktop-updater`)\n\nOmit `relaunch_by_spawning()` so `Updates` exits `0` after swapping the\n`current` version pointer, letting the supervisor launch the new binary:\n\n```rust\nuse todesktop_updater::{Updater, Updates};\n\nfn main() {\n    if let Ok(updater) = Updater::from_current_exe() {\n        let updates = Updates::new(updater);\n        updates.quit_with(|| std::process::exit(0));\n        updates.start();\n\n        // Bind sockets / start serving, then report healthy:\n        start_server();\n        updates.health_ready();\n    }\n}\n```\n\n### Node (`@todesktop/updater`)\n\n```js\nconst { Updates } = require('@todesktop/updater');\n\nconst updates = Updates.fromCurrentExe();\nupdates.quitWith(async () => {\n  await server.close();\n  process.exit(0);\n});\nprocess.on('exit', () => updates.onQuit());\nupdates.start();\n\nawait server.listen(8080);\nupdates.healthReady();\n```\n\n### One-shot sidecar polling\n\nFor scripts or daemons that don't keep `serve` open, invoke\n`todesktop-updater update --after-exit <PID>` on a timer. If it exits `10`, exit\nyour daemon so the supervisor launches the updated version.\n\n## Linux `linux.service` (`systemd`)\n\nSetting `linux.service` adds a `systemd` service unit to your Linux packages:\n\n- `linux.service.description` _(required)_ \u2014 `Description=` in the unit file.\n- `linux.service.args` _(optional, default `[]`)_ \u2014 CLI arguments appended to\n  `ExecStart=`.\n\n### In `deb`, `rpm`, and `pacman` packages\n\nToDesktop installs `/etc/systemd/system/<appId>.service` (or\n`/usr/lib/systemd/system/<appId>.service`):\n\n```ini\n[Unit]\nDescription=Acme Agent\nAfter=network-online.target\n\n[Service]\nExecStart=/opt/acme-agent/acme-agent --serve\nRestart=always\nRestartSec=1\n\n[Install]\nWantedBy=multi-user.target\n```\n\n- **Post-install**: runs `systemctl daemon-reload`,\n  `systemctl enable <appId>.service`, and `systemctl restart <appId>.service`\n  when systemd is running.\n- **Pre-remove**: disables and stops the service on uninstall (skipped during\n  package upgrades).\n- **No desktop menu entry**: omit `linux.icon` on headless daemons so packages\n  do not create an application launcher entry.\n\n### In `tar.gz` via `install.sh`\n\n`install.sh` unpacks to\n`${XDG_DATA_HOME:-$HOME/.local/share}/<appId>/versions/<buildId>`, updates the\n`current` symlink, links `$HOME/.local/bin/<executable>`, and installs a user\nsystemd unit at `~/.config/systemd/user/<appId>.service` (or a system unit under\n`/etc/systemd/system/` when run as root). If systemd is unavailable, it prints\nthe direct run command instead; if `Linger=no`, it notes\n`loginctl enable-linger` so the service stays running after logout.",
   "updater-versions": "# Updater versions\n\nAll ToDesktop v2 updater packages (`@todesktop/updater`, `@todesktop/tauri`,\n`tauri-plugin-todesktop`, `todesktop-updater`, and the standalone sidecar\narchives) share a single semantic version number.\n\nEvery HTTP request the updater makes to ToDesktop includes the header\n`x-td-runtime-version: <semver>`, and your app's active installs by runtime\nversion are tracked in analytics.\n\n## Support policy\n\n- **24-month full support window** \u2014 every runtime released within the past 24\n  months retains full feature compatibility.\n- **Update checks forever** \u2014 older runtimes are always answered and offered new\n  releases so installed apps can always upgrade to a newer build and runtime.\n- **Additive wire contract** \u2014 update response fields are never removed or\n  changed in meaning for existing runtimes; new capabilities are gated on\n  `x-td-runtime-version`.\n- **Feature retirement** \u2014 legacy compatibility behavior is only retired once\n  active installs using it stay below **0.5% for 90 consecutive days**, after\n  notifying affected accounts.\n\n## Minimum updater version on uploads\n\nBecause updater dependencies are pinned in lockfiles, ToDesktop enforces a\nminimum updater version floor on new CI uploads so new builds don't ship known\nupdater bugs.\n\n- **Current minimum floor**: `0.2.0` (earlier `0.1.x` runtimes could not apply\n  rollbacks and could fail to spawn the handoff helper).\n\n### How uploads are checked\n\n1. **`todesktop upload`** inspects the built app and project before uploading:\n   - `@todesktop/updater-<os>-<arch>` (or `darwin-universal`) inside the built\n     app directory.\n   - `todesktop-updater` in `Cargo.lock` (for Tauri and Rust apps).\n   - `node_modules/@todesktop/updater/package.json` walking up from\n     `todesktop.config.ts`. If multiple copies are found, the oldest version is\n     checked.\n2. **ToDesktop's edge** also enforces the floor server-side when pieces are\n   uploaded.\n3. **Standalone sidecars** (downloaded directly without npm or Cargo) cannot be\n   inspected automatically by `todesktop upload` \u2014 keep the pinned version in\n   your CI download URL up to date.\n\n## Upgrading the updater\n\n### Electron and Node\n\n```bash\nnpm install @todesktop/updater@latest\n```\n\n### Tauri\n\nUpdate `tauri-plugin-todesktop` and `@todesktop/tauri` together, and match the\n`todesktop-updater` sidecar version in your CI workflow:\n\n```bash\ncargo update -p tauri-plugin-todesktop -p todesktop-updater --manifest-path src-tauri/Cargo.toml\nnpm install @todesktop/tauri@latest\n```\n\n### Native sidecar archives\n\nSidecar archives are published at immutable versioned URLs (there is no `latest`\nalias):\n\n```\nhttps://dl.todesktop.com/v2/runtime/<version>/todesktop-updater-<version>-<target>.<tar.gz|zip>\n```\n\nChecksums and release metadata sit beside each release at `SHA256SUMS` and\n`manifest.json`.",
+  "update-reporting": "# Limit what installs report\n\nEvery installed copy checks for updates, and by default also reports its\nlaunches and update results, which is what your dashboard's analytics and\nrollout guardrails are made from. The updater's **reporting** setting lets your\napp, or an organization's IT policy, send less. It needs runtime 0.9.0 or later.\n\nLimiting reporting never changes which updates an install gets: it's still\noffered every release, percentage rollouts and channels included.\n\n## The three modes\n\n| Mode             | What the install sends                                                          | What ToDesktop keeps                                                                                                                                                 |\n| ---------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `full` (default) | Update checks, launches, healthy launches, update results, how it was installed | Everything on your **Analytics** pages, keyed by a hash of the install ID                                                                                            |\n| `health`         | Update checks, launches and healthy launches                                    | Only what a rollout's guardrail counts: that the install checked and its launches (both for 8 days), and which rollout offered it a build (until that rollout ends). |\n| `off`            | Update checks only                                                              | Nothing about the install. Each check adds one to an anonymous daily count.                                                                                          |\n\nIn every mode an update check carries the install ID, platform, architecture, OS\nversion, current build and channel, because that's what decides the answer: a\npercentage rollout picks installs by their ID, and a release can require a\nminimum OS version. A check from a `health` or `off` install also says so, and\nToDesktop then answers it without counting the install.\n\nWhat `health` and `off` leave out:\n\n- **Update results** (downloaded, installed, failed and why) \u2014 not sent.\n- **Install kind and policy flags** (how the copy was installed, whether IT\n  manages it) \u2014 not sent.\n- **The install ID on downloads** \u2014 update files are fetched anonymously.\n- **Launches** \u2014 `off` sends none; `health` sends them for guardrails only.\n\n## What you lose\n\n- **Installed base, adoption, breakdowns and install sources** count neither\n  `health` nor `off` installs. The **Installed base** page says how many update\n  checks came from installs that limit reporting in the last 7 days, so you can\n  judge how much the numbers leave out.\n- **Rollout guardrails** still count `health` installs: their launches after an\n  update are compared with healthy launches as usual. They don't hear from `off`\n  installs at all, so a bad release that only breaks those installs isn't caught\n  automatically.\n- **Release health** counts the launches and healthy launches of `health`\n  installs, and nothing from `off` installs. Update failures reach it from\n  `full` installs only.\n\n## Choosing the mode\n\nThe mode an install follows is the first of these that's set:\n\n1. The organization's `Reporting` policy (see\n   [IT deployment](/v2/docs/it-deployment)).\n2. What your app saved with `setReporting`. It's kept with the install, like its\n   channel, and applies from the next request.\n3. The default your app gives when it starts the updater.\n4. `full`.\n\nGive the default **as the updater starts**, not afterwards: the updater reports\nthe launch and makes its first check as it starts. Use `setReporting` for a\nprivacy setting your users can change.\n\n### Electron\n\n```js\nconst { startUpdates } = require('@todesktop/updater/electron');\n\n// The default for installs that haven't chosen. null in a build\n// ToDesktop didn't make.\nconst updates = startUpdates(app, { reporting: 'health' });\n\n// From your settings screen:\nupdates?.setReporting('off'); // 'full' | 'health' | 'off'\n\nconst mode = updates?.reporting();\n```\n\n### Tauri\n\n```rust\nuse tauri_plugin_todesktop::{Builder, Reporting};\n\ntauri::Builder::default()\n    .plugin(Builder::new().reporting(Reporting::Health).build())\n```\n\n```ts\nimport { reporting } from '@todesktop/tauri';\n\nawait reporting.set('off');\nconst mode = await reporting.current(); // 'full' | 'health' | 'off'\n```\n\n`todesktop:default` allows both commands (`allow-reporting`,\n`allow-set-reporting`).\n\n### Swift\n\n```swift\nlet updater = ToDesktop.Updater.start(reporting: .health)\ntry await updater?.setReporting(.off)\nlet mode = try await updater?.reporting()\n```\n\n### C# / WinUI\n\n```csharp\nvar updater = ToDesktop.Updater.Start(reporting: \"health\");\nif (updater is not null) await updater.SetReportingAsync(\"off\");\n```\n\n### Go\n\n```go\nupdater, err := todesktopupdater.Start(todesktopupdater.Options{\n    Reporting: todesktopupdater.ReportingHealth,\n})\nmode, err := updater.SetReporting(ctx, todesktopupdater.ReportingOff)\n```\n\n### Qt\n\n```cpp\nToDesktop::UpdaterOptions options;\noptions.reporting = \"health\";\nauto *updater = ToDesktop::Updater::start(options);\nif (updater) updater->setReporting(\"off\");\n```\n\n### Flutter / Dart\n\n```dart\nfinal updater = await ToDesktopUpdater.start(reporting: 'health');\nawait updater?.setReporting('off');\n```\n\n### Sidecar JSON-RPC\n\nStart the sidecar with the default, then call `reporting` and `setReporting`:\n\n```sh\ntodesktop-updater serve --pid <your PID> --reporting health\n```\n\n```json\n{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"reporting\"}\n{\"jsonrpc\":\"2.0\",\"id\":6,\"method\":\"setReporting\",\"params\":{\"reporting\":\"off\"}}\n```\n\nA sidecar older than 0.9.0 ignores `--reporting` and reports in full, and\nanswers both calls with `-32601`. Check that `hello`'s `methods` lists\n`setReporting` if your app may ship with an older one.\n\n## Locked by IT policy\n\nIf an organization sets the `Reporting` managed preference,\n`info().reportingLocked` is `true` and `setReporting()` fails\n(`\"reporting is set by your organization\"`). Show the setting as read-only:\n\n```js\nconst { reporting, reportingLocked } = updates.info();\nif (reportingLocked) {\n  // \"Managed by your organization\"\n}\n```\n\nA policy, saved setting or sidecar flag with a value the updater doesn't know\ncounts as `off`, never `full`.\n\n## Linux package installs\n\nFor `deb`, `rpm` and `pacman` installs, the setting covers the app's own update\nchecks and reports. The system's package manager (`apt`, `dnf`, `pacman`)\nfetches from the app's repository separately, with the install's ID in the\nrepository URL, and those fetches still count the install as active.",
   "smoke-tests": "# Smoke tests\n\nAfter every CI build finishes, ToDesktop automatically installs, launches, and\nupdates it on clean machines before you release it. Results, logs, and\nscreenshots are kept for **90 days**.\n\n## Turning smoke tests on and off\n\nSmoke tests are **on by default** for every app. Turn them off (or back on) in\n**Settings \u203A Smoke tests**. While they're off:\n\n- New builds aren't tested automatically. You can still start a run from a\n  build's **Smoke tests** tab.\n- The [release gate](/v2/docs/release-gate) lets builds without a smoke run\n  through. A build that did get a run is still checked against its results.\n- `todesktop builds wait --until smoke` stops with `smoke-not-run` once the\n  build is ready, since no run is coming.\n\nSmoke machines use private test cohorts and send `x-td-smoke: 1` so smoke tests\nnever pollute analytics or touch real users.\n\n## Test machines\n\nEach machine installs the platform's self-updating format (package managers and\nLinux tarballs are not smoke tested):\n\n- **`ubuntu-22.04-x64-appimage`** _(Linux x64 `appimage`, default)_ \u2014 Cloudflare\n  Container running Ubuntu 22.04.\n- **`macos-15-arm64-dmg`** _(macOS arm64 `dmg`, default)_ \u2014 GitHub-hosted\n  `macos-15` runner.\n- **`windows-2025-x64-exe`** _(Windows x64 `exe`, default)_ \u2014 GitHub-hosted\n  `windows-2025` runner.\n- **`ubuntu-24.04-x64-appimage`** _(Linux x64 `appimage`, optional)_ \u2014 enable in\n  **Settings \u203A Smoke tests**.\n- **`debian-12-x64-appimage`** _(Linux x64 `appimage`, optional)_ \u2014 enable in\n  **Settings \u203A Smoke tests**.\n\nIf a build does not ship the machine's format (for example, a Linux build\nwithout `'appimage'` in `linux.formats`), that machine is marked `skipped`.\n\n## Journeys run on each machine\n\n1. **Fresh install (`fresh`)** \u2014 installs the build on a clean machine, launches\n   it, verifies configured URL schemes / file associations, waits for\n   [`healthReady`](/v2/docs/health-ready), idles 20 seconds, and captures\n   measurements and a screenshot.\n2. **Update from your live release (`update`)** \u2014 installs your currently live\n   Stable baseline, lets it settle, then offers the new build to the machine's\n   private cohort and verifies the full download, signature verification, swap,\n   relaunch, and `healthReady`. Skipped before your first release.\n3. **Next update from this build (`next`)** \u2014 reinstalls the build onto itself\n   (`TODESKTOP_SMOKE_TEST_REINSTALL=1`) to prove its updater can deliver future\n   updates.\n4. **Update from your v1 app (`v1`)** \u2014 for apps\n   [moving from ToDesktop v1](/v2/docs/move-from-v1), installs your live v1\n   release and verifies it upgrades cleanly to v2.\n\nOn **Update from your live release** and **Next update**, the **Update ready**\nscreenshot shows the desktop after the updater verifies the download and before\nit restarts the app. The running app supplies the UI, so the first journey shows\nthe live release and the second shows the new build. Silent updates may show no\nprompt. Older runtimes and machines that cannot capture the screen still report\nthe download without a screenshot.\n\nIf [App tests](/v2/docs/app-tests) are configured and switched on, they run\nafter the fresh install passes.\n\n## Timeouts and statuses\n\n- **Healthy launch timeout** \u2014 `60s` default (`10\u2013300s` configurable in\n  **Settings \u203A Smoke tests**).\n- **Update download/install window** \u2014 `180s`; quit wait `45s` (sidecar flags\n  `restart-ignored` after `30s`); relaunch wait `90s`.\n- **Machine start deadline** \u2014 `15 min`; whole run timeout \u2014 `45 min`.\n- **`inconclusive`** \u2014 indicates test infrastructure or network trouble rather\n  than an app bug (never marked `passed`, and never blocks releases on its own).\n\n## CLI: `todesktop smoke show`\n\n```bash\n# View per-machine status, step timings, warnings, and trailing output\nnpx @todesktop/v2 smoke show [BUILD | latest]\n\n# Include full app output and runner logs\nnpx @todesktop/v2 smoke show latest --full\n```\n\nWait for both building and smoke tests to settle with\n`todesktop builds wait latest --until smoke`.\n\n## Errors\n\nAll five errors are returned by `todesktop builds wait --until smoke` with exit\ncode **`4`** (`blocked`):\n\n- **`smoke-failed`** \u2014 one or more machines failed. Inspect details with\n  `todesktop smoke show <buildId>`.\n- **`smoke-not-started`** \u2014 ToDesktop could not start the smoke run after\n  retrying for 15 minutes. Retry from the build's **Smoke tests** tab.\n- **`smoke-not-run`** \u2014 smoke tests are off for the app, or no run started\n  within 5 minutes of the build finishing.\n- **`smoke-skipped`** \u2014 every configured machine was skipped (usually because a\n  platform lacks its self-updating format, such as `'appimage'` on Linux).\n- **`smoke-inconclusive`** \u2014 the run ended `inconclusive` and no machine passed\n  or warned. Re-run the smoke test from the dashboard.",
   "release-gate": '# The release gate\n\n[Smoke tests](/v2/docs/smoke-tests) are on by default, and so is **Block\nrelease** (`blockOnFailure: true`) in **Settings \u203A Smoke tests**. Together they\nprevent releasing a build until its smoke tests pass for the platforms you are\nshipping.\n\nConfigure the gate mode in **Settings \u203A Smoke tests** (requires **Can release**\nor owner permission):\n\n- **Block release (can be overridden with a reason)** _(default)_ \u2014 enforces the\n  gate with an audited override.\n- **Warn only** \u2014 displays smoke results in the Release Flow without blocking.\n\n## What the gate checks\n\nThe gate evaluates each `(platform, arch)` target included in your release\nacross **all** smoke runs of that build:\n\n- **Running or queued** \u2014 blocks while a smoke run is still in progress.\n- **Missing** \u2014 blocks if smoke tests are enabled and the build has never had a\n  smoke run.\n- **Failed** \u2014 blocks if the newest tested run for a shipped `(platform, arch)`\n  target ended `failed`. An `inconclusive` or `skipped` re-run does **not**\n  clear an earlier failure \u2014 every machine for that target must pass (or warn)\n  in a subsequent run to clear it.\n- **What never blocks** \u2014 `warning` statuses, `inconclusive` runs (with no prior\n  failure), targets never tested by any smoke machine, and\n  [App tests](/v2/docs/app-tests).\n\n## When smoke tests are off\n\nIf you turn smoke tests off in **Settings \u203A Smoke tests**, builds aren\'t tested\nautomatically, and the gate lets a build with no smoke run through without a\nreason. A build that does have a run (one you started from its **Smoke tests**\ntab, or one from before you turned tests off) is still gated on its results\nwhile **Block release** is on. To stop the gate from blocking on any results,\nchoose **Warn only**.\n\n## Ways past a blocked release\n\n1. **Fix and rebuild**, or re-run a flaky smoke test from the build\'s **Smoke\n   tests** tab.\n2. **Exclude failing platforms** \u2014 the gate only checks targets in your\n   rollout\'s scope, so releasing unaffected platforms with `--platforms` is\n   allowed without overriding.\n3. **Override with a reason** \u2014 pass `--anyway "REASON"` (up to **1,000\n   characters**), which is recorded permanently on the release event and shown\n   to approvers.\n\n```bash\n# Release only platforms whose smoke tests passed\nnpx @todesktop/v2 release latest --platforms mac,windows\n\n# Override the release gate with an audited reason\nnpx @todesktop/v2 release latest --anyway "Known harmless startup warning on Ubuntu 22.04"\n```\n\n## Error: `smoke-test`\n\nReturned by `todesktop release` (exit code **`4`**) when the release gate blocks\na release. Inspect the failure with `todesktop smoke show <buildId>`, then\neither re-run, exclude the failing platform with `--platforms`, or override with\n`--anyway "REASON"`.',
   "smoke-warnings": "# Launch time and memory warnings\n\nDuring every smoke journey, after your app calls `healthReady` and idles for\n**20 seconds**, ToDesktop captures performance measurements across your app's\nprocess tree:\n\n- **`launchMs`** \u2014 process start to `windowShown`.\n- **`healthyMs`** \u2014 process start to `healthReady`.\n- **`launchCpuSeconds`** \u2014 CPU seconds consumed from launch to `healthReady`.\n- **`memoryMb`** and **`peakMemoryMb`** \u2014 median idle RSS and peak RSS across\n  the process tree.\n- **`footprintMb`** \u2014 OS memory cost (macOS physical footprint, Windows private\n  working set, Linux PSS).\n- **`cpuPercent`**, **`processes`**, **`threads`**, **`handles`** (or file\n  descriptors), **`diskMb`**, and host memory pressure (`swapMb`, Linux PSI).\n\n> On macOS, WebKit content processes spawn via `launchd`, so a Tauri app's\n> webview content process is outside its process tree.\n\n## How warnings are evaluated\n\nWarnings are computed **only** on the **Update from your live release\n(`update`)** journey, comparing `before` (your live release) against `after`\n(the build under test) on the **same machine**. Without a prior live release, no\nwarnings fire.\n\n**Warnings never block a release.**\n\nA warning triggers only when **both** the configurable percentage limit **and**\na fixed noise floor are exceeded:\n\n- **Memory (`limits.memoryPercent`)** \u2014 default **`20%`** (configurable\n  `1\u20131000%`), fixed floor **`10 MB`**. Compares `before.memoryMb` \u2192\n  `after.memoryMb`.\n- **Launch time (`limits.launchPercent`)** \u2014 default **`30%`** (configurable\n  `1\u20131000%`), fixed floor **`300 ms`**. Compares `before.healthyMs` \u2192\n  `after.healthyMs`.\n\nAdjust `memoryPercent`, `launchPercent`, and `healthySeconds` (failure timeout,\ndefault `60s`, range `10\u2013300s`) in **Settings \u203A Smoke tests**.",
   "app-during-tests": "# Your app during smoke tests\n\nSmoke tests run your real packaged, signed app \u2014 signature verification and\nupdate key checks are **never** weakened. Only two runtime behaviors change\nunder smoke mode (`TODESKTOP_SMOKE_TEST=1`):\n\n1. **Fast update policy** \u2014 the updater checks every **2 seconds**\n   (`TODESKTOP_SMOKE_TEST_CHECK_SECONDS`), downloads automatically, and installs\n   without waiting for input. The update journeys pause briefly at `ready` for a\n   screenshot before restarting.\n2. **Analytics exclusion** \u2014 requests include header `x-td-smoke: 1` so smoke\n   machines are never counted in your app's analytics.\n\n## Environment variables set by smoke machines\n\n- `TODESKTOP_SMOKE_TEST=1` \u2014 marks a smoke test run.\n- `TODESKTOP_SMOKE_TEST_CHECK_SECONDS=2` \u2014 check interval in seconds.\n- `TODESKTOP_SMOKE_TEST_API_URL` \u2014 local event server receiving timeline events\n  from the updater.\n- `TODESKTOP_SMOKE_TEST_CAPTURE_UPDATE=1` \u2014 asks the updater to pause for the\n  screenshot on the `update` and `next` journeys (stripped on relaunch).\n- `TODESKTOP_SMOKE_TEST_REINSTALL=1` \u2014 set on the `next` journey only (stripped\n  on relaunch) so the build can reinstall onto itself once.\n- `ELECTRON_DISABLE_SANDBOX` \u2014 set inside Linux containers (which run as root)\n  so Electron AppImages launch without `--no-sandbox`.\n\n## Detecting smoke mode (`isSmokeTest`)\n\nRead `isSmokeTest` **only** to skip UI that blocks unattended launch or quitting\n\u2014 such as \"Are you sure you want to quit?\" confirmations, unsaved-changes\ndialogs, or custom crash dialogs. Keep all other behavior identical to\nproduction so smoke tests test what users actually run.\n\n### Electron\n\n```js\nconst { isSmokeTest } = require('@todesktop/updater/electron');\n\nwin.on('close', (event) => {\n  if (!isSmokeTest && hasUnsavedChanges()) {\n    event.preventDefault();\n    promptToSave();\n  }\n});\n```\n\n### Tauri\n\n```ts\nimport { isSmokeTest } from '@todesktop/tauri';\n\nif (!isSmokeTest && hasUnsavedChanges) {\n  await confirmQuit();\n}\n```\n\nIn Rust: `app.todesktop().is_smoke_test()`.\n\n### Other clients\n\n- **Node** \u2014 `require('@todesktop/updater').isSmokeTest`\n- **Rust** \u2014 `todesktop_updater::is_smoke_test()`\n- **Swift** \u2014 `ToDesktop.Updater.isSmokeTest`\n- **C# / WinUI** \u2014 `ToDesktop.Updater.IsSmokeTest`\n- **Go** \u2014 `todesktopupdater.IsSmokeTest()`\n- **Qt C++** \u2014 `ToDesktop::Updater::isSmokeTest()`\n- **Flutter / Dart** \u2014 `ToDesktopUpdater.isSmokeTest`\n- **Sidecar JSON-RPC** \u2014 `smokeTest: true` in the `hello` response\n\n## Common smoke-test failure causes\n\n- **`never-said` (`healthReady` missing)** \u2014 your app stayed open without\n  calling `healthReady()` within `healthySeconds` (default `60s`). The updater's\n  60-second fallback timer (`source: \"period\"`) does **not** satisfy smoke\n  tests. Requires runtime `>= 0.1.1`.\n- **`no-updater`** \u2014 your app ran for `healthySeconds` without starting the\n  updater at all.\n- **`restart-ignored` / quit timeout** \u2014 the updater asked the app to quit for\n  an update and the process did not exit within 30\u201345 seconds (usually caused by\n  a quit confirmation dialog or minimizing to the tray on `close` instead of\n  quitting). Note that during the `update` journey, your **previously released**\n  build is the one being asked to quit \u2014 a quit-handling fix takes effect in\n  `update` once a release containing that fix has shipped.\n- **Missing `shutdown` (sidecar apps)** \u2014 closing stdin without sending\n  `shutdown` is recorded as an unclean exit (`exited-unclean`).",
   "app-tests": '# App tests\n\nApp tests are plain-English UI tests run by a computer-use model on each smoke\nmachine right after the build\'s **fresh install** journey passes (skipped if\nfresh install fails). Each test starts on a clean user profile, records a video\n(`mp4`) and per-step screenshots, and reports pass/fail per step.\n\n**App tests never change a machine\'s smoke status and never block releases.**\n\n## Turning app tests on and off\n\nApp tests run only as part of [smoke tests](/v2/docs/smoke-tests), which are on\nby default. If smoke tests are off for the app, app tests don\'t run either.\n\nThe suite also has its own switch in **Settings \u203A Smoke tests \u203A App tests**. It\nis on when you first save tests. Turn it off to stop running them without\ndeleting them; each machine\'s results then show the tests as skipped, with the\nreason.\n\n## Writing tests\n\nConfigure tests in **Settings \u203A Smoke tests \u203A App tests** (visual editor or raw\nJSON, editable by anyone with `build`, `release`, or owner permission), or save\na session directly from [App lab](/v2/docs/app-lab).\n\n```json\n{\n  "tests": [\n    {\n      "name": "Sign in and create a note",\n      "platforms": ["mac", "windows", "linux"],\n      "steps": [\n        {\n          "do": "Sign in with {{vars.TEST_EMAIL}} and {{vars.TEST_PASSWORD}}",\n          "expect": "The main workspace loads without errors"\n        },\n        {\n          "do": "Type \'Release checklist\' in the new note field and press Enter",\n          "expect": "\'Release checklist\' appears in the notes list"\n        }\n      ]\n    }\n  ]\n}\n```\n\n- Each step must include `do`, `expect`, or both.\n- `platforms` is optional (`"mac"`, `"windows"`, `"linux"`); omit it to run on\n  all platforms.\n- Reference plain or encrypted [test variables](/v2/docs/test-variables) with\n  `{{vars.NAME}}`.\n\n## Validation and execution limits\n\n- **Suite limits** \u2014 up to **100** tests per app, unique names (max **200**\n  chars), up to **50** steps per test, max **2,000** chars per `do` or `expect`\n  field, max **200,000** chars total JSON.\n- **Time window** \u2014 up to **15 minutes** total per machine across all tests (any\n  remaining tests after 15 minutes are marked `skipped: "Out of time"`).\n- **Per-step caps** \u2014 up to **40** model turns and **80** screenshots per step.\n- **Spend caps** \u2014 **$1.00** / **300** model calls per machine, and **$20.00 per\n  UTC day** per app (shared across App tests and App lab).\n- **Artifacts** \u2014 per-test MP4 video (up to 64 MB) and step PNG screenshots (up\n  to 8 MB). Requests use `store: false` so screenshots are not retained by the\n  model provider.',
-  "app-lab": "# App lab\n\nOpen any build's **App lab** tab to install that build on fresh macOS, Windows,\nand/or Linux machines and test it interactively by sending plain-English\ncommands while watching a live video stream.\n\nRequires **Can build** (`canBuild`) or owner permission. App lab works whether\nor not automatic [smoke tests](/v2/docs/smoke-tests) are on for the app. App lab\nsessions never alter `build.smokeTest` and never affect the release gate.\n\n## How a session works\n\n1. **Pick platforms** (macOS, Windows, Linux) and optionally queue a first\n   command before the machines finish booting.\n2. **One lab per build** \u2014 if a teammate opens App lab on the same build while a\n   session is active, they join the same live session and conversation.\n3. **Fast start** \u2014 machines become ready as soon as your app window appears (no\n   `healthReady` or 20-second idle wait).\n4. **Stateful commands** \u2014 commands run sequentially against the running app\n   (the profile is preserved between commands). Target all machines or a single\n   platform, and reference [test variables](/v2/docs/test-variables) with\n   `{{vars.NAME}}`.\n5. **Save as app test** \u2014 select any commands from the conversation (even after\n   the lab ends) to save them directly into your automated\n   [App tests](/v2/docs/app-tests) suite with `{{vars.NAME}}` placeholders\n   preserved.\n\n## Live controls\n\nApply to all machines or a single machine:\n\n- **Stop** \u2014 cancels the currently running command at the next action.\n- **Restart** \u2014 quits and relaunches the installed build, keeping its user\n  profile.\n- **Fresh profile** \u2014 quits, wipes the user profile directory, and relaunches\n  cleanly.\n- **Keep open** \u2014 resets the idle timeout.\n- **End** \u2014 terminates the lab session.\n\n## Session limits and daily budgets\n\n- **Commands** \u2014 up to **50** commands per session (max **2,000** chars per `do`\n  / `expect`).\n- **Session cap** \u2014 **30 minutes** hard maximum.\n- **Idle timeout** \u2014 **10 minutes** without a command (warns at 8 minutes with a\n  **Keep open** button).\n- **Unwatched timeout** \u2014 **2 minutes** after the last browser viewer\n  disconnects.\n- **Daily machine minutes (per app, UTC day)** \u2014 macOS: **60 min**, Windows:\n  **120 min**, Linux: **240 min**.\n- **Model budget** \u2014 shares the app's **$20/day** spend cap and **$1 / 300\n  calls** per-machine cap with App tests.\n- **Live stream** \u2014 2 fps while a command runs, 1 frame every 2 seconds while\n  idle (1280\xD7800 on Linux/Windows, 1280\xD7960 on macOS).",
+  "app-lab": "# App lab\n\nOpen any build's **App lab** tab to install that build on fresh macOS, Windows,\nand/or Linux machines and test it interactively by sending plain-English\ncommands while watching a live video stream.\n\nRequires **Can build** (`canBuild`) or owner permission. App lab works whether\nor not automatic [smoke tests](/v2/docs/smoke-tests) are on for the app. App lab\nsessions never alter `build.smokeTest` and never affect the release gate.\n\n## How a session works\n\n1. **Pick platforms** (macOS, Windows, Linux) and optionally queue a first\n   command before the machines finish booting.\n2. **One lab per build** \u2014 if a teammate opens App lab on the same build while a\n   session is active, they join the same live session and conversation.\n3. **Fast start** \u2014 machines become ready as soon as your app window appears (no\n   `healthReady` or 20-second idle wait).\n4. **Stateful commands** \u2014 commands run sequentially against the running app\n   (the profile is preserved between commands). Target all machines or a single\n   platform, and reference [test variables](/v2/docs/test-variables) with\n   `{{vars.NAME}}`.\n5. **Save as app test** \u2014 select any commands from the conversation (even after\n   the lab ends) to save them directly into your automated\n   [App tests](/v2/docs/app-tests) suite with `{{vars.NAME}}` placeholders\n   preserved.\n\n## Live controls\n\nApply to all machines or a single machine:\n\n- **Stop** \u2014 cancels the currently running command at the next action.\n- **Restart** \u2014 quits and relaunches the installed build, keeping its user\n  profile.\n- **Fresh profile** \u2014 quits, wipes the user profile directory, and relaunches\n  cleanly.\n- **Keep open** \u2014 resets the idle timeout.\n- **End** \u2014 terminates the lab session.\n\n## Session limits and daily budgets\n\n- **Commands** \u2014 up to **50** commands per session (max **2,000** chars per `do`\n  / `expect`).\n- **Session cap** \u2014 **30 minutes** hard maximum.\n- **Idle timeout** \u2014 **10 minutes** without a command (warns at 8 minutes with a\n  **Keep open** button).\n- **Unwatched timeout** \u2014 **2 minutes** after the last browser viewer\n  disconnects. A lab driven from the [CLI](/v2/docs/cli) needs no viewer: for\n  **10 minutes** after each `todesktop lab` command, it isn't ended for being\n  unwatched.\n- **Daily machine minutes (per app, UTC day)** \u2014 macOS: **60 min**, Windows:\n  **120 min**, Linux: **240 min**.\n- **Model budget** \u2014 shares the app's **$20/day** spend cap and **$1 / 300\n  calls** per-machine cap with App tests.\n- **Live stream** \u2014 2 fps while a command runs, 1 frame every 2 seconds while\n  idle (1280\xD7800 on Linux/Windows, 1280\xD7960 on macOS).",
   "test-variables": "# Test variables\n\nTest variables let you parameterize [App tests](/v2/docs/app-tests) and\n[App lab](/v2/docs/app-lab) steps with reusable values \u2014 such as staging URLs,\ntest emails, and login passwords \u2014 without hardcoding them in test text.\n\nManage variables in **Settings \u203A Smoke tests \u203A Test variables** or insert them\ninline in App lab using `{{vars.` autocomplete (requires **Can build** or owner\npermission).\n\n## Syntax and limits\n\nReference variables inside any `do` or `expect` step using `{{vars.NAME}}`:\n\n```text\nSign in with {{vars.TEST_EMAIL}} and {{vars.TEST_PASSWORD}}\n```\n\n- **Name format** \u2014 1\u201364 uppercase letters, digits, and underscores, starting\n  with a capital letter (`^[A-Z][A-Z0-9_]{0,63}$`).\n- **Max variables per app** \u2014 **50**.\n- **Max value length** \u2014 **1,000** characters (non-empty).\n- **Undefined references** \u2014 App lab refuses commands referencing a variable\n  that does not exist.\n\n## Plain vs. encrypted variables\n\nVariables whose names contain `PASSWORD`, `PASSCODE`, `SECRET`, `TOKEN`, `KEY`,\nor `PIN` default to **encrypted**.\n\n- **Plain variables** \u2014 readable in the dashboard; ToDesktop substitutes their\n  values into the step text sent to the model while keeping `{{vars.NAME}}` in\n  your saved test definition.\n- **Encrypted variables** \u2014 sealed at rest with **AES-GCM** bound to the app and\n  variable name, and never readable back (changing or un-encrypting requires\n  entering a new value):\n  - **Never sent to the AI model** \u2014 the model sees only `{{vars.NAME}}` and\n    invokes a `type_secret({ name })` tool when it needs to enter the value.\n  - **Typed directly by the test harness** \u2014 ToDesktop passes only the\n    referenced encrypted values to the machine running that test, never storing\n    them in job logs.\n  - **Output redaction** \u2014 any secret value of 3 or more characters appearing in\n    app stdout/stderr or step errors is redacted to `[NAME]`.\n\n> **Use dedicated test accounts.** The app under test can read whatever is typed\n> into it, and anything the app renders visibly on screen (for example, unmasked\n> input fields) will appear in screenshots, videos, and live streams.",
-  "mac-formats": "# Mac: DMG, pkg and the web installer\n\nConfigure macOS build inputs and output formats in the `mac` block of\n`todesktop.config.ts`:\n\n```ts\nimport { defineConfig } from '@todesktop/config';\n\nexport default defineConfig({\n  appId: 'acme-notes',\n  productName: 'Acme Notes',\n  description: 'Fast offline notes',\n  maintainer: 'Acme Inc <support@acme.com>',\n\n  mac: {\n    apps: {\n      arm64: 'dist/mac-arm64/Acme Notes.app',\n      x64: 'dist/mac/Acme Notes.app',\n      // Or supply `universal: 'dist/mac-universal/Acme Notes.app'` alone\n    },\n    formats: ['dmg', 'installer', 'pkg'],\n    entitlements: 'entitlements.plist',\n  },\n});\n```\n\n## `mac.apps`\n\nMaps CPU architecture (`arm64`, `x64`, or `universal`) to the path of your\nunsigned `.app` bundle (relative to `todesktop.config.ts`). At least one\narchitecture is required, and `universal` cannot be combined with `arm64` or\n`x64`.\n\n## `mac.formats`\n\nA `.zip` per architecture is **always** built for the in-app updater (default\n`mac.formats` is `[]`). Add any combination of:\n\n- **`'dmg'`** \u2014 HFS+ disk image per architecture, notarized and stapled. (DMG\n  window layouts and custom volume icons are not customizable; avoid filenames\n  that collide under case-insensitive Unicode-decomposed HFS+ rules.)\n- **`'installer'`** \u2014 universal web installer (`<productName> Installer.app`,\n  ~190 KB zipped, macOS 11.5+), signed with your Developer ID Application cert\n  and notarized. When opened, it detects the Mac's real hardware architecture\n  (even under Rosetta), fetches the latest release offer from\n  `GET /v2/<appId>/install`, verifies your update keys and\n  `codesign --verify --deep --strict` + Team ID, downloads the matching `.zip`,\n  and installs into `/Applications`. Supports CLI flags\n  `--applicationsDir <dir>`, `--noOpen`, and `--nonInteractive`. Always installs\n  the default Stable channel (channel download links redirect to DMG instead).\n- **`'pkg'`** \u2014 flat installer package per architecture installing into\n  `/Applications` (non-relocatable, `hostArchitectures` set, package ID =\n  `CFBundleIdentifier`) for IT / MDM deployment. Signed builds require an\n  assigned **Developer ID Installer** certificate (`macInstaller`) in **Settings\n  \u203A Signing**; notarized and stapled independently. Writes\n  `/Library/Application Support/ToDesktop/Deployments/<appId>.json` in\n  postinstall. See [IT deployment](/v2/docs/it-deployment).\n\n> Zip archives over 65,535 entries or 4 GiB (zip64) ship unstapled and still\n> pass Gatekeeper online.",
+  "mac-formats": "# Mac: DMG, pkg and the web installer\n\nConfigure macOS build inputs and output formats in the `mac` block of\n`todesktop.config.ts`:\n\n```ts\nimport { defineConfig } from '@todesktop/config';\n\nexport default defineConfig({\n  appId: 'acme-notes',\n  productName: 'Acme Notes',\n  description: 'Fast offline notes',\n  maintainer: 'Acme Inc <support@acme.com>',\n\n  mac: {\n    apps: {\n      arm64: 'dist/mac-arm64/Acme Notes.app',\n      x64: 'dist/mac/Acme Notes.app',\n      // Or supply `universal: 'dist/mac-universal/Acme Notes.app'` alone\n    },\n    formats: ['dmg', 'installer', 'pkg'],\n    entitlements: 'entitlements.plist',\n  },\n});\n```\n\n## `mac.apps`\n\nMaps CPU architecture (`arm64`, `x64`, or `universal`) to the path of your\nunsigned `.app` bundle (relative to `todesktop.config.ts`). At least one\narchitecture is required, and `universal` cannot be combined with `arm64` or\n`x64`.\n\n## `mac.formats`\n\nA `.zip` per architecture is **always** built for the in-app updater (default\n`mac.formats` is `[]`). Add any combination of:\n\n- **`'dmg'`** \u2014 HFS+ disk image per architecture, notarized and stapled. (DMG\n  window layouts and custom volume icons are not customizable; avoid filenames\n  that collide under case-insensitive Unicode-decomposed HFS+ rules.)\n- **`'installer'`** \u2014 universal web installer (`<productName> Installer.app`,\n  ~190 KB zipped, macOS 11.5+), signed with your Developer ID Application cert\n  and notarized. When opened, it detects the Mac's real hardware architecture\n  (even under Rosetta), fetches the latest release offer from\n  `GET /v2/<appId>/install`, verifies your update keys and\n  `codesign --verify --deep --strict` + Team ID, downloads the matching `.zip`,\n  and installs into `/Applications`. Supports CLI flags\n  `--applicationsDir <dir>`, `--noOpen`, and `--nonInteractive`. Always installs\n  the default Stable channel (channel download links redirect to DMG instead).\n- **`'pkg'`** \u2014 flat installer package per architecture installing into\n  `/Applications` (non-relocatable, `hostArchitectures` set, package ID =\n  `CFBundleIdentifier`) for IT / MDM deployment. Signed builds require an\n  assigned **Developer ID Installer** certificate (`macInstaller`) in **Settings\n  \u203A Signing**; notarized and stapled independently. Writes\n  `/Library/Application Support/ToDesktop/Deployments/<appId>.json` in\n  postinstall. See [IT deployment](/v2/docs/it-deployment).\n\nFor a private PKG with an organization ID, see\n[Personalize Mac installers and updates](/v2/docs/personalization). That opt-in\nworkflow has its own approval and API. The standard DMG, web installer and\ngeneric PKG do not identify an organization. You can supply\n[organization-specific icons](/v2/docs/personalized-app-icons) as PNGs or Apple\nIcon Composer documents for bundled branding.\n\n> Zip archives over 65,535 entries or 4 GiB (zip64) ship unstapled and still\n> pass Gatekeeper online.",
   "windows-formats": "# Windows: installer, MSI and MSIX\n\nConfigure Windows build inputs and package formats in the `windows` block of\n`todesktop.config.ts`:\n\n```ts\nimport { defineConfig } from '@todesktop/config';\n\nexport default defineConfig({\n  appId: 'acme-notes',\n  productName: 'Acme Notes',\n  description: 'Fast offline notes',\n  maintainer: 'Acme Inc <support@acme.com>',\n\n  windows: {\n    apps: { x64: 'dist/win-unpacked' }, // x64 and/or arm64\n    executable: 'Acme Notes.exe',\n    formats: ['exe', 'msi', 'msix'],\n    icon: 'assets/icon.ico',\n    publisher: 'Acme Inc',\n    msi: { mode: 'per-machine' }, // 'per-machine' | 'per-user'\n    msix: {\n      identityName: 'AcmeInc.AcmeNotes',\n      publisher: 'CN=Acme Inc',\n      publisherDisplayName: 'Acme Inc',\n    },\n    // migrateFrom: { appId: 'com.acme.notes' },\n  },\n});\n```\n\n## Core options\n\n- **`windows.apps`** _(required)_ \u2014 maps `x64` and/or `arm64` to unsigned\n  unpacked app folders (relative to `todesktop.config.ts`).\n- **`windows.executable`** _(required)_ \u2014 `.exe` filename inside the app folder\n  (not a path; matches `^[\\w .-]+\\.exe$`).\n- **`windows.icon`** _(optional)_ \u2014 relative path to a `.ico` file used for\n  installers, Start Menu shortcuts, MSI `ARPPRODUCTICON`, and MSIX logos.\n  (ToDesktop does not convert PNGs to `.ico`.)\n- **`windows.publisher`** _(optional)_ \u2014 displayed in Windows Apps & features\n  and PE `CompanyName` / `LegalCopyright` (falls back to signing cert CN for\n  Apps & features / `CompanyName`, and `productName` for `LegalCopyright`).\n\n## `windows.formats`\n\nDefault is `['exe']`. An `exe` installer and `.tar.gz` update archive are\n**always** built per architecture (`'nsis'` is accepted as a deprecated alias\nfor `'exe'`).\n\n- **`'exe'`** \u2014 per-user, UAC-free installer writing a versioned layout\n  (`versions/<buildId>`) with a stable launcher exe, Apps & features\n  registration, and Start Menu shortcut. See\n  [Windows installer options](/v2/docs/windows-installer).\n- **`'msi'`** \u2014 **x64 only** (requires `windows.apps.x64`; runs emulated on\n  Windows on Arm). Authenticode signed with a deterministic `UpgradeCode`\n  derived from `appId` so every build upgrades or downgrades cleanly:\n  - `windows.msi.mode: 'per-machine'` _(default)_ \u2014 installs into\n    `Program Files\\<productName>` for all users (`installKind: \"msi\"`, updater\n    reports `{ status: \"managed\", by: \"msi\" }`; IT deploys updates via MSI).\n  - `windows.msi.mode: 'per-user'` \u2014 installs a machine-wide bootstrapper in\n    `Program Files\\<productName> Installer` using Windows **Active Setup**\n    (`setup.exe /S --if-not-installed` runs once per user at sign-in so each\n    user gets a self-updating per-user copy).\n- **`'msix'`** \u2014 signed with your Windows signing identity (`AppxSignature.p7x`)\n  for sideloading (`Add-AppxPackage`) or Intune deployment, built per\n  architecture (`x64`, `arm64`). Read-only package (`installKind: \"msix\"`, no\n  self-updates). Note: changing your signing certificate subject later creates a\n  separate side-by-side MSIX app.\n  - `windows.msix.identityName` \u2014 `^[A-Za-z0-9.-]{3,50}$` (defaults to `appId`\n    if valid).\n  - `windows.msix.publisher` \u2014 must start with `CN=` (defaults to signing cert\n    subject).\n  - `windows.msix.publisherDisplayName` \u2014 defaults to `windows.publisher` \u2192 cert\n    CN \u2192 `productName`.\n- **`'msix-store'`** \u2014 unsigned MSIX for Microsoft Partner Center submission;\n  requires `windows.msix.store`. See\n  [Microsoft Store](/v2/docs/microsoft-store).\n\n## `windows.migrateFrom`\n\n```ts\nwindows: {\n  migrateFrom: { appId: 'com.acme.notes' },\n}\n```\n\nSet `windows.migrateFrom.appId` when migrating from ToDesktop v1 or an existing\n`electron-builder` NSIS/MSI install:\n\n- Preserves the old `AppUserModelID` (pinned as `windowsAppId`) so taskbar pins\n  and notifications carry over.\n- Replaces existing **per-user NSIS** and **per-user MSI** installs in place\n  while keeping user data and shortcuts.\n- Per-machine v1 NSIS installs are refused by the `exe` installer; per-machine\n  v1 MSIs are automatically removed when deploying a v2 MSI.",
   "microsoft-store": "# Microsoft Store\n\nAdd `'msix-store'` to `windows.formats` and populate `windows.msix.store` with\nthe three identity fields from **Microsoft Partner Center \u203A Product management \u203A\nProduct identity**:\n\n```ts\nimport { defineConfig } from '@todesktop/config';\n\nexport default defineConfig({\n  appId: 'acme-notes',\n  productName: 'Acme Notes',\n  description: 'Fast offline notes',\n  maintainer: 'Acme Inc <support@acme.com>',\n\n  windows: {\n    apps: {\n      x64: 'dist/windows-x64',\n      arm64: 'dist/windows-arm64',\n    },\n    executable: 'Acme Notes.exe',\n    formats: ['exe', 'msix-store'],\n    icon: 'assets/icon.ico',\n    msix: {\n      store: {\n        identityName: 'AcmeInc.AcmeNotes',\n        publisher: 'CN=1A2B3C4D-0000-1111-2222-333344445555',\n        publisherDisplayName: 'Acme Inc',\n      },\n    },\n  },\n});\n```\n\n## Identity fields\n\nAll three fields are required when `'msix-store'` is enabled:\n\n- **`identityName`** \u2014 `Package/Identity/Name` from Partner Center\n  (`^[A-Za-z0-9.-]{3,50}$`).\n- **`publisher`** \u2014 `Package/Identity/Publisher` from Partner Center (must start\n  with `CN=`).\n- **`publisherDisplayName`** \u2014 `Package/Properties/PublisherDisplayName` from\n  Partner Center.\n\n## Package details and constraints\n\n- **Unsigned by design** \u2014 ToDesktop builds `msix-store` without\n  `AppxSignature.p7x` because Microsoft Partner Center signs the package upon\n  submission.\n- **Updates handled by the Store** \u2014 Store installs run with\n  `installKind: \"msix\"` and self-updates disabled; users receive updates through\n  the Microsoft Store.\n- **Built per architecture** \u2014 produces separate `x64` and `arm64` packages\n  matching `windows.apps`.\n- **Manifest settings** \u2014 declares `Windows.FullTrustApplication`\n  (`runFullTrust`), targets Windows 10 1809+ (`10.0.17763.0`), and generates\n  Store logos (`Square150x150Logo`, `Square44x44Logo`, `StoreLogo`) from\n  `windows.icon`.\n- **URL scheme length limit** \u2014 Windows MSIX manifests reject protocol schemes\n  longer than **39 characters**; ToDesktop fails the build if any entry in\n  `urlSchemes` exceeds 39 characters.\n- **`updates.lifecycleHooks`** do not run for MSIX installs.",
   "linux-formats": "# Linux: packages, AppImage and install.sh\n\nConfigure Linux build inputs and output formats in the `linux` block of\n`todesktop.config.ts`:\n\n```ts\nimport { defineConfig } from '@todesktop/config';\n\nexport default defineConfig({\n  appId: 'acme-notes',\n  productName: 'Acme Notes',\n  description: 'Fast offline notes',\n  maintainer: 'Acme Inc <support@acme.com>',\n\n  linux: {\n    apps: { x64: 'dist/linux-x64' }, // x64 and/or arm64\n    executable: 'acme-notes', // filename or relative subpath like 'bin/acme-notes'\n    formats: ['appimage', 'deb', 'rpm', 'pacman', 'tar.gz'],\n    icon: 'assets/icon.png',\n    depends: ['libgtk-3-0'],\n    // usrLib: ['Acme Notes'],\n    // service: { description: 'Acme Notes Agent', args: ['--serve'] },\n  },\n});\n```\n\n## Configuration options\n\n- **`linux.apps`** _(required)_ \u2014 maps `x64` and/or `arm64` to unsigned unpacked\n  app folders.\n- **`linux.executable`** _(required)_ \u2014 filename or relative subpath inside the\n  folder (e.g. `acme` or `bin/acme`). Linked into `/usr/bin/<basename>` by\n  package installs.\n- **`linux.formats`** _(required, at least one)_ \u2014 any combination of `'deb'`,\n  `'rpm'`, `'pacman'`, `'tar.gz'`, `'appimage'`:\n  - **`'appimage'`** is **x64 only** (if `linux.apps.arm64` is set, include at\n    least one non-`appimage` format). Keep `'appimage'` enabled so ToDesktop's\n    Linux [smoke tests](/v2/docs/smoke-tests) can run.\n  - **`'appimage'`** and **`'tar.gz'`** self-update via the ToDesktop updater.\n  - **`'deb'`**, **`'rpm'`**, and **`'pacman'`** update through signed\n    per-install `apt`, `dnf`, and `pacman` repositories hosted by ToDesktop\n    (updater reports `{ status: 'managed', by: 'apt' | 'dnf' | 'pacman' }`).\n- **`linux.icon`** _(optional)_ \u2014 `.png` path for AppImage icon and desktop menu\n  entry. Omit on headless daemons to skip creating a desktop menu entry.\n- **`linux.depends`** _(optional)_ \u2014 package dependency names shared across\n  package formats.\n- **`linux.usrLib`** _(optional)_ \u2014 directory names under your app's `usr/lib/`\n  that `deb`, `rpm`, and `pacman` symlink into `/usr/lib/<name>` (set\n  automatically by `tauriConfig()` for Tauri `bundle.resources`).\n- **`linux.service`** _(optional)_ \u2014 installs a `systemd` unit. See\n  [Daemons and tray apps](/v2/docs/daemons).\n\n## Package layout (`deb`, `rpm`, `pacman`)\n\n- App files: `/opt/<appId>/`\n- Executable symlink: `/usr/bin/<basename(executable)>`\n- Desktop entry (if `linux.icon` or links configured):\n  `/usr/share/applications/<appId>.desktop`\n- Icon: `/usr/share/icons/hicolor/<W>x<H>/apps/<appId>.png`\n- MIME definitions (if `fileAssociations` configured):\n  `/usr/share/mime/packages/<appId>.xml`\n- Systemd unit (if `linux.service` configured):\n  `/usr/lib/systemd/system/<appId>.service`\n\nAll RPM packages and repository indexes (`InRelease`, `Release.gpg`,\n`repomd.xml.asc`, pacman `.sig`) are signed with your app's OpenPGP repository\nkey.\n\n## One-line `install.sh`\n\nEvery Linux app gets an automatic install script at\n`https://dl.todesktop.com/<appId>/install.sh` (or\n`https://<customDomain>/install.sh`):\n\n```bash\n# Auto-detects apt-get -> dnf -> pacman -> user tarball\ncurl -fsSL https://dl.todesktop.com/<appId>/install.sh | sh\n\n# Install onto a specific channel or cohort\ncurl -fsSL \"https://dl.todesktop.com/<appId>/install.sh?cohort=beta\" | sh\n\n# Force a rootless per-user tar.gz install\ncurl -fsSL \"https://dl.todesktop.com/<appId>/install.sh?method=tarball\" | sh\n```\n\n- For `apt`, `dnf`, and `pacman`, `install.sh` installs your app's OpenPGP\n  public key (`/v2/<appId>/key.gpg` or `key.asc`), generates a fresh per-install\n  ID, and writes a repository entry pointing at\n  `https://updates.todesktop.com/v2/<appId>/r/<installId>/<cohort|_>/{apt|rpm|pacman}`\n  so package-manager installs participate in staged rollouts and channels.\n- For `tar.gz`, `install.sh` unpacks to\n  `${XDG_DATA_HOME:-$HOME/.local/share}/<appId>/versions/<buildId>`, symlinks\n  `$HOME/.local/bin/<executable>`, and sets up a user systemd unit when\n  applicable.",
   "url-schemes": "# URL schemes and file types\n\nDeclare custom URL schemes (`acme://...`) and file associations (`.acme`) once\nin `todesktop.config.ts` and ToDesktop registers them across every supported\nplatform and package format.\n\n```ts\nimport { defineConfig } from '@todesktop/config';\n\nexport default defineConfig({\n  appId: 'acme-notes',\n  productName: 'Acme Notes',\n  description: 'Fast offline notes',\n  maintainer: 'Acme Inc <support@acme.com>',\n\n  urlSchemes: ['acme', 'acme-notes'],\n  fileAssociations: [\n    {\n      ext: ['acme', 'acmenote'],\n      name: 'Acme Note',\n      description: 'Acme Notes document',\n      mimeType: 'application/x-acme-note',\n      icon: {\n        mac: 'assets/doc.icns',\n        windows: 'assets/doc.ico',\n      },\n    },\n  ],\n  // ...\n});\n```\n\nPresets (`electronBuilderConfig()`, `tauriConfig()`) import schemes and file\nassociations automatically; setting `urlSchemes` or `fileAssociations` in\n`todesktop.config.ts` replaces the preset's entire list.\n\n## Validation rules\n\n- **`urlSchemes`** \u2014 lowercase scheme names without `://`\n  (`^[a-z][a-z0-9+.-]{1,62}$`). Reserved schemes are rejected: `about`, `data`,\n  `file`, `ftp`, `http`, `https`, `javascript`, `mailto`, `ms-settings`, `res`,\n  `tel`. Must be **\u2264 39 characters** when building `msix` or `msix-store`.\n- **`fileAssociations[].ext`** \u2014 string or string array without leading dot\n  (`^[A-Za-z0-9][A-Za-z0-9_+-]{0,31}$`), lowercased and deduplicated. Each\n  extension may belong to only **one** entry.\n- **`fileAssociations[].mimeType`** \u2014 Linux MIME type (defaults to\n  `application/x-<appId>-<firstExt>`).\n- **`fileAssociations[].icon`** \u2014 relative paths to `.icns` (macOS) and `.ico`\n  (Windows).\n\n## How each platform registers them\n\n- **macOS (`dmg`, `pkg`, `zip`)** \u2014 builder injects `CFBundleURLTypes` and\n  `CFBundleDocumentTypes` (with `CFBundleTypeRole=Editor`,\n  `LSHandlerRank=Default`, and `todesktop-file-<ext>.icns`) into `Info.plist`\n  before signing. Your app receives `open-url` / `open-file` events.\n- **Windows `exe`** \u2014 installer registers URL schemes and ProgIDs\n  (`<appId>.<ext>`) under `HKCU\\Software\\Classes` pointing at\n  `\"<launcher>\" \"%1\"`, remembers previous defaults under\n  `HKCU\\Software\\ToDesktop\\<appId>` so uninstalling restores them, and re-syncs\n  associations on every launch/exit (also repairing apps that call Electron's\n  `setAsDefaultProtocolClient()` against a versioned `.exe`).\n- **Windows `msi`** \u2014 `per-machine` writes the same keys under\n  `HKLM\\Software\\Classes`; `per-user` registers per user via Active Setup.\n- **Windows `msix` / `msix-store`** \u2014 declared in `AppxManifest.xml` as\n  `windows.protocol` and `windows.fileTypeAssociation` extensions with PNG icons\n  converted from `icon.windows`.\n- **Linux `deb`, `rpm`, `pacman`** \u2014 adds `x-scheme-handler/<scheme>;` and\n  `<mimeType>;` to `/usr/share/applications/<appId>.desktop` (`Exec=<exe> %U`),\n  installs `/usr/share/mime/packages/<appId>.xml`, and runs\n  `update-desktop-database` and `update-mime-database`.\n- **Linux `appimage`** \u2014 updater runtime `0.4.0+` registers **URL schemes** at\n  launch in `~/.local/share/applications/<appId>-appimage.desktop` and\n  `~/.config/mimeapps.list` (yielding if a valid handler already exists).\n  AppImages do not register file types.\n- **Linux `tar.gz`** \u2014 no registration (no install step).\n\nToDesktop [smoke tests](/v2/docs/smoke-tests) automatically verify Windows\nschemes/file types, macOS URL schemes, and Linux AppImage URL schemes on every\nbuild.",
   "custom-domains": "# Custom domains\n\nServe your app's download links, binary redirects, and Linux `install.sh` from\nyour own subdomain (such as `downloads.acme.com`) instead of `dl.todesktop.com`.\n\nConfigure custom domains in **Settings \u203A General \u203A Domains**.\n\n## DNS setup\n\nA **subdomain** is required \u2014 apex/root domains like `acme.com` are rejected\nbecause a `CNAME` cannot sit at the zone apex.\n\nAdd two DNS records at your DNS provider:\n\n1. **TXT record** (proves ownership and triggers TLS certificate issuance):\n   - Name: `verify.<your-subdomain>` (e.g. `verify.downloads.acme.com`)\n   - Value: the verification code shown in **Settings \u203A General \u203A Domains**\n2. **CNAME record**:\n   - Name: `<your-subdomain>` (e.g. `downloads.acme.com`)\n   - Target: `cdn.todesktop.cloud`\n\n> **Cloudflare DNS users:** set the CNAME proxy status to **DNS only (grey\n> cloud)**. Proxying (orange cloud) resolves to Cloudflare IPs instead of the\n> CNAME and breaks verification. **CAA records:** if your domain publishes `CAA`\n> records, make sure they allow Cloudflare's certificate authorities.\n\nThe Domains card polls verification status every minute while open. Until\nactive, dashboard download links continue pointing at `dl.todesktop.com`.\n\n## URLs on a custom domain\n\nA custom domain belongs to **one app**, so `<appId>` is omitted from every path:\n\n- `https://downloads.acme.com/` \u2014 auto-detect OS download\n- `https://downloads.acme.com/mac/dmg/arm64` \u2014 specific format and arch\n- `https://downloads.acme.com/install.sh` \u2014 Linux install script\n- `https://downloads.acme.com/files/<sha256>/<filename>` \u2014 content-addressed\n  download target\n\nPaths starting with `/v2/...` or naming another app ID return `404`. Existing\n`https://dl.todesktop.com/<appId>/...` URLs continue working alongside your\ncustom domain.\n\n> **Scope:** Custom domains serve **download links and `install.sh` only**.\n> Installed apps' update checks and Linux `apt`/`dnf`/`pacman` repository\n> configs always talk to `https://updates.todesktop.com`.",
-  "it-deployment": '# IT deployment\n\nIT administrators can deploy ToDesktop v2 apps across managed machines with MDM,\nIntune, SCCM, or Linux configuration management, and control update behavior\nthrough OS-native managed policies.\n\n## Enterprise installer formats\n\n- **macOS (`.pkg`)** \u2014 enable `\'pkg\'` in `mac.formats`. Installs non-relocatably\n  into `/Applications` via MDM or `sudo installer -pkg App.pkg -target /`.\n  - If the user is in the `admin` group, updates download in the background and\n    prompt once for administrator credentials (`osascript`).\n  - If the user is a standard (non-admin) user, the updater never prompts or\n    downloads; it reports `{ status: \'blocked\', reason: \'needs-admin\' }` until\n    IT deploys a newer `.pkg` via MDM.\n- **Windows (`.msi` and `.msix`)** \u2014 enable `\'msi\'` or `\'msix\'` in\n  `windows.formats`:\n  - `msi` with `mode: \'per-machine\'` _(default)_ \u2014 silent deploy via\n    `msiexec /i App.msi /qn`. Installs to `Program Files\\<productName>`, updater\n    reports `{ status: \'managed\', by: \'msi\' }`, and IT deploys newer MSIs to\n    update.\n  - `msi` with `mode: \'per-user\'` \u2014 installs a machine-wide Active Setup\n    bootstrapper so each user gets a self-updating per-user copy on sign-in,\n    controllable via Windows Registry policies below.\n  - `msix` \u2014 sideload or Intune deploy via `Add-AppxPackage App.msix`\n    (`installKind: \'msix\'`, IT-managed).\n- **Windows (`.exe`)** \u2014 silent per-user install via\n  `App-setup.exe /S /D=C:\\Path`. See\n  [Windows installer options](/v2/docs/windows-installer).\n- **Linux (`deb`, `rpm`, `pacman`)** \u2014 deploy packages with your organization\'s\n  package management or mirror ToDesktop\'s signed repositories.\n\n## Managed update policy keys\n\nPolicy always beats both `todesktop.config.ts` and user preferences.\nMachine-wide settings take precedence over per-user settings on a per-key basis\n(first valid non-empty value wins).\n\n- **`UpdatesDisabled`** (`boolean` / `REG_DWORD` `1` or `0`) \u2014 `true` disables\n  all update checks, downloads, and installs. The app enters\n  `{ status: \'managed\', by: \'policy\' }` and makes zero network requests.\n- **`Channel`** (`string` / `REG_SZ`, e.g. `"stable"` or `"beta"`) \u2014 pins the\n  install to a specific channel. Calling `joinChannel()` in the app is refused\n  (`channelLocked: true`).\n- **`AutomaticDownloads`** (`boolean` / `REG_DWORD` `0` or `1`) \u2014 `false` lets\n  checks find updates, but downloads wait for explicit user action and\n  `install: \'immediately\'` is downgraded to `\'on-quit\'`.\n\n## Policy file locations\n\n### macOS (MDM `com.apple.ManagedClient.preferences` for `<CFBundleIdentifier>`)\n\n1. `/Library/Managed Preferences/<bundleId>.plist` (machine-wide, binary or XML\n   plist)\n2. `/Library/Managed Preferences/<user>/<bundleId>.plist` (per-user)\n3. `/etc/todesktop/<appId>.json` (fallback)\n\n```xml\n<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">\n<dict>\n  <key>UpdatesDisabled</key>\n  <false/>\n  <key>Channel</key>\n  <string>stable</string>\n  <key>AutomaticDownloads</key>\n  <false/>\n</dict>\n</plist>\n```\n\n### Windows (Group Policy / Intune OMA-URI / Registry)\n\n1. `HKLM\\Software\\Policies\\ToDesktop\\<appId>` (`REG_DWORD` for booleans,\n   `REG_SZ` for `Channel`)\n2. `HKCU\\Software\\Policies\\ToDesktop\\<appId>`\n3. `/etc/todesktop/<appId>.json` (fallback)\n\n```powershell\nNew-Item -Path "HKLM:\\Software\\Policies\\ToDesktop\\acme-notes" -Force | Out-Null\nSet-ItemProperty -Path "HKLM:\\Software\\Policies\\ToDesktop\\acme-notes" -Name "UpdatesDisabled" -Type DWord -Value 0\nSet-ItemProperty -Path "HKLM:\\Software\\Policies\\ToDesktop\\acme-notes" -Name "Channel" -Type String -Value "stable"\nSet-ItemProperty -Path "HKLM:\\Software\\Policies\\ToDesktop\\acme-notes" -Name "AutomaticDownloads" -Type DWord -Value 0\n```\n\n### Linux\n\n`/etc/todesktop/<appId>.json`:\n\n```json\n{\n  "UpdatesDisabled": false,\n  "Channel": "stable",\n  "AutomaticDownloads": false\n}\n```\n\nFor local QA testing on any OS, point `TODESKTOP_POLICY_FILE` at a JSON file (or\n`TODESKTOP_POLICY_DIR` at a folder).',
+  "it-deployment": '# IT deployment\n\nIT administrators can deploy ToDesktop v2 apps across managed machines with MDM,\nIntune, SCCM, or Linux configuration management, and control update behavior\nthrough OS-native managed policies.\n\n## Enterprise installer formats\n\n- **macOS (`.pkg`)** \u2014 enable `\'pkg\'` in `mac.formats`. Installs non-relocatably\n  into `/Applications` via MDM or `sudo installer -pkg App.pkg -target /`.\n  - If the user is in the `admin` group, updates download in the background and\n    prompt once for administrator credentials (`osascript`).\n  - If the user is a standard (non-admin) user, the updater never prompts or\n    downloads; it reports `{ status: \'blocked\', reason: \'needs-admin\' }` until\n    IT deploys a newer `.pkg` via MDM.\n- **Windows (`.msi` and `.msix`)** \u2014 enable `\'msi\'` or `\'msix\'` in\n  `windows.formats`:\n  - `msi` with `mode: \'per-machine\'` _(default)_ \u2014 silent deploy via\n    `msiexec /i App.msi /qn`. Installs to `Program Files\\<productName>`, updater\n    reports `{ status: \'managed\', by: \'msi\' }`, and IT deploys newer MSIs to\n    update.\n  - `msi` with `mode: \'per-user\'` \u2014 installs a machine-wide Active Setup\n    bootstrapper so each user gets a self-updating per-user copy on sign-in,\n    controllable via Windows Registry policies below.\n  - `msix` \u2014 sideload or Intune deploy via `Add-AppxPackage App.msix`\n    (`installKind: \'msix\'`, IT-managed).\n- **Windows (`.exe`)** \u2014 silent per-user install via\n  `App-setup.exe /S /D=C:\\Path`. See\n  [Windows installer options](/v2/docs/windows-installer).\n- **Linux (`deb`, `rpm`, `pacman`)** \u2014 deploy packages with your organization\'s\n  package management or mirror ToDesktop\'s signed repositories.\n\n## Deploy a personalized Mac package\n\nIf your supplier uses [Mac personalization](/v2/docs/personalization), request\nthe private PKG for your organization and approved version. Import the file into\nMDM. A temporary download URL expires after 60 seconds. No separate organization\nprofile or employee setup is required.\n\n- Start with any approved version. Reinstall or upgrade with a PKG for the same\n  organization. The machine-wide binding survives in-app ZIP updates.\n- The installer refuses a conflicting or unsafe binding, or an existing app or\n  deployment record with no binding. This can include a copy dragged into\n  Applications from a DMG. Arrange a clean migration with your supplier before\n  redeploying. Never edit the ID to switch organizations.\n- If an installation stops after writing the binding, retry the same\n  organization\'s package. For bundled PKG-only installs, distribute every update\n  through MDM. Other root-owned installations still need administrator\n  privileges to apply an in-app update.\n\n## Managed update policy keys\n\nPolicy always beats both `todesktop.config.ts` and user preferences.\nMachine-wide settings take precedence over per-user settings on a per-key basis\n(first valid non-empty value wins).\n\n- **`UpdatesDisabled`** (`boolean` / `REG_DWORD` `1` or `0`) \u2014 `true` disables\n  all update checks, downloads, and installs. The app enters\n  `{ status: \'managed\', by: \'policy\' }` and makes zero network requests.\n- **`Channel`** (`string` / `REG_SZ`, e.g. `"stable"` or `"beta"`) \u2014 pins the\n  install to a specific channel. Calling `joinChannel()` in the app is refused\n  (`channelLocked: true`).\n- **`AutomaticDownloads`** (`boolean` / `REG_DWORD` `0` or `1`) \u2014 `false` lets\n  checks find updates, but downloads wait for explicit user action and\n  `install: \'immediately\'` is downgraded to `\'on-quit\'`.\n- **`Reporting`** (`string` / `REG_SZ`: `"full"`, `"health"` or `"off"`) \u2014 how\n  much the install tells ToDesktop about itself (runtime 0.9.0 and later; see\n  [Limit what installs report](/v2/docs/update-reporting)). `"health"` sends\n  only what rollout guardrails need, `"off"` only update checks, which are\n  answered and not recorded. The app\'s own setting is refused\n  (`reportingLocked: true`), and a value the updater doesn\'t know counts as\n  `"off"`.\n\n## Policy file locations\n\n### macOS (MDM `com.apple.ManagedClient.preferences` for `<CFBundleIdentifier>`)\n\n1. `/Library/Managed Preferences/<bundleId>.plist` (machine-wide, binary or XML\n   plist)\n2. `/Library/Managed Preferences/<user>/<bundleId>.plist` (per-user)\n3. `/etc/todesktop/<appId>.json` (fallback)\n\n```xml\n<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">\n<dict>\n  <key>UpdatesDisabled</key>\n  <false/>\n  <key>Channel</key>\n  <string>stable</string>\n  <key>AutomaticDownloads</key>\n  <false/>\n  <key>Reporting</key>\n  <string>health</string>\n</dict>\n</plist>\n```\n\n### Windows (Group Policy / Intune OMA-URI / Registry)\n\n1. `HKLM\\Software\\Policies\\ToDesktop\\<appId>` (`REG_DWORD` for booleans,\n   `REG_SZ` for `Channel` and `Reporting`)\n2. `HKCU\\Software\\Policies\\ToDesktop\\<appId>`\n3. `/etc/todesktop/<appId>.json` (fallback)\n\n```powershell\nNew-Item -Path "HKLM:\\Software\\Policies\\ToDesktop\\acme-notes" -Force | Out-Null\nSet-ItemProperty -Path "HKLM:\\Software\\Policies\\ToDesktop\\acme-notes" -Name "UpdatesDisabled" -Type DWord -Value 0\nSet-ItemProperty -Path "HKLM:\\Software\\Policies\\ToDesktop\\acme-notes" -Name "Channel" -Type String -Value "stable"\nSet-ItemProperty -Path "HKLM:\\Software\\Policies\\ToDesktop\\acme-notes" -Name "AutomaticDownloads" -Type DWord -Value 0\nSet-ItemProperty -Path "HKLM:\\Software\\Policies\\ToDesktop\\acme-notes" -Name "Reporting" -Type String -Value "health"\n```\n\n### Linux\n\n`/etc/todesktop/<appId>.json`:\n\n```json\n{\n  "UpdatesDisabled": false,\n  "Channel": "stable",\n  "AutomaticDownloads": false,\n  "Reporting": "health"\n}\n```\n\nFor local QA testing on any OS, point `TODESKTOP_POLICY_FILE` at a JSON file (or\n`TODESKTOP_POLICY_DIR` at a folder).',
   "windows-installer": '# Windows installer options\n\nToDesktop\'s Windows `.exe` installer\n(`<App>-<version>-windows-<arch>-setup.exe`) performs a per-user, UAC-free\ninstall using a hardened Rust binary that acts as the installer, the persistent\napp launcher, and the uninstaller.\n\n## Install layout\n\n- **Install folder** \u2014 `%LOCALAPPDATA%\\Programs\\<productName>` by default (or\n  the existing `InstallLocation` on reinstall, or `/D=`).\n- **Versioned files** \u2014 `<installDir>\\versions\\<buildId>\\` plus a `current`\n  pointer file and `<installDir>\\<executable>` launcher. In-app updates unpack\n  beside the running version and flip `current` without re-running the\n  installer.\n- **Updater state and setup log** \u2014 `%LOCALAPPDATA%\\<appId>\\` (`install.json`,\n  `setup.log`, `install-tag.json`).\n- **Apps & features** \u2014\n  `HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\<appId>`.\n- **Start Menu shortcut** \u2014\n  `%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\<productName>.lnk` with\n  `System.AppUserModel.ID` set to `windowsAppId` (or `appId`).\n\n## Command-line switches\n\n### Installer (`setup.exe`)\n\n- **`/S`** \u2014 silent install: shows no progress or error dialogs, and does\n  **not** launch the app after installing unless `--force-run` is also passed.\n- **`/D=<folder>`** \u2014 install into a custom directory. Following NSIS\n  convention, place `/D=` **last** and unquoted even when the path contains\n  spaces (PowerShell-quoted `"/D=C:\\My Apps\\Acme"` is also accepted).\n- **`--force-run`** \u2014 launch the installed app after finishing even when `/S` is\n  set.\n- **`--if-not-installed`** \u2014 exit `0` immediately without changing anything if\n  the user already has the app installed (used by `per-user` MSI Active Setup).\n- **`--updated`** \u2014 accepted and ignored (compatibility for `electron-updater`\n  migration calls).\n\n```powershell\n# Silent install to default folder\n.\\Acme-1.2.3-windows-x64-setup.exe /S\n\n# Silent install to a custom folder and launch immediately\n.\\Acme-1.2.3-windows-x64-setup.exe /S --force-run /D=C:\\Apps\\Acme\n\n# Install only if not already installed for this user\n.\\Acme-1.2.3-windows-x64-setup.exe /S --if-not-installed\n```\n\n### Uninstaller (launcher `.exe`)\n\nInvoke the installed launcher with `--todesktop-uninstall` as its **first**\nargument:\n\n```powershell\n# Interactive uninstall\n& "$env:LOCALAPPDATA\\Programs\\Acme\\Acme.exe" --todesktop-uninstall\n\n# Silent uninstall (matches QuietUninstallString in Apps & features)\n& "$env:LOCALAPPDATA\\Programs\\Acme\\Acme.exe" --todesktop-uninstall /S\n```\n\nUninstalling removes the install directory, Start Menu shortcut, Apps & features\nentry, and registered URL schemes / file associations (restoring previous\ndefault handlers).\n\n## Exit codes\n\n- **`0`** \u2014 success (or no-op with `--if-not-installed`).\n- **`1`** \u2014 install or uninstall failed (files in use, permission error, invalid\n  payload). Check `%LOCALAPPDATA%\\<appId>\\setup.log`.\n- **`2`** \u2014 damaged installation (launcher could not locate a valid `current`\n  version).',
   "hosts": "# Update and download hosts\n\nToDesktop v2 separates **permanent machine-to-machine update traffic** from\n**human-facing download links** across two hostnames.\n\n## Production hostnames\n\nAllow outbound HTTPS (`TCP 443`) to these hosts on restricted corporate\nnetworks:\n\n- **`https://updates.todesktop.com`** \u2014 **Update host** (permanent, baked into\n  every build's `todesktop-build.json` and Linux `apt`/`dnf`/`pacman` repo\n  configs; production builds refuse any other update origin):\n  - `GET /v2/<appId>/update` \u2014 in-app update checks\n  - `GET /v2/<appId>/install` \u2014 macOS web installer offer\n  - `POST /v2/<appId>/events` \u2014 launch health and update telemetry\n  - `GET /v2/<appId>/blobs/<sha256>` and `/v2/<appId>/files/<sha256>/<name>` \u2014\n    update archives and binary deltas\n  - `GET /v2/<appId>/key.asc` and `/v2/<appId>/key.gpg` \u2014 Linux repository\n    OpenPGP public key\n  - `GET /v2/<appId>/r/<installId>/<cohort|_>/{apt|rpm|pacman}/...` \u2014\n    per-install signed Linux repositories\n  - `GET /v2/runtime/<version>/<file>` \u2014 updater sidecar archives\n  - `POST /v2/ci/<appId>/...` \u2014 GitHub Actions OIDC uploads (`todesktop upload`\n    / `report`)\n- **`https://dl.todesktop.com`** \u2014 **Download host** (or your\n  [custom domain](/v2/docs/custom-domains)):\n  - `GET /<appId>[/<platform>[/<format>[/<arch>]]]` \u2014 short download links\n    (`302` to `/<appId>/files/<sha256>/<name>`)\n  - `GET /v2/<appId>/[c/<channel>/]download/<platform>/<format>[?arch=...]` \u2014\n    explicit download and channel links\n  - `GET /<appId>/install.sh` \u2014 Linux installer script\n- **`https://api.todesktop.com`** \u2014 **API host** (used by the dashboard and\n  `todesktop` developer CLI).\n- **`https://app.todesktop.com`** \u2014 **Dashboard** (used for browser sign-in,\n  approvals, and `/agent-setup.md`).\n\n> Custom domains apply **only** to download links and `install.sh`. Installed\n> copies and Linux package repositories always talk to\n> `https://updates.todesktop.com`.\n\n## Proxy configuration in the updater\n\nThe updater honors standard system and environment proxies (`HTTPS_PROXY`,\n`HTTP_PROXY`, `ALL_PROXY`, `NO_PROXY`). To override or bypass proxies explicitly\nfor an installed app, set `TODESKTOP_PROXY` to a proxy URL or to `direct` /\n`none`.",
-  "installed-base": "# Installed base\n\nThe **Installed base** view tracks active copies of your app across ToDesktop\nupdater check-ins and Linux package-manager repository refreshes.\n\nAll metrics use UTC dates and exclude smoke tests (`x-td-smoke: 1`) and\nunreleased builds. Install IDs are hashed per app (`SHA-256`) before storage so\nno raw install IDs or user PII are retained.\n\n## Activity windows\n\nThe view's header shows how many installs checked in within the last hour and\nthe last 24 hours. Below it are five figures:\n\n- **Active installs** \u2014 checked in within the last **7 days**.\n- **Online** \u2014 checked in within the last **1 hour**.\n- **New** \u2014 installs seen for the very first time (`first_seen`) within the last\n  **7 days**.\n- **Lost** \u2014 installs that crossed **14 consecutive days** without a check-in\n  during the last 7 days (`last_seen` between 14 and 21 days ago).\n- **On latest release** \u2014 share of 7-day active installs running Stable's\n  baseline `buildNumber`.\n\nThe **7**, **30** (default), or **90 day** selector changes only the time charts\n(**Active installs by build** and **Adoption of recent releases**). The figures\nabove, the breakdowns and **Managed by organizations** always cover the last 7\ndays.\n\n## Charts and breakdowns\n\n- **Active installs by build** \u2014 stacked area chart (count or share %) of the 3\n  newest builds plus \"Older builds\", annotated with vertical markers for\n  baseline, rollout, and rollback events.\n- **Adoption of recent releases** \u2014 tracks the share of 7-day active installs\n  reaching each of the 3 most recent Stable releases by days since release (Day\n  0), with **Reached 50%** (`t50`) and **Reached 90%** (`t90`) milestones.\n- **Breakdown** (7-day active installs) \u2014 break down by **Version**,\n  **Channel**, **Platform & arch**, or **Country** (top 20, with the rest as\n  **Other countries**; unknown locations show as Unknown and Tor exits as Tor).\n\nTo see how many installs would accept a new signing publisher, use **Settings \u203A\nSigning \u203A Accepted publishers**, which counts installs seen in the last 30 days\nby platform and build. See [Accepted publishers](/v2/docs/accepted-publishers).\n\n## Managed by organizations\n\nAggregates the `x-td-policy` bitmask reported by 7-day active updater installs\n(one install may appear in multiple rows):\n\n- **Update channel set by policy** (`Channel` locked)\n- **Manual update downloads only** (`AutomaticDownloads = false`)\n- **Administrator required to update** (non-writable install directory)\n- **Likely deployed by IT** (managed deployment such as macOS MDM `.pkg` or\n  Windows MSI)\n\n> Devices where IT set `UpdatesDisabled = true` make zero network requests and\n> are not counted in analytics.",
-  "release-health": '# Release health\n\n**Release health** tracks launch stability and update success across your\nreleased builds using telemetry sent to `POST /v2/<appId>/events` by the\nToDesktop updater.\n\n> Linux package-manager installs (`apt`, `dnf`, `pacman`) do not report launch\n> or update events \u2014 Release health reflects ToDesktop updater installs only.\n\n## How launches and healthy launches are counted\n\n1. Every app startup sends `{ kind: "launch", buildNumber }`.\n2. Calling [`healthReady()`](/v2/docs/health-ready) sends\n   `{ kind: "healthy", source: "app" }`. If the app stays up for 60 seconds\n   without calling `healthReady()`, the updater sends\n   `{ kind: "healthy", source: "period" }` (calling `healthReady()` later sends\n   `late: true` and reclassifies that launch from `period` to `app`).\n3. **Deduplication** \u2014 each install counts at most **once per build per hour**\n   for launches and healthy launches. A `healthy` event arriving in a later hour\n   pairs back up to 24 hours to the install\'s latest un-healthy launch so\n   `healthy` never exceeds `launches`.\n\n## KPIs and per-build table (7-day window)\n\n- **Launches** \u2014 total deduplicated launches across released builds.\n- **Healthy launches** \u2014 `healthy / launches` (flagged red below the `98%`\n  default floor).\n- **Update failures** \u2014 `failed / (installed + failed)` (flagged red above\n  `2%`).\n- **Builds below threshold** \u2014 count of displayed builds below `98%` healthy\n  launches (builds under 200 launches are dimmed as low sample).\n- **Active rollouts strip** \u2014 shows each running rollout\'s status, offered vs.\n  running count, health over its [guardrail](/v2/docs/guardrails) window vs.\n  baseline, and any auto-pause reason.\n\n## Categorized update failures (`Where updates fail`)\n\nUpdate attempts (`installed` vs. `failed`) are broken down by\n`platform / installKind` and classified into error kinds:\n\n- `download` / `tls` \u2014 network, proxy, HTTP, or TLS handshake errors (transient;\n  do not trigger back-off strikes).\n- `insecure-url` \u2014 non-HTTPS update URL refused.\n- `download-mismatch` \u2014 downloaded file SHA-256 did not match the signed build\n  record.\n- `signature` \u2014 OS code signature did not match\n  [Accepted publishers](/v2/docs/accepted-publishers).\n- `identity` \u2014 embedded `todesktop-build.json` did not match the signed record.\n- `permission-denied` / `read-only` \u2014 install directory not writable or running\n  from a read-only DMG.\n- `disk-full` / `io` \u2014 insufficient disk space (`size * 3 + 64 MiB` required) or\n  filesystem error.\n- `timed-out` \u2014 app did not exit in time for an after-exit update.\n- `declined` \u2014 user cancelled the administrator/UAC password prompt.\n- `apply` / `other` \u2014 other update swap failure.',
+  "personalization": "# Personalize Mac installers and updates\n\n**Limited availability.** Contact ToDesktop to enable personalization for your\nV2 app and arrange for the signed Mac build to be retained. Confirm which builds\nare available before you start. Adding a config block alone doesn't provision\nthe service.\n\nUse this when IT wants to distribute a self-contained `.pkg` that tells your app\nwhich organization to open on first launch. You can start with any approved\nversion. Each Mac has one organization per app. The bundle identifier and\ninstallation path stay the same.\n\n## Choose where branding lives\n\n|              | Runtime (default)                          | Bundled                                                                                                  |\n| ------------ | ------------------------------------------ | -------------------------------------------------------------------------------------------------------- |\n| App          | One signed app shared across organizations | A signed app variant for each requested organization and build                                           |\n| Branding     | Your app reads optional name and PNG files | ToDesktop sets bundle name and icon resources before signing                                             |\n| Updates      | Ordinary shared ZIP and rollout rules      | Private ZIP when enabled, or IT redeploys a PKG                                                          |\n| Signing work | Each distinct PKG is signed and notarized  | The variant also needs app signing and notarization coverage. Its PKG and ZIP reuse the same signed app. |\n\nThe organization ID always lives in the signed installer payload outside the\napp. For ID-only deployment, use runtime mode and omit `branding`. For a custom\napp icon, use bundled mode.\n\n## Configure the app\n\nThis `todesktop.config.ts` allows per-organization names, icons and private\nupdates. Supply the actual Mac architecture and app path for your build. The\ncurrent service retains one architecture per release. A universal app covers\nboth Intel and Apple silicon.\n\n```ts\nimport { defineConfig } from '@todesktop/config';\n\nexport default defineConfig({\n  appId: 'acme-notes',\n  productName: 'Acme Notes',\n  description: 'Offline notes',\n  maintainer: 'Acme <support@example.com>',\n  mac: { apps: { arm64: 'dist/Acme Notes.app' } },\n  personalization: {\n    targets: ['mac.pkg', 'mac.update'],\n    schema: { organizationId: { type: 'string', required: true } },\n    branding: { mode: 'bundled', displayName: true, icon: true },\n  },\n});\n```\n\nKeep organization IDs and artwork out of the config. Run\n`todesktop config check` and [set up Mac signing](/v2/docs/mac-signing),\nincluding a Developer ID Installer certificate. Add `'pkg'` to `mac.formats`\nonly if you also want a generic package.\n\n### Read the organization on launch\n\nRead `/Library/Application Support/ToDesktop/Apps/<appId>/organization.json`\nusing your ToDesktop app ID. The file contains one value.\n\n```json\n{ \"organizationId\": \"org_02b51cc1876e4a91\" }\n```\n\nYour app must read that file and route the user to the right organization.\nAnyone on the Mac can read the ID. Authenticate users and check their access\nseparately. For managed installs, stop and ask IT for help if the binding is\nmissing, unsafe or conflicts with an existing enrollment. In runtime mode, read\noptional `branding.json` (`displayName`, `iconSha256`) and `icon.png` from the\nsame directory. A ZIP update replaces only the app.\n\n## Approve each release once\n\nAll operations below use JSON sent to\n`POST https://api.todesktop.com/v1/v2/<operation>`.\n\nRelease the build first. A person with release permission and a registered\n[security key](/v2/docs/security-keys) then approves personalization separately.\nUse a signed-in dashboard session for the two approval calls. This is an API\nflow. The standard release screen does not grant this approval. Personal access\ntokens cannot approve a build. Release exemptions do not apply.\n\n1. Call `beginPersonalizationApproval` with `appId` and `buildId`. Review the\n   returned `scope`, including the exact build, allowed targets, branding and\n   signing identities. Check for `scope.composerVersion` if you plan to use\n   Apple Icon Composer.\n2. In the signed-in browser integration, use the returned `challenge` and\n   `credentialIds` for WebAuthn with user verification required. Call\n   `approvePersonalization` as the same user within five minutes with `appId`,\n   `buildId`, `challenge` and the resulting `authentication` assertion. Start\n   again if the challenge expires or the scope changes.\n\nOnce approved, automation can request variants within that scope without another\nprompt. Releasing or approving a build creates no personalized installers or\nprivate ZIPs.\n\n## Generate a private installer\n\nThe examples below use Node.js 24 and a\n[write personal access token](/v2/docs/cli-sign-in) scoped to the app. Its owner\nneeds release permission. Supply `TODESKTOP_TOKEN` through your secret manager.\nKeep the token, artwork and download URLs private.\n\nSet these example values in your shell. Replace the build ID with the approved\nbuild's ID.\n\n```sh\nexport APP_ID=acme-notes BUILD_ID=b2-example ORG_REF=company-a\nexport ORG_ID=org_02b51cc1876e4a91\n```\n\n### 1. Set up the API client\n\nSave as `api.mjs`.\n\n```js\nexport const {\n  APP_ID: appId,\n  BUILD_ID: buildId,\n  ORG_REF: organizationRef,\n} = process.env;\n\nexport async function api(operation, input) {\n  const response = await fetch('https://api.todesktop.com/v1/v2/' + operation, {\n    method: 'POST',\n    headers: {\n      'authorization': 'Bearer ' + process.env.TODESKTOP_TOKEN,\n      'content-type': 'application/json',\n    },\n    body: JSON.stringify({ appId, ...input }),\n  });\n  if (!response.ok)\n    throw new Error(operation + ' failed with HTTP ' + response.status);\n  return response.json();\n}\n```\n\n### 2. Register the organization and save its profile\n\n`organizationRef` is your stable API reference. Use 1\u2013128 ASCII letters, digits,\nunderscores or hyphens. The installed `organizationId` must be `org_` followed\nby 16 lowercase hex digits. Each ID belongs to one reference within the app. You\ncan register before release. Reusing the same reference with another ID is\nrefused.\n\nA display name can contain up to 60 characters. Start with a letter or number,\nthen use letters, numbers, spaces, periods, ampersands, apostrophes, parentheses\nor hyphens. The installed filename stays the same.\n\nFor an icon, [prepare icon-upload.json](/v2/docs/personalized-app-icons) using\nthe same `APP_ID` and `ORG_REF`. Save this as `profile.mjs` and run\n`node profile.mjs icon-upload.json`. Omit the filename for name-only branding.\nFor an ID-only policy, initialize `branding` to `{}` and omit the filename.\n\n```js\nimport { readFile } from 'node:fs/promises';\nimport { api, appId, buildId, organizationRef } from './api.mjs';\n\nconst values = { organizationId: process.env.ORG_ID };\nawait api('registerOrganization', { organizationRef, values });\n\nconst branding = { displayName: 'Company A' };\nif (process.argv[2]) {\n  const artwork = JSON.parse(await readFile(process.argv[2], 'utf8'));\n  if (artwork.appId !== appId || artwork.organizationRef !== organizationRef)\n    throw new Error('Artwork belongs to a different app or organization');\n  const asset = await api('uploadBranding', artwork);\n  branding.iconAssetId = asset.iconAssetId;\n}\n\nconst { revision } = await api('savePersonalization', {\n  organizationRef,\n  buildId,\n  values,\n  branding,\n  expectedRevision: 0,\n});\nconsole.log(\n  'Saved profile revision',\n  revision,\n  'icon asset',\n  branding.iconAssetId,\n);\n```\n\nStore the returned revision and any `iconAssetId` for this organization and\nbuild. Use the revision as `expectedRevision` when editing the profile. Send the\nfull desired branding each time. Use `{}` to clear it. A new build starts at\nrevision zero.\n\n### 3. Request, poll and verify the PKG\n\nSave this as `installer.mjs`. Set `arch` to `arm64`, `x64` or `universal` to\nmatch your build. A test request works before a deployment pin. The `deploy`\noption below **pins the build** for this organization and authorizes deployment.\nUse it only after checking the test package.\n\n```js\nimport { createHash } from 'node:crypto';\nimport { writeFile } from 'node:fs/promises';\nimport { setTimeout as sleep } from 'node:timers/promises';\nimport { api, buildId, organizationRef } from './api.mjs';\n\nconst [, , purpose, requestId] = process.argv;\nif (!['test', 'deploy'].includes(purpose) || !requestId)\n  throw new Error('Use node installer.mjs test|deploy <UUID>');\n\nif (purpose === 'deploy')\n  await api('pinOrganizationBuild', { organizationRef, buildId });\n\nlet job = await api('requestOrganizationInstaller', {\n  organizationRef,\n  buildId,\n  requestId,\n  purpose,\n  arch: 'arm64',\n  target: 'mac.pkg',\n});\nconsole.log('Job', job.jobId);\nfor (let i = 0; job.status === 'queued' && i < 120; i++) {\n  await sleep(5000);\n  job = await api('getOrganizationInstaller', { jobId: job.jobId });\n}\nif (job.status !== 'ready') throw new Error('Job is ' + job.status);\n\nconst response = await fetch(job.url);\nif (!response.ok)\n  throw new Error('Download failed with HTTP ' + response.status);\nconst pkg = Buffer.from(await response.arrayBuffer());\nif (createHash('sha256').update(pkg).digest('hex') !== job.sha256)\n  throw new Error('PKG checksum mismatch');\nawait writeFile(purpose + '.pkg', pkg, { flag: 'wx', mode: 0o600 });\n```\n\nOn macOS, generate a UUID for each new request. Reuse it with the same inputs if\nthe connection drops. The example saves each file once and keeps it private.\n\n```sh\nTEST_ID=$(uuidgen)\nnode installer.mjs test \"$TEST_ID\"\npkgutil --check-signature test.pkg\n```\n\nAfter testing on a disposable Mac, authorize deployment and give your MDM the\nverified `deploy.pkg` file. The temporary URL expires after 60 seconds. Anyone\nholding the URL can use it until expiry or revocation.\n\n```sh\nDEPLOY_ID=$(uuidgen)\nnode installer.mjs deploy \"$DEPLOY_ID\"\n```\n\nIf polling times out or the URL expires, call `getOrganizationInstaller` again\nwith `appId` and `jobId`. A ready result returns a fresh URL. For a `failed`\njob, check the profile and artwork before requesting a retry with a new UUID.\nIdentical completed artifacts are reused.\n\n## Later releases and revocation\n\nFor each new build, approve its policy, save a profile for each organization you\nwant to move and call `pinOrganizationBuild` with `appId`, `buildId` and\n`organizationRef`. You can reuse the organization's uploaded asset ID. Pinning\nalone doesn't generate a package.\n\n- **Bundled with `mac.update`**. The first eligible update check requests a\n  private ZIP if needed. The updater reports no update while it is being\n  prepared. A later check can retrieve it once both the rollout rules and the\n  organization's pin select that newer build. ToDesktop checks eligibility again\n  when the download starts. If you use manual downloads, the updater refreshes\n  the link when the user accepts. If the build or ZIP has changed, check for\n  updates again. The updater never falls back to the public ZIP. Anyone with a\n  copy of the bundled app can request its eligible updates. Keep the installer\n  private. For same-build branding changes, redeploy a PKG.\n- **Bundled with only `mac.pkg`**. The updater reports a managed install. IT\n  deploys each new version. Enabling updates later requires another PKG.\n- **Runtime**. The shared updater follows normal release rules independently of\n  the organization pin. Redeploy a PKG to change runtime branding. See\n  [IT deployment](/v2/docs/it-deployment) for administrator requirements.\n\nTo stop private access for one organization, call `deactivateOrganization` with\n`appId` and `organizationRef`. To withdraw approval for a whole build, call\n`disablePersonalization` with `appId` and `buildId` from a dashboard session\nwith release permission. Neither operation removes installed apps or recalls\ncopies already downloaded.",
+  "personalized-app-icons": "# Prepare a personalized Mac app icon\n\nMac personalization requires access from ToDesktop for your app. Set\n`personalization.branding.icon` to `true` in `todesktop.config.ts` before\nbuilding. Supply the artwork separately for each registered organization.\n\n| What you want                                         | Branding mode | Upload         |\n| ----------------------------------------------------- | ------------- | -------------- |\n| A layered app icon designed in Apple Icon Composer    | `bundled`     | `iconComposer` |\n| A flat icon built into the signed app                 | `bundled`     | `png`          |\n| An image your app reads from disk and displays itself | `runtime`     | `png`          |\n\nFor **PNG**, use a single-frame 1024 \xD7 1024 image. For either format, the\nuploaded file and the normalized version must each fit within 1 MiB before\nbase64 encoding.\n\n## Check the build before using Icon Composer\n\nThe approval scope for the build must include `composerVersion`. ToDesktop\ncompiles your document into `Assets.car` and a fallback `TDVariant.icns` when\nthe signed variant is first requested. If the original app already contains\neither file in `Contents/Resources`, ToDesktop won't overwrite it with Composer\noutput. Check with ToDesktop about a compatible build before uploading. Keep any\nasset catalog your app needs.\n\n## Package the document\n\nSave the document as `CompanyA.icon`. Finder shows a single item, but it is a\ndirectory. Zip that directory, including its name, so the archive looks like\nthis.\n\n```text\nCompanyA.icon/\n  icon.json\n  Assets/\n    mark.svg\n    background.png\n```\n\n- Include one `.icon` directory and its UTF-8 `icon.json` (up to 64 KiB). Each\n  `image-name` must match a file directly inside `Assets/`. You can omit\n  `Assets/` if the document uses no files.\n- Use single-frame PNG layers up to 2048 \xD7 2048 or static SVG shapes, paths and\n  gradients with presentation attributes. Flatten unsupported effects to PNG.\n  Avoid CSS, scripts, external references, links and nested folders.\n- Use a stored or deflated ZIP with at most 64 entries including directories, up\n  to 4 MiB uncompressed. Keep the ZIP itself within 1 MiB.\n\n## Upload the artwork\n\nSet `APP_ID` and `ORG_REF` to your app ID and registered organization reference.\nRun this from the directory containing `CompanyA.icon` on macOS with `jq`\ninstalled. It creates the JSON body for `POST /v1/v2/uploadBranding`.\n\n```sh\nset -o pipefail\nzip -qr - CompanyA.icon | base64 | tr -d '\\n' |\n  jq -Rs --arg appId \"$APP_ID\" --arg org \"$ORG_REF\" \\\n    '{appId: $appId, organizationRef: $org, iconComposer: .}' > icon-upload.json\n```\n\nFor a flat PNG, use this command instead.\n\n```sh\nbase64 < CompanyA.png | tr -d '\\n' |\n  jq -Rs --arg appId \"$APP_ID\" --arg org \"$ORG_REF\" \\\n    '{appId: $appId, organizationRef: $org, png: .}' > icon-upload.json\n```\n\nUse the [profile example](/v2/docs/personalization) to upload this JSON with an\napp-scoped write token and associate the result with a build. Send exactly one\nof `iconComposer` and `png`. Use standard base64 without a data URL prefix or\nline breaks. Save the returned `iconAssetId` in `branding.iconAssetId` when\ncalling `savePersonalization` for the same app and organization.\n\nAn upload checks the artwork's structure. Apple's compiler runs later, so\nrequest a test installer and inspect its icon before deploying to your fleet.",
+  "installed-base": "# Installed base\n\nThe **Installed base** view tracks active copies of your app across ToDesktop\nupdater check-ins and Linux package-manager repository refreshes.\n\nAll metrics use UTC dates and exclude smoke tests (`x-td-smoke: 1`) and\nunreleased builds. Install IDs are hashed per app (`SHA-256`) before storage so\nno raw install IDs or user PII are retained.\n\nInstalls that [limit what they report](/v2/docs/update-reporting) (`health` or\n`off`) aren't counted anywhere on this page. When there are any, a note under\nthe figures says how many update checks came from them in the last 7 days.\n\n## Activity windows\n\nThe view's header shows how many installs checked in within the last hour and\nthe last 24 hours. Below it are five figures:\n\n- **Active installs** \u2014 checked in within the last **7 days**.\n- **Online** \u2014 checked in within the last **1 hour**.\n- **New** \u2014 installs seen for the very first time (`first_seen`) within the last\n  **7 days**.\n- **Lost** \u2014 installs that crossed **14 consecutive days** without a check-in\n  during the last 7 days (`last_seen` between 14 and 21 days ago).\n- **On latest release** \u2014 share of 7-day active installs running Stable's\n  baseline `buildNumber`.\n\nThe **7**, **30** (default), or **90 day** selector changes only the time charts\n(**Active installs by build** and **Adoption of recent releases**). The figures\nabove, the breakdowns and **Managed by organizations** always cover the last 7\ndays.\n\n## Charts and breakdowns\n\n- **Active installs by build** \u2014 stacked area chart (count or share %) of the 3\n  newest builds plus \"Older builds\", annotated with vertical markers for\n  baseline, rollout, and rollback events.\n- **Adoption of recent releases** \u2014 tracks the share of 7-day active installs\n  reaching each of the 3 most recent Stable releases by days since release (Day\n  0), with **Reached 50%** (`t50`) and **Reached 90%** (`t90`) milestones.\n- **Breakdown** (7-day active installs) \u2014 break down by **Version**,\n  **Channel**, **Platform & arch**, or **Country** (top 20, with the rest as\n  **Other countries**; unknown locations show as Unknown and Tor exits as Tor).\n\nTo see how many installs would accept a new signing publisher, use **Settings \u203A\nSigning \u203A Accepted publishers**, which counts installs seen in the last 30 days\nby platform and build. See [Accepted publishers](/v2/docs/accepted-publishers).\n\n## Managed by organizations\n\nAggregates the `x-td-policy` bitmask reported by 7-day active updater installs\n(one install may appear in multiple rows):\n\n- **Update channel set by policy** (`Channel` locked)\n- **Manual update downloads only** (`AutomaticDownloads = false`)\n- **Administrator required to update** (non-writable install directory)\n- **Likely deployed by IT** (managed deployment such as macOS MDM `.pkg` or\n  Windows MSI)\n\n> Devices where IT set `UpdatesDisabled = true` make zero network requests and\n> are not counted in analytics.",
+  "release-health": '# Release health\n\n**Release health** tracks launch stability and update success across your\nreleased builds using telemetry sent to `POST /v2/<appId>/events` by the\nToDesktop updater.\n\n> Linux package-manager installs (`apt`, `dnf`, `pacman`) do not report launch\n> or update events \u2014 Release health reflects ToDesktop updater installs only.\n\n> Installs that [limit what they report](/v2/docs/update-reporting) count here\n> only for launches and healthy launches (`health`), or not at all (`off`).\n\n## How launches and healthy launches are counted\n\n1. Every app startup sends `{ kind: "launch", buildNumber }`.\n2. Calling [`healthReady()`](/v2/docs/health-ready) sends\n   `{ kind: "healthy", source: "app" }`. If the app stays up for 60 seconds\n   without calling `healthReady()`, the updater sends\n   `{ kind: "healthy", source: "period" }` (calling `healthReady()` later sends\n   `late: true` and reclassifies that launch from `period` to `app`).\n3. **Deduplication** \u2014 each install counts at most **once per build per hour**\n   for launches and healthy launches. A `healthy` event arriving in a later hour\n   pairs back up to 24 hours to the install\'s latest un-healthy launch so\n   `healthy` never exceeds `launches`.\n\n## KPIs and per-build table (7-day window)\n\n- **Launches** \u2014 total deduplicated launches across released builds.\n- **Healthy launches** \u2014 `healthy / launches` (flagged red below the `98%`\n  default floor).\n- **Update failures** \u2014 `failed / (installed + failed)` (flagged red above\n  `2%`).\n- **Builds below threshold** \u2014 count of displayed builds below `98%` healthy\n  launches (builds under 200 launches are dimmed as low sample).\n- **Active rollouts strip** \u2014 shows each running rollout\'s status, offered vs.\n  running count, health over its [guardrail](/v2/docs/guardrails) window vs.\n  baseline, and any auto-pause reason.\n\n## Categorized update failures (`Where updates fail`)\n\nUpdate attempts (`installed` vs. `failed`) are broken down by\n`platform / installKind` and classified into error kinds:\n\n- `download` / `tls` \u2014 network, proxy, HTTP, or TLS handshake errors (transient;\n  do not trigger back-off strikes).\n- `insecure-url` \u2014 non-HTTPS update URL refused.\n- `download-mismatch` \u2014 downloaded file SHA-256 did not match the signed build\n  record.\n- `signature` \u2014 OS code signature did not match\n  [Accepted publishers](/v2/docs/accepted-publishers).\n- `identity` \u2014 embedded `todesktop-build.json` did not match the signed record.\n- `permission-denied` / `read-only` \u2014 install directory not writable or running\n  from a read-only DMG.\n- `disk-full` / `io` \u2014 insufficient disk space (`size * 3 + 64 MiB` required) or\n  filesystem error.\n- `timed-out` \u2014 app did not exit in time for an after-exit update.\n- `declined` \u2014 user cancelled the administrator/UAC password prompt.\n- `apply` / `other` \u2014 other update swap failure.',
   "downloads-funnel": "# Downloads and growth\n\nThe **Downloads and growth** view tracks how visitors move from clicking a\ndownload link to becoming active installs over a 7, 30, or 90 day UTC window.\n\n## Funnel metrics\n\n- **Downloads** \u2014 `GET` requests to your app's\n  [download links](/v2/docs/download-links). Excludes `HEAD` requests, smoke\n  tests, Chromium's initial `Critical-CH` architecture pre-hint redirect, and\n  internal macOS web-installer payload fetches (`GET /v2/<appId>/install`) so\n  each user download is counted once.\n- **First check-in (New installs)** \u2014 installs seen for the first time via an\n  updater check or Linux package repository refresh.\n- **Activation** \u2014 `newInstalls / downloads`. Note: activation can exceed\n  **100%** when users install directly through Linux package repositories\n  (`apt`, `dnf`, `pacman`) or enterprise MDM packages without clicking a web\n  download link.\n- **Lost** \u2014 installs that reached 14 consecutive days without checking in\n  during the selected range.\n- **Net growth** \u2014 `newInstalls - lost`.\n\n## Charts and breakdowns\n\n- **3-step funnel** \u2014 Downloads \u2192 First check-in (% of downloads) \u2192 7-day Active\n  installs (with change over the range).\n- **Downloads & new installs per day** \u2014 daily trend comparison.\n- **New vs. lost installs** \u2014 diverging bar chart (daily for 7/30d, 7-day\n  buckets for 90d).\n- **Downloads by format** \u2014 compares `mac/dmg`, `mac/installer`, `windows/exe`,\n  `windows/msi`, `linux/appimage`, etc. (legacy `windows/nsis` is normalized to\n  `windows/exe`; repo package fetches are excluded).\n- **By country** \u2014 merges top download countries with top 20 active-install\n  countries.",
   "install-sources": "# Update sources and managed installs\n\nThe **Update sources** tab breaks down your 7-day active installed base by how\neach copy receives updates, both as a current share table and as a stacked area\nchart over time.\n\n## The four install sources\n\n- **ToDesktop updater (`updater`)** \u2014 macOS (`.dmg`, `.zip`, `.pkg`, web\n  installer), Windows (`.exe`), and Linux (`appimage`, `tar.gz`) installs\n  checking `GET /v2/<appId>/update`.\n- **apt (`apt`)** \u2014 Debian/Ubuntu installs refreshing `InRelease` from\n  ToDesktop's signed per-install `apt` repository.\n- **dnf / yum (`rpm`)** \u2014 Fedora/RHEL installs refreshing `repomd.xml` from\n  ToDesktop's signed per-install `rpm` repository.\n- **pacman (`pacman`)** \u2014 Arch Linux installs refreshing `<appId>.db` from\n  ToDesktop's signed per-install `pacman` repository.\n\n## How Linux package-manager installs are tracked\n\nWhen a user runs `install.sh`, ToDesktop generates a persistent per-install ID\nand embeds it in their repository URL\n(`/v2/<appId>/r/<installId>/<cohort>/{apt|rpm|pacman}/...`).\n\n- Each repository metadata refresh records the install as active, online, or new\n  and evaluates rollouts/channels just like an updater check.\n- When `apt`, `dnf`, or `pacman` downloads a `.deb`, `.rpm`, or `.pkg.tar.zst`\n  package, ToDesktop records the install's updated build and architecture.\n\n## What only the ToDesktop updater reports\n\nOnly `updater` installs report launch counts, `healthReady` rates, update\nsuccess/failure outcomes, runtime versions, and IT policy flags (`x-td-policy`).\nPackage-manager installs appear in **Installed base** and **Update sources**,\nnot in **Release health**.",
   "webhooks": '# Webhooks\n\nConfigure up to **10 hooks** per app (combined webhooks and\n[GitHub events](/v2/docs/github-events)) in **Settings \u203A Hooks**. Adding a\nwebhook, changing its URL, subscribing to new event groups, turning on **Include\ntest builds**, resuming a paused hook (or turning back on one ToDesktop\nstopped), or rotating its secret requires **Admin** or owner permission in the\ndashboard plus a [security key](/v2/docs/security-keys).\n\n## Event groups\n\nSubscribe per hook to any combination of 8 event groups:\n\n- **`release.started`** \u2014 baseline release or rollout started\n  (`release.started`).\n- **`release.advanced`** \u2014 rollout advanced to a later phase, manually or on\n  schedule (`release.advanced`).\n- **`release.completed`** \u2014 baseline release (emitted after `release.started`)\n  or untargeted rollout reaching 100% (`release.completed`).\n- **`release.paused`** \u2014 rollout paused manually or by a guardrail\n  (`by.type: "guardrail"`).\n- **`release.rolled_back`** \u2014 a rollback (`release.rolled_back`). Releasing an\n  older build to everyone is a baseline release instead: it sends\n  `release.started` and `release.completed`, with `release.wentBackFrom` listing\n  the builds installs were taken off.\n- **`release.other`** \u2014 `release.resumed`, `release.cancelled`,\n  `release.notes_changed`, `release.channels_changed`, `release.updates_frozen`,\n  `release.updates_unfrozen`.\n- **`build.finished`** \u2014 build reached `ready` or `failed`.\n- **`smoke_test.finished`** \u2014 smoke test run finished.\n\nEvents from [test builds](/v2/docs/test-builds) are delivered only when\n**Include test builds** (`includeTests`) is enabled. Manual test deliveries use\ntype `ping` (`test: true`).\n\n## Payload shape\n\n```json\n{\n  "id": "evt_rel123_started",\n  "type": "release.started",\n  "at": "2026-12-09T14:00:00.000Z",\n  "test": false,\n  "app": { "id": "acme-notes", "name": "Acme Notes" },\n  "by": { "type": "person", "email": "alice@acme.com", "name": "Alice" },\n  "build": {\n    "id": "b14-9a1f2c",\n    "number": 14,\n    "version": "2.4.0",\n    "platforms": { "mac": ["arm64"], "windows": ["x64"], "linux": ["x64"] },\n    "commit": "a1b2c3d4...",\n    "ref": "refs/tags/v2.4.0",\n    "tag": "v2.4.0",\n    "repository": "acme/notes",\n    "runUrl": "https://github.com/acme/notes/actions/runs/12345",\n    "dashboardUrl": "https://app.todesktop.com/apps/acme-notes/builds/b14-9a1f2c"\n  },\n  "release": {\n    "channel": "stable",\n    "entry": "rollout",\n    "percent": 10,\n    "next": { "at": "2026-12-10T14:00:00.000Z", "percent": 50 },\n    "notes": "Bug fixes and faster startup.",\n    "rolloutId": "r-20261209140000-a1b2c3d4"\n  }\n}\n```\n\n`by.type` is `\'person\'` (with `email` and `name`), `\'ci\'` (with the GitHub\nActions `runId`), `\'guardrail\'`, `\'schedule\'`, or `\'todesktop\'`. `build`,\n`release`, and `smoke` are included when relevant to the event type, and\noptional fields are left out when they don\'t apply.\n\n### `build`\n\n- `id`, `number`, `version`, and `platforms` (platform \u2192 arches).\n- CI builds: `commit`, `ref`, `tag` (when the ref is a tag), `repository`, and\n  `runUrl`. `dashboardUrl` links the build\'s dashboard page.\n- On `build.finished` only: `status` (`"ready"` or `"failed"`) and, for a failed\n  build, `failed: { "error": "...", "platform": "mac" }` naming the first\n  platform that failed.\n\n### `release`\n\n- `channel` \u2014 the channel released to.\n- `entry` \u2014 the release log entry\'s kind: `baseline`, `rollout`, `advanced`,\n  `completed`, `paused`, `resumed`, `cancelled`, `rollback`, `notes`,\n  `channels`, `frozen`, or `unfrozen`.\n- `percent` \u2014 the share of the channel\'s installs offered the build now.\n- `next` \u2014 `{ at, percent }`, the rollout\'s next scheduled stage. Sent when a\n  rollout starts, advances, or resumes; absent at its last stage.\n- `match` \u2014 who a targeted rollout offers the build to (`platforms`, `arches`,\n  `countries`, `continents`, `cohorts`, `minCurrentBuildNumber`). An install\n  must meet every condition listed, and `percent` is a share of those installs.\n- `required` \u2014 `true` when the release was made required, so older builds must\n  update.\n- `notes` \u2014 the release notes (Markdown) when the entry was written. Absent on\n  `release.notes_changed` when the notes were removed.\n- `platforms` \u2014 the platforms the release covers, when it names them.\n- `reason` \u2014 why it happened, when known: the reason given with the change, a\n  rollback\'s default (`Rolled back <versions>`), or on a guardrail\'s pause the\n  numbers that tripped it.\n- `wentBackFrom` \u2014 on a release of an older build, the build numbers installs\n  were taken off.\n- `migration` \u2014 `{ fromAppId }` when the event is about a\n  [move from ToDesktop v1](/v2/docs/move-from-v1): the v1 app whose installs are\n  moving, with `percent` the share of them that can move now.\n- `rolloutId` \u2014 the rollout the event is about.\n\n### `smoke`\n\nSent on `smoke_test.finished`, alongside `build`:\n\n```json\n"smoke": {\n  "runId": "6f1c0e9a2b7d4c8e5a3f9b10",\n  "status": "passed",\n  "machines": [\n    { "name": "macOS 15", "platform": "mac", "arch": "arm64", "status": "passed" }\n  ]\n}\n```\n\n`status` (for the run and each machine) is `passed`, `warning`, `failed`,\n`inconclusive`, or `skipped`.\n\n## Request headers and Standard Webhooks verification\n\nEvery request is an HTTPS `POST` (10-second timeout, no redirects followed \u2014 3xx\ncounts as failure) with:\n\n- `content-type: application/json`\n- `user-agent: ToDesktop-Hooks/1`\n- `webhook-id` \u2014 stable `event.id` across retries and manual resends (use for\n  deduplication)\n- `webhook-timestamp` \u2014 Unix epoch seconds of this delivery attempt\n- `webhook-signature` \u2014 space-separated `v1,<base64>` HMAC-SHA256 signatures\n  (two appear during the 24-hour secret rotation overlap)\n- `x-todesktop-event` \u2014 `event.type`\n- `x-todesktop-attempt` \u2014 1-based attempt number\n\nThe signing secret has the format `whsec_<base64>` (shown once on\ncreation/rotation). Verify against the **raw request body**:\n\n```js\nimport crypto from \'node:crypto\';\n\nfunction verifyWebhook(rawBody, headers, secret) {\n  const id = headers[\'webhook-id\'];\n  const ts = headers[\'webhook-timestamp\'];\n  const sigHeader = headers[\'webhook-signature\'] ?? \'\';\n\n  // Reject replays older/newer than 5 minutes\n  if (Math.abs(Math.floor(Date.now() / 1000) - Number(ts)) > 300) {\n    throw new Error(\'Timestamp outside tolerance\');\n  }\n\n  const key = Buffer.from(secret.replace(/^whsec_/, \'\'), \'base64\');\n  const expected = crypto\n    .createHmac(\'sha256\', key)\n    .update(`${id}.${ts}.${rawBody}`)\n    .digest(\'base64\');\n\n  const expectedBuf = Buffer.from(expected);\n  const valid = sigHeader.split(\' \').some((entry) => {\n    const [version, sig] = entry.split(\',\');\n    if (version !== \'v1\' || !sig) return false;\n    const actualBuf = Buffer.from(sig);\n    return (\n      actualBuf.length === expectedBuf.length &&\n      crypto.timingSafeEqual(actualBuf, expectedBuf)\n    );\n  });\n\n  if (!valid) throw new Error(\'Invalid webhook signature\');\n}\n```\n\n## Endpoint URL requirements\n\n- Must be public `https://` on default port `443`, max 2,048 characters, with no\n  embedded credentials or `#fragment`.\n- IP literals, private/RFC 6890 SSRF ranges (checked via DNS before every send),\n  internal TLDs (`.local`, `.internal`, `localhost`, etc.), and `todesktop.com`\n  / `todesktop.cloud` / `*.workers.dev` are refused.',
   "github-events": '# GitHub events\n\nA GitHub event hook dispatches `repository_dispatch` events directly to a GitHub\nrepository whenever subscribed ToDesktop events occur \u2014 for example, to publish\nrelease notes to GitHub Releases, update a Homebrew cask, or notify Slack from\nActions without running your own webhook server.\n\n## Requirements\n\n- Your account must have [GitHub connected](/v2/docs/github-connection) with\n  **push (write)** access to the target repository (verified when saving the\n  hook).\n- Managing hooks requires **Admin** or owner permission in the dashboard plus a\n  [security key](/v2/docs/security-keys) when adding a hook, changing the\n  repository, or adding event groups.\n- **GitHub only executes `repository_dispatch` workflows committed on the\n  repository\'s default branch.**\n\n## Event names and payload\n\nToDesktop sends `POST /repos/<owner>/<repo>/dispatches` with:\n\n- **`event_type`** \u2014 `todesktop.<event.type>`:\n  - `todesktop.release.started`, `todesktop.release.advanced`,\n    `todesktop.release.completed`, `todesktop.release.paused`,\n    `todesktop.release.rolled_back`\n  - `todesktop.release.resumed`, `todesktop.release.cancelled`,\n    `todesktop.release.notes_changed`, `todesktop.release.channels_changed`,\n    `todesktop.release.updates_frozen`, `todesktop.release.updates_unfrozen`\n  - `todesktop.build.finished`, `todesktop.smoke_test.finished`,\n    `todesktop.ping`\n- **`client_payload`** \u2014 the exact same JSON event object described in\n  [Webhooks](/v2/docs/webhooks) (`id`, `type`, `at`, `test`, `app`, `by`, plus\n  `build`, `release`, and/or `smoke`, capped at 9 top-level keys to satisfy\n  GitHub\'s 10-property limit).\n\n## Example GitHub Actions workflow\n\nCommit this workflow to your repository\'s default branch (for example\n`.github/workflows/on-todesktop-release.yml`):\n\n```yaml\nname: Post-release automation\non:\n  repository_dispatch:\n    types:\n      - todesktop.release.completed\n      - todesktop.release.paused\n\njobs:\n  handle:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Inspect release event\n        env:\n          EVENT_TYPE: ${{ github.event.client_payload.type }}\n          VERSION: ${{ github.event.client_payload.build.version }}\n          CHANNEL: ${{ github.event.client_payload.release.channel }}\n          NOTES: ${{ github.event.client_payload.release.notes }}\n        run: |\n          echo "Event: $EVENT_TYPE ($CHANNEL v$VERSION)"\n          echo "$NOTES"\n```\n\nHTTP `204` from GitHub counts as delivered. Non-2xx responses (such as `401` if\nyour GitHub connection expired or `404` if write access was removed) are retried\non the standard [hook delivery schedule](/v2/docs/hook-deliveries).',
   "hook-deliveries": "# Hook deliveries\n\nEvery webhook and GitHub event delivery is logged in **Settings \u203A Hooks** for\n**30 days** (including logs for deleted hooks), showing every attempt's status\ncode, latency, and up to 2,000 characters of response body.\n\n## Delivery states\n\n- **`waiting`** \u2014 queued for initial delivery or waiting for the next retry.\n- **`delivered`** \u2014 endpoint responded with HTTP `2xx` (or `204` from GitHub).\n- **`failed`** \u2014 exhausted all 8 attempts.\n- **`missed`** \u2014 skipped because the hook was paused, auto-disabled (`off`), or\n  deleted.\n\nDeliveries for a single hook are processed oldest-first (so `release.started`\narrives before `release.completed`); different hooks deliver independently in\nparallel.\n\n## Retry schedule\n\nNon-2xx responses (including `3xx` redirects), DNS failures, and 10-second\ntimeouts are retried up to **7 times** (8 total attempts over ~2 days):\n\n- Base delays before attempts 2\u20138: **`1m`**, **`5m`**, **`30m`**, **`2h`**,\n  **`6h`**, **`12h`**, **`24h`** (\xB110% jitter).\n- If your server returns a numeric `Retry-After` header longer than the jittered\n  base delay, ToDesktop honors it (capped at 24 hours).\n- Manual `ping` test events are **never retried**.\n\n## Auto-disable (`off`) and re-enabling\n\nA hook is automatically switched to **`off`** when either:\n\n- Your endpoint returns **`410 Gone`**, or\n- Every delivery has failed continuously for **3 days**.\n\nWhile `off`, waiting and new deliveries are recorded as `missed` and marked\n**replayable**. To turn the hook back on (requires Admin/owner + security key),\nToDesktop first sends a live `ping` \u2014 if the `ping` fails, the hook remains\n`off`. Once it succeeds, you can choose to **replay all missed deliveries** or\nskip them.\n\nPausing a hook manually (`paused`, no security key required) marks in-flight\ndeliveries as non-replayable `missed` and drops new events until resumed.\n\n## Manual resend and test events\n\nAnyone with **Can release** (`canRelease`) or owner permission can click **Send\ntest event** (`ping`) or **Resend** any past delivery regardless of hook state.\nResends preserve the original `event.id` and `webhook-id`, update\n`webhook-timestamp`, and increment `x-todesktop-attempt`.\n\n## Zero-downtime secret rotation\n\nClicking **Replace secret** on a webhook (Admin/owner + security key)\nimmediately issues a new `whsec_...` secret while keeping the previous secret\nactive for **24 hours**. During that overlap window, `webhook-signature`\ncontains both signatures separated by a space:\n\n```text\nwebhook-signature: v1,<new-sig> v1,<old-sig>\n```\n\nDeploy the new secret to your server within 24 hours; after 24 hours the old\nsecret stops being sent.",
-  "security-keys": "# Security keys\n\nToDesktop verifies a WebAuthn security key before executing high-impact changes\nso a stolen session cookie or unattended browser tab cannot ship code to your\nusers, trust an untrusted repository, or redirect webhooks.\n\n## Actions requiring a security key\n\nIn the dashboard, these actions prompt for your security key (via CLI personal\naccess tokens, they instead create a dashboard\n[approval request](/v2/docs/approvals) for the token's owner):\n\n- Releasing a build (`releaseBuild`)\n- Advancing a rollout (`advanceRollout`)\n- Resuming a paused rollout (`setRolloutStatus`)\n- Unfreezing updates (`setUpdatesFrozen` with `frozen: false`)\n- Rolling back builds (`rollBackBuilds`)\n- Widening [Trusted workflows](/v2/docs/trust) (`setCiTrust`)\n- Adding a webhook/GitHub event, changing its destination, subscribing to new\n  events, enabling test builds, re-enabling a disabled hook, or rotating a\n  signing secret\n\n## Actions that never require a security key\n\nEmergency stop controls and routine non-shipping edits stay one-click:\n\n- Pausing or cancelling a rollout\n- Freezing updates\n- Editing release notes\n- Narrowing CI trust\n- Managing channels, smoke test settings, test variables, and App lab\n- Resending a hook delivery\n\n## Exemptions\n\nExemptions apply **only to dashboard sign-ins \u2014 never to CLI personal access\ntokens**:\n\n- A user explicitly exempted from security keys.\n- For **release actions only** (never CI trust widening or hooks): apps with\n  **Allow releases without a security token** enabled.\n\n## Error: `security-key-required`\n\nReturned with HTTP `403` when a dashboard API call omits WebAuthn assertion data\nand no exemption applies. The dashboard handles this automatically by prompting\nfor your security key and retrying the request. If key verification fails, the\nAPI returns HTTP `401` (`unauthenticated`).",
+  "security-keys": "# Security keys\n\nToDesktop verifies a WebAuthn security key before executing high-impact changes\nso a stolen session cookie or unattended browser tab cannot ship code to your\nusers, trust an untrusted repository, or redirect webhooks.\n\n## Actions requiring a security key\n\nIn the dashboard, these actions prompt for your security key (via CLI personal\naccess tokens, they instead create a dashboard\n[approval request](/v2/docs/approvals) for the token's owner):\n\n- Releasing a build (`releaseBuild`)\n- Advancing a rollout (`advanceRollout`)\n- Resuming a paused rollout (`setRolloutStatus`)\n- Unfreezing updates (`setUpdatesFrozen` with `frozen: false`)\n- Rolling back builds (`rollBackBuilds`)\n- Widening [Trusted workflows](/v2/docs/trust) (`setCiTrust`)\n- Adding a webhook/GitHub event, changing its destination, subscribing to new\n  events, enabling test builds, re-enabling a disabled hook, or rotating a\n  signing secret\n\n## Approve Mac personalization\n\n[Personalization](/v2/docs/personalization) requires a separate, user-verified\nsecurity key assertion after release. A releaser reviews the build and allowed\nbranding in a signed-in dashboard session. Personal access tokens cannot start\nor approve this request, and the exemptions below do not apply. A scoped write\ntoken can generate variants within the approved policy without further prompts.\n\n## Actions that never require a security key\n\nEmergency stop controls and routine non-shipping edits stay one-click:\n\n- Pausing or cancelling a rollout\n- Freezing updates\n- Editing release notes\n- Narrowing CI trust\n- Managing channels, smoke test settings, test variables, and App lab\n- Resending a hook delivery\n\n## Exemptions\n\nExemptions apply **only to dashboard sign-ins \u2014 never to CLI personal access\ntokens**:\n\n- A user explicitly exempted from security keys.\n- For **release actions only** (never CI trust widening or hooks): apps with\n  **Allow releases without a security token** enabled.\n\n## Error: `security-key-required`\n\nFor personalization, HTTP `403` can mean a missing registered key, an expired or\nreused challenge, or a build without current approval. Begin a fresh\npersonalization approval after checking the build and access.\n\nFor ordinary release actions, this error returns HTTP `403` when a dashboard API\ncall omits WebAuthn assertion data and no exemption applies. The dashboard\nhandles this automatically by prompting for your security key and retrying the\nrequest. If key verification fails, the API returns HTTP `401`\n(`unauthenticated`).",
   "cli-sign-in": "# CLI sign-in and access tokens\n\nAuthenticate `@todesktop/v2` interactively with `todesktop login` (recommended\nfor local machines and coding agents) or via `TODESKTOP_TOKEN` for headless\nautomation.\n\n> **GitHub Actions uploads (`todesktop upload` / `report`) do not use access\n> tokens** \u2014 they authenticate automatically with GitHub OIDC. See\n> [Trusted workflows](/v2/docs/trust).\n\n## `todesktop login`\n\n```bash\n# Default read-only sign-in\nnpx @todesktop/v2 login\n\n# Request write access scoped to a specific app\nnpx @todesktop/v2 login --access write --app <appId>\n```\n\n1. Generates an 8-letter device code (valid **10 minutes**) and opens/prints\n   `https://app.todesktop.com/cli?code=XXXX-XXXX`.\n2. In your browser (signed into the dashboard), choose:\n   - **App access** \u2014 which v2 apps this token can reach.\n   - **Permissions** \u2014 `read` (default; inspect apps, builds, logs, smoke tests,\n     rollouts) or `write` (also run non-keyed mutations like `freeze`,\n     `notes set`, `rollouts pause/cancel`, and submit approval-gated commands\n     like `release` and `rollback`).\n   - **Lifetime** \u2014 `7 days`, `30 days` (default), `90 days`, or `No expiry`\n     (capped by team SSO token-lifetime policy if set).\n3. Saves the token in `~/.config/todesktop/v2.json` (`0600`, overrideable via\n   `TODESKTOP_CONFIG_DIR` or `XDG_CONFIG_HOME`). Re-running `todesktop login`\n   automatically revokes the previous machine token once approved.\n\nAt a terminal, `todesktop login` waits until you approve or the code expires.\n\nIn non-TTY or `--json` mode, the first `todesktop login` returns exit code `3`\nwith the browser URL immediately. Run `todesktop login` again to collect the\ntoken: it waits up to `--timeout` (default `110s`) for approval. If nobody has\napproved by then, it returns the same URL again (exit `3`) and you can run it\nagain later. It exits `5` (`expired`) only when the code expires.\n\n## `todesktop whoami` and `todesktop logout`\n\n```bash\n# Check current user, token source, access level, expiry, and detected app\nnpx @todesktop/v2 whoami\n\n# Revoke this machine's saved token on the server and remove it locally\nnpx @todesktop/v2 logout\n```\n\n## Personal access tokens (`TODESKTOP_TOKEN`)\n\nSet `TODESKTOP_TOKEN=tdp_...` to override the saved sign-in (useful in cloud\nagents or scripts). Create tokens in **Account \u203A Access tokens**.\n\nA token can never exceed its owner's current\n[team permissions](/v2/docs/permissions), cannot call admin/dashboard-only\nendpoints, and cannot bypass [approvals](/v2/docs/approvals).\n\n## Errors\n\n- **`not-signed-in`** (exit `1`) \u2014 no saved sign-in and no `TODESKTOP_TOKEN`, or\n  the server rejected the token (`401` / revoked / expired). Run\n  `todesktop login` or set `TODESKTOP_TOKEN`.\n- **`access-denied`** (exit `1`) \u2014 the user clicked **Deny** on `/cli` or lost\n  app permissions before token collection.\n- **`expired`** (exit `5`) \u2014 the 10-minute device login code expired before\n  approval. Run `todesktop login` again.\n- **`invalid-access`** (exit `2`) \u2014 `--access` must be `read` or `write`.\n- **`token-read-only`** (HTTP `403`) \u2014 a `read` token attempted a write command.\n  The CLI turns it into exit `3` with a link for a person:\n  - For a `todesktop login` sign-in, it starts a new `--access write` sign-in\n    and returns its link (`needs.kind: \"browser\"`).\n  - For `TODESKTOP_TOKEN`, it can't replace the token, so it returns the\n    dashboard's **Access tokens** page (`needs.kind: \"dashboard\"`,\n    `needs.reason: \"token-read-only\"`). Create a token that can make changes and\n    set `TODESKTOP_TOKEN` to it wherever it's set, or unset it and run\n    `todesktop login --access write`. Then run the command again.\n- **`scope-denied`** (HTTP `403`) \u2014 the token's app scopes do not include the\n  requested app. Re-run `todesktop login --app <appId>` and select the app.\n- **`unauthenticated`** (HTTP `401`) \u2014 missing/invalid bearer token,\n  revoked/expired token, expired SSO session, or failed security key assertion.",
   "permissions": "# Team permissions\n\nTeam members invited to an account (with an accepted invite and verified email\naddress) get read access to the account's apps plus fine-grained permissions:\n\n- **Account owner** \u2014 full access to all apps, billing, team members, signing\n  identities, and the account's [GitHub connection](/v2/docs/github-connection).\n- **Admin (`isAdmin`)** \u2014 grants every permission below, plus creating\n  apps/variants in the team, managing [webhooks](/v2/docs/webhooks) and\n  [GitHub events](/v2/docs/github-events), and running the\n  [v1-to-v2 migration](/v2/docs/move-from-v1) wizard.\n- **Can build (`canBuild`)** \u2014 configure [Trusted workflows](/v2/docs/trust),\n  trigger smoke tests, manage [test variables](/v2/docs/test-variables), open\n  [App lab](/v2/docs/app-lab), and list GitHub repositories in the dashboard.\n- **Can release (`canRelease`)** \u2014 release builds, pause/resume/advance/cancel\n  rollouts, roll back, edit release notes, freeze/unfreeze updates, manage\n  channels, edit smoke test settings, decline release requests, resend hook\n  deliveries, and edit [Accepted publishers](/v2/docs/accepted-publishers).\n- **Can manage signing (`canManageSigning`)** \u2014 create, import, complete,\n  assign, and delete account [Signing identities](/v2/docs/signing-identities).\n- **Can manage billing (`canManageBilling`)** \u2014 manage plans and subscriptions.\n- **Can manage users (`canManageUsers`)** \u2014 invite teammates and update\n  permissions.\n- **Can manage SSO (`canManageSso`)** \u2014 configure SSO identity providers,\n  domains, and session/token lifetimes.\n- **Any team member** \u2014 view apps, builds, logs, releases, and analytics, and\n  submit or withdraw [Release requests](/v2/docs/release-requests).\n\n## Additional restrictions\n\n- **GitHub connection is owner-only** \u2014 only the account owner signed into the\n  dashboard can connect or reconnect GitHub.\n- **Personal access token ceiling** \u2014 a PAT is checked on every request against\n  its app scopes, `read`/`write` level, **and** its owner's live team\n  permissions. PATs cannot call admin-only endpoints (hooks management,\n  migration repo endpoints) or dashboard-only endpoints (approvals, listing\n  GitHub repos, connecting GitHub).\n- **Legacy v1 account tokens** \u2014 rejected on all v2 endpoints\n  (`\"v2 apps need a dashboard sign-in or a personal access token.\"`).\n- **IP allowlists** \u2014 if the caller's or app owner's account configures\n  `allowedIPs`, requests from unlisted IPs are denied.\n\n## Error: `permission-denied`\n\nReturned with HTTP `403` when the caller lacks the required permission (`admin`,\n`build`, `release`, `request`), uses a PAT on an admin/dashboard-only endpoint,\nuses a legacy v1 token, has an unverified email, connects from an unlisted IP,\nor tries to approve/deny another user's approval request.",
   "plans": "# Plans\n\nEach v2 app has a Stripe subscription (monthly or annual with 20% savings).\n[Variants](/v2/docs/variants) share their main app's subscription and variant\nallowance (**Performance: 2 variants**, **Scale: 10 variants**).\n\n## Eligible plan statuses and free trials\n\n- **Active statuses** \u2014 `'active'`, `'trialing'`, and `'past_due'`.\n- **7-day free trial** \u2014 new apps start with a 7-day free trial (`$0` today). An\n  app whose subscription was previously canceled does not receive a second\n  trial.\n\n## What stops without an active plan (HTTP `402`)\n\n- **CI build uploads** \u2014 `POST /v2/ci/<appId>/token` refuses before any bytes\n  upload.\n- **Forward release actions** \u2014 releasing a build, advancing a rollout, and\n  resuming a paused rollout.\n\n## What always keeps working without a plan\n\nToDesktop never holds incident recovery or existing users hostage when a\nsubscription lapses:\n\n- **All safety controls** \u2014 **pausing** a rollout, **cancelling** a rollout,\n  **rolling back** to an earlier signed build, and **freezing** updates always\n  work.\n- **Existing installs and downloads** \u2014 released builds continue serving\n  download links and auto-updates uninterrupted.",
@@ -31845,12 +32078,12 @@ var topicContent = {
   "move-from-v1": "# Move from ToDesktop v1\n\nToDesktop v2 includes a guided four-step migration wizard (**Move to v2** on\nyour v1 app's Overview) that upgrades existing v1 Electron installs\n(`@todesktop/runtime` / `electron-updater`) in place to v2 via staged percentage\nrollouts.\n\nRequires **account owner** or **Admin** permission plus a\n[security key](/v2/docs/security-keys).\n\n## How existing installs move\n\n1. Your v1 app keeps its ID and continues serving unmoved installs.\n2. ToDesktop adds migration rules on v1's CDN so `latest.yml`, `latest-mac.yml`,\n   and `latest-linux.yml` serve your released v2 build first to listed team IPs\n   (`appByIp`), then to a phased percentage (`appByPercentage`) of v1 installs:\n   - **macOS** \u2014 updates via per-arch (or universal) `.zip`. Keeps your v1\n     `CFBundleIdentifier` and Developer ID team so Squirrel.Mac, permissions,\n     and Keychain carry over.\n   - **Windows** \u2014 serves the x64 `.exe` installer (requires\n     `windows.migrateFrom: { appId: '<v1-appId>' }`). Runs v1's per-user NSIS\n     uninstaller with `/S /KEEP_APP_DATA /currentuser --updated` (or removes a\n     per-user v1 MSI), moves v2 into the same folder, and preserves user data,\n     shortcuts, and `AppUserModelID`.\n   - **Linux** \u2014 serves the x64 `appimage` (`electron-updater` only updates\n     AppImages to AppImages).\n3. Once relaunched, the v2 build carries `@todesktop/updater` and\n   `todesktop-build.json`, updating from v2 permanently.\n4. Once rollout starts, v1 download links and custom domains redirect to v2\n   automatically (falling back to v1 on `404`).\n\n## The four-step wizard\n\n1. **Check your app** \u2014 verifies signing, subscription, targets, and GitHub\n   connection (requires `workflow` scope so ToDesktop can open a PR). Clicking\n   **Set up v2** (**Resume setup** if an earlier run was interrupted) creates\n   the v2 app, migrates your customer-owned certificates into account signing\n   identities, transfers your Stripe subscription to v2 (v1 stops new builds\n   while still serving existing installs), and configures GitHub OIDC trust for\n   `refs/tags/v*` and the move's test branch.\n2. **Update your code** \u2014 ToDesktop opens a PR adding `todesktop.config.ts`,\n   `entitlements.plist`, `.github/workflows/todesktop.yml` (passing\n   `-c.appId=<v1-appId>`), and `package.json` updates (swapping\n   `@todesktop/runtime` \u2192 `@todesktop/updater`, bumping `version` one patch\n   above v1's latest, keeping `todesktop.json` untouched). Update your main\n   process, push to the move's test branch to pass smoke tests (including a **v1\n   \u2192 v2 upgrade** journey), merge, tag, and release to your v2 baseline.\n3. **Test the update** \u2014 enter team IP addresses, run a v1 install on a listed\n   IP, and confirm it upgrades and checks in on v2.\n4. **Roll out to users** \u2014 click **Start rollout** to begin a phased rollout\n   (`0%` \u2192 `100%`). From the migration card you can **Advance to N%**, **Pause**\n   / **Resume**, choose **Move all users now\u2026** from the **\u22EF** menu, or **Move\n   back\u2026** (stops redirecting unmoved users; already-moved installs stay on v2).\n   At 100%, click **Finish migration\u2026** to transfer custom domains permanently\n   and remove the temporary test branch from CI trust. (Until the user rollout\n   starts, you can back out cleanly with **Cancel migration\u2026** in the wizard's\n   header menu.)\n\n## Mapping `@todesktop/runtime` to `@todesktop/updater/electron`\n\n- `todesktop.init()` \u2192 `startUpdates(app)` (when `app.isPackaged`) +\n  `updateReadyAction(updates)`\n- `init({ autoUpdater: false })` \u2192 `updates: 'manual'` in `todesktop.config.ts`\n- `init({ autoCheckInterval })` \u2192 `updates: { check: { every: '1h' } }` in\n  `todesktop.config.ts`\n- `autoUpdater.checkForUpdates()` \u2192 `updates.check()` (use `notice.skipNext()`\n  for `disableUpdateReadyAction`)\n- `autoUpdater.restartAndInstall()` \u2192 `updates.restart()`\n- `autoUpdater.on(...)` \u2192 `updates.onChange(state)`\n- `todesktop.isSmokeTestMode` \u2192 `isSmokeTest`\n- `runtime.isInstalledUsingWindowsMSI` \u2192 `updates.info().installKind === 'msi'`\n- `--runtime-simulate-updates` \u2192\n  `simulatedUpdates(process.env.SIMULATE_UPDATES)`\n- **New requirement** \u2014 call `updates.healthReady()` when your first window\n  loads (`did-finish-load`).\n\n## Limitations and blockers\n\n- **Signing blockers** \u2014 apps using ToDesktop-managed certs (`useTdCert`) or\n  Apple ID/app-specific password notarization must switch to customer-owned\n  identities / App Store Connect API keys before moving.\n- **Windows per-machine NSIS** \u2014 refused by the v2 `.exe` installer (must\n  uninstall first). Per-machine v1 MSIs are replaced when IT deploys a v2 MSI.\n- **Child / staging apps** \u2014 cannot migrate directly; recreate them as v2\n  [Variants](/v2/docs/variants) after moving the main app.\n- **Not moved** \u2014 Mac App Store builds, Snap builds, download IP allowlists\n  (prevent custom-domain transfer), and\n  `macUniversalInstallerConfig.shouldPinToVersion`.",
   "move-from-tauri": '# Move from Tauri\'s updater\n\nExisting installs using `tauri-plugin-updater` have your old update endpoint and\nTauri public signing key baked in. To migrate them without asking users to\nreinstall, publish one final **bridge release** \u2014 a signed, notarized ToDesktop\nv2 build repacked and signed locally with your existing Tauri updater private\nkey. Once an install takes that update and relaunches, `tauri-plugin-todesktop`\nhandles all future updates.\n\n> **Platform scope:** `todesktop tauri-bridge` currently supports **macOS only**\n> (requires running on macOS for `ditto` and Mach-O inspection). Windows and\n> Linux installs on Tauri\'s updater require reinstalling the v2\n> installer/package or a custom bridge.\n\n## Migration steps\n\n1. **Switch your app to ToDesktop** \u2014 follow [Tauri](/v2/docs/framework-tauri)\n   and [Tauri plugin](/v2/docs/tauri-plugin) to install\n   `tauri-plugin-todesktop`, `@todesktop/tauri`, and the `todesktop-updater`\n   sidecar. Remove `tauri-plugin-updater`, `@tauri-apps/plugin-updater`,\n   `bundle.createUpdaterArtifacts`, and `plugins.updater`.\n2. **Release on ToDesktop** \u2014 build, smoke-test, and release your v2 build at a\n   version higher than your last Tauri-updater release. Copy the ToDesktop\n   download URL for the released macOS `.zip`.\n3. **Generate the bridge locally on macOS** \u2014 ToDesktop never sees your Tauri\n   private key:\n\n```bash\nnpx @todesktop/v2 tauri-bridge \\\n  --from "https://dl.todesktop.com/<appId>/mac/zip/arm64" \\\n  --base-url "https://releases.acme.com/tauri-bridge" \\\n  --key-file ~/.tauri/acme.key \\\n  --notes "Updates now come from ToDesktop." \\\n  --out ./tauri-bridge\n```\n\n4. **Publish the output files** \u2014 upload the generated\n   `<name>-<version>-mac-<arch>.app.tar.gz`, `.sig`, and `latest.json` to the\n   HTTPS URL at `--base-url` (where existing Tauri installs check for updates).\n\n## `todesktop tauri-bridge` reference\n\nPlain-text output only (does not accept `--json`):\n\n- `--from DOWNLOAD_URL` _(required)_ \u2014 ToDesktop download URL for a released v2\n  macOS `.zip` (verifies `Contents/Resources/todesktop-build.json` is present\n  and detects `arm64`, `x64`, or `universal` Mach-O architecture).\n- `--base-url URL` _(required)_ \u2014 public HTTPS base URL where the tarball will\n  be hosted (`latest.json` points here; Tauri\'s updater requires HTTPS).\n- `--key-file KEY` _(optional)_ \u2014 path to your Tauri updater private key\n  (otherwise reads `TAURI_SIGNING_PRIVATE_KEY`; set\n  `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` if encrypted).\n- `--notes TEXT` _(optional)_ \u2014 notes written to `latest.json` (default:\n  `From <version>, updates come from ToDesktop.`).\n- `--out DIR` _(optional)_ \u2014 output directory (default: `tauri-bridge`).\n- `TAURI_CLI` env var _(optional)_ \u2014 overrides the signer command (default:\n  `npx --yes @tauri-apps/cli@2.12.1`).\n\nUniversal macOS `.zip` builds populate both `darwin-aarch64` and `darwin-x86_64`\nin `latest.json`.',
   "move-from-other-updaters": "# Move from another updater\n\nExisting installs running a third-party updater have their old update URL, file\nformat, and signature verification rules baked in. ToDesktop v2 does not host\ncustom update feeds for third-party updaters (beyond the built-in\n[ToDesktop v1](/v2/docs/move-from-v1) migration and macOS\n[`tauri-bridge`](/v2/docs/move-from-tauri)).\n\n## General handoff pattern\n\nTo transition existing users without asking them to reinstall:\n\n1. Integrate ToDesktop's updater, remove the old updater, and release your first\n   signed v2 build on ToDesktop at a higher version number.\n2. Take the signed, released ToDesktop v2 artifact and publish it **once** on\n   your old updater's existing feed, signed with your old updater's key/format.\n3. Once an installed copy takes that final bridge update and relaunches,\n   ToDesktop's updater takes over all future updates.\n\nWhere an in-place bridge isn't practical (for example, incompatible installer\nscopes or directory layouts), direct users to install the new ToDesktop v2\ninstaller.\n\n## By existing updater\n\n### `electron-updater` (standalone Electron Builder)\n\n- Remove `electron-updater`, set `build.publish: null` in `package.json`, switch\n  CI to `--dir --publish never` with `CSC_IDENTITY_AUTO_DISCOVERY: false`, and\n  wire up `@todesktop/updater/electron` + `updates.healthReady()`.\n- **Windows takeover** \u2014 set\n  `windows.migrateFrom: { appId: '<your-electron-builder-appId>' }` in\n  `todesktop.config.ts` so ToDesktop's `.exe` installer replaces existing\n  per-user NSIS and per-user MSI installs in place while preserving user data,\n  shortcuts, and `AppUserModelID`. (Per-machine NSIS installs are refused.)\n- **macOS continuity** \u2014 keep your existing `CFBundleIdentifier` and Developer\n  ID Team ID so macOS permissions and Keychain entries carry over.\n- **Linux** \u2014 keep `'appimage'` in `linux.formats` for existing AppImage users.\n\n### `update-electron-app` / Squirrel (Electron Forge or Packager)\n\n- Remove `update-electron-app`, `electron-squirrel-startup`, Forge makers, and\n  Forge publishers. Replace `electron-squirrel-startup` with\n  `if (requestedHook()) app.exit(0);`.\n- Unpack `@todesktop/updater-*` outside `app.asar` and switch CI to\n  `electron-forge package`.\n- Note that `windows.migrateFrom` targets `electron-builder` NSIS/MSI installs,\n  not Squirrel.Windows.\n\n### Sparkle (macOS / Xcode)\n\n- Remove Sparkle and delete `SUFeedURL` / `SUPublicEDKey` from `Info.plist`;\n  build with `CODE_SIGNING_ALLOWED=NO`.\n- Keeping the same `CFBundleIdentifier` and Developer ID Team ID lets you\n  publish your signed, notarized ToDesktop macOS `.zip` in one final Sparkle\n  appcast (signed with your Sparkle EdDSA key) so existing Sparkle installs\n  switch cleanly to ToDesktop.\n- Reminder: sandboxed macOS apps (`com.apple.security.app-sandbox`) cannot\n  self-update yet.\n\n### Velopack, Squirrel, or WinSparkle (Windows .NET / WinUI / C++)\n\n- Remove the old updater package, startup hooks, and publishing workflow, then\n  bundle `todesktop-updater.exe` beside your `.exe` with `ToDesktopUpdater.cs`\n  or the [sidecar protocol](/v2/docs/sidecar-protocol).\n- For WinUI 3, publish unpackaged and self-contained (`WindowsPackageType=None`,\n  `EnableMsixTooling=true`, `SelfContained=true`,\n  `WindowsAppSDKSelfContained=true`).\n\n## Audit before switching\n\nCheck whether your app currently depends on features handled differently in v2:\ncustom update UI (v2 exposes raw state; Electron also offers\n`updateReadyAction`), Mac App Store, Snap/Flatpak, portable Windows builds,\n32-bit builds, or extra GitHub Release assets consumed by external tooling.",
-  "cli": "# CLI reference\n\nRun commands with `npx @todesktop/v2 <command>` or install globally\n(`npm install -g @todesktop/v2` for `todesktop <command>`). Note that\n`@todesktop/cli` (v1) and `@todesktop/v2` share the `todesktop` binary name \u2014\ninstall only one globally, or use `npx @todesktop/v2`. Requires Node.js `>= 24`.\n\n## Common flags\n\n- **`--json`** \u2014 force JSON envelope output (enabled automatically when stdout\n  is not a TTY). Not accepted by `upload`, `report`, or `tauri-bridge` (exits\n  `2`).\n- **`--app ID`** \u2014 the app a command acts on (precedence: `--app` \u2192\n  `TODESKTOP_APP` \u2192 plain-string `appId` in `todesktop.config.*`). Only the\n  commands whose usage below lists it take it: `logout`, `apps list`, `docs`,\n  `explain`, and `commands` reject it (exit `2`). `upload` ignores it and uses\n  the `appId` in the config file.\n- **`--help`** \u2014 show command usage, description, and related `todesktop docs`\n  topics.\n\n## Waiting and timeouts\n\n`status --wait-for`, `builds wait`, and `approvals wait` poll until their target\nstate arrives. `--timeout DURATION` (`30s`, `10m`, `2h`; bare digits mean\nseconds) defaults to `30m` at a terminal and `110s` without one, so a coding\nagent's command finishes inside its tool time limit. On timeout they exit `5`\n(`timed-out`); nothing failed, and running the same command again resumes\nwaiting.\n\n`login` is different; see [Auth](#auth).\n\n## Auth\n\n- `todesktop login [--access read|write] [--app ID] [--timeout DURATION]` \u2014\n  browser device-code sign-in (saved to `~/.config/todesktop/v2.json`, mode\n  `0600`).\n  - `--access` \u2014 `read` (default) or `write`, the level the sign-in page asks\n    for.\n  - `--app` \u2014 the app the sign-in page starts with selected.\n  - At a terminal, `login` prints the link and waits until you approve or the\n    10-minute code expires (`--timeout` does not apply).\n  - Without a TTY (or with `--json`), the first `login` returns the link at once\n    (exit `3`, `needs.kind: \"browser\"`). Hand it to a person, then run `login`\n    again: it waits up to `--timeout` (default `110s`) for approval. If nobody\n    has approved by then, it returns the same link again (exit `3`), so run it\n    again after approval. It exits `5` (`expired`) only when the code itself\n    expires; then start over with `todesktop login`.\n- `todesktop logout` \u2014 revoke and delete this machine's saved sign-in.\n- `todesktop whoami [--app ID]` \u2014 show signed-in user, token source, access\n  level, expiry, accessible app count, and detected app ID.\n\n## Apps and setup\n\n- `todesktop apps list` \u2014 list accessible v2 apps.\n- `todesktop apps show [--app ID]` \u2014 show app settings, signing slots, setup\n  progress, and latest build.\n- `todesktop status [--wait-for config|trust|upload|build|release] [--timeout DURATION] [--app ID]`\n  \u2014 inspect setup steps, refused CI uploads, and trust links. `--wait-for` waits\n  until that step is done (see [Waiting and timeouts](#waiting-and-timeouts)).\n- `todesktop integrate [--step config|updates|trust|workflow|push] [--write] [--framework ID] [--dir DIR] [--app ID]`\n  \u2014 inspect a repo and draft setup files.\n  - `--step` \u2014 show only that setup step.\n  - `--write` \u2014 write the drafted files (never overwrites existing files).\n  - `--framework` \u2014 the framework to draft for (default: the one detected in the\n    repo, else the one chosen in the dashboard).\n  - `--dir` \u2014 the repo directory (default: the current directory).\n- `todesktop ci workflow [--write] [--framework ID] [--dir DIR] [--app ID]` \u2014\n  draft `.github/workflows/todesktop.yml` (works signed out). Flags as for\n  `integrate`.\n- `todesktop config check [--config FILE] [--dir DIR] [--app ID]` \u2014 validate\n  `todesktop.config.*` across platforms and inspect locally built apps.\n  `--config` names the config file; `--dir` is where to look for one.\n\n## Builds and smoke tests\n\n`BUILD` accepts a build ID (`b12-6102e4`), build number (`12` or `#12`), or\n`latest` (default).\n\n- `todesktop builds list [--status building|failed|ready] [--limit N] [--app ID]`\n  \u2014 newest builds first. `--status` shows only builds with that status;\n  `--limit` caps how many are shown.\n- `todesktop builds show [BUILD | latest] [--app ID]`\n- `todesktop builds logs [BUILD | latest] [--platform mac|windows|linux] [--app ID]`\n  \u2014 `--platform` shows only that platform's logs.\n- `todesktop builds wait [BUILD | latest] [--until ready|smoke] [--timeout DURATION] [--app ID]`\n  \u2014 wait until the build is `ready` (default) or its smoke tests finished\n  (`smoke`).\n- `todesktop smoke show [BUILD | latest] [--full] [--app ID]` \u2014 `--full` shows\n  the app's whole output during the test, not only its last lines.\n\n## Releasing and rollouts\n\nChanges need a sign-in with `write` access (`todesktop login --access write`).\n`rollouts list` and `approvals list|show|wait` only read, so `read` access is\nenough.\n\nHigh-risk changes (`release`, `rollback`, `rollouts resume|advance`, and\n`unfreeze`) create a dashboard [approval](/v2/docs/approvals) that needs your\nsecurity key. At a terminal the command waits for the approval and then prints\nthe result. Without a TTY it returns the approval page at once (exit `3`,\n`needs.kind: \"dashboard\"`); after approving, run `todesktop approvals wait ID`\nor the same command again. Requests expire after 24 hours. `rollouts pause`,\n`rollouts cancel`, `freeze`, and `notes set` take effect immediately.\n\n- `todesktop release [BUILD | latest] [--phases 0:10,24h:50,3d:100] [--platforms mac,windows,linux] [--guardrail floor=98,max-drop=0.5,min-launches=200,window=6h | --no-guardrail] [--notes TEXT] [--channel ID] [--required] [--anyway REASON] [--app ID]`\n  - `--phases` \u2014 rollout phases as `DELAY:PERCENT` (default: everyone at once).\n  - `--platforms` \u2014 release only these platforms.\n  - `--guardrail` \u2014 tune the rollout's [health guardrail](/v2/docs/guardrails):\n    any of `floor` (%), `max-drop` (percentage points), `min-launches` and\n    `window` (like `90m`, `12h`, `2d`). A rollout gets the default guardrail\n    without it.\n  - `--no-guardrail` \u2014 start the rollout without a guardrail.\n  - `--notes` \u2014 release notes.\n  - `--channel` \u2014 release to this [channel](/v2/docs/channels).\n  - `--required` \u2014 mark the update as [required](/v2/docs/required-updates).\n  - `--anyway REASON` \u2014 release despite failed or missing smoke tests, recording\n    why.\n- `todesktop rollouts list [--app ID]`\n- `todesktop rollouts pause|cancel|resume|advance [ROLLOUT] [--app ID]` \u2014\n  `ROLLOUT` defaults to the one rollout running.\n- `todesktop rollback [ROLLOUT] [--reason TEXT] [--app ID]`\n- `todesktop notes set TEXT [--rollout ID] [--channel ID] [--app ID]`\n- `todesktop freeze [--reason TEXT] [--app ID]`\n- `todesktop unfreeze [--app ID]`\n- `todesktop approvals list [--app ID]`\n- `todesktop approvals show ID [--app ID]`\n- `todesktop approvals wait ID [--timeout DURATION] [--app ID]`\n\n## CI and migration (plain text only)\n\n`upload` and `report` run only in GitHub Actions, in a job with\n`permissions: id-token: write`: they authenticate with the job's GitHub OIDC\ntoken. Sign-ins from `todesktop login` and `TODESKTOP_TOKEN` are not accepted,\nand other CI providers and local uploads are not supported. Anywhere else they\nfail with [`no-ci-identity`](/v2/docs/upload-action#errors). Most workflows use\nthe [upload action](/v2/docs/upload-action), which runs them for you.\n\n- `todesktop upload [--config FILE] [--version X.Y.Z] [--test] [--input PLATFORM/ARCH=PATH]... [--dry-run] [--wait [--wait-timeout MINUTES] [--details auto|true|false] [--no-comment]]`\n  - `--config` \u2014 the config file (default: `todesktop.config.*` in the current\n    directory).\n  - `--version` \u2014 the build's version (default: the config's `version`, else the\n    version the Mac app states).\n  - `--test` \u2014 make a [test build](/v2/docs/test-builds): built, signed, and\n    smoke-tested, never released. Every job in the run must pass it.\n  - `--input` \u2014 override the path of one app in the config for this run, as\n    `PLATFORM/ARCH=PATH`. Repeat for each.\n  - `--dry-run` \u2014 validate and prepare the apps without uploading.\n  - `--wait` \u2014 after uploading, wait for the build result, like `report`.\n- `todesktop report [--app ID | --config FILE] [--wait-timeout MINUTES] [--details auto|true|false] [--no-comment]`\n  \u2014 wait for this workflow run's build result and write it to the job log and\n  summary. It uploads nothing, so a final job without a checkout can run it with\n  `--app` (otherwise `appId` is read from the config). Exits `0` if the smoke\n  test passed or none ran, and `1` if the build or smoke test failed.\n  - `--wait-timeout` \u2014 how long to wait, in minutes (default `90`). When it runs\n    out, `report` and `upload --wait` exit `1`; re-run the job to keep waiting.\n  - `--details` \u2014 whether a failed app's output is printed: `auto` (default)\n    prints it only in private repositories.\n  - `--no-comment` \u2014 don't post or update the pull request comment (which needs\n    `TODESKTOP_GITHUB_TOKEN` and `permissions: pull-requests: write`).\n- `todesktop tauri-bridge --from DOWNLOAD_URL --base-url URL [--key-file KEY] [--notes TEXT] [--out DIR]`\n  \u2014 macOS apps only. Writes the last update Tauri's updater installs, which\n  [moves existing installs](/v2/docs/move-from-tauri) to ToDesktop's updater:\n  the build as a signed `.app.tar.gz` and a `latest.json` that points at it.\n  - `--from` \u2014 the download URL of a released build's Mac zip.\n  - `--base-url` \u2014 where the tarball will be served from (`latest.json` points\n    there).\n  - `--key-file` \u2014 your Tauri updater private key (default:\n    `TAURI_SIGNING_PRIVATE_KEY`; its password comes from\n    `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`).\n  - `--notes` \u2014 the notes in `latest.json` (default: \"From VERSION, updates come\n    from ToDesktop.\").\n  - `--out` \u2014 the output directory (default `tauri-bridge`).\n\n## Discovery and docs\n\n- **`todesktop commands [--json]`** \u2014 list every command, usage, summary, docs\n  topics, and exit codes.\n- **`todesktop docs [TOPIC] [--search WORDS]`** \u2014 list topics, search by\n  keyword, or print a topic's Markdown. CLI reference topics come from the\n  installed CLI bundle; service topics fetch latest from\n  `https://www.todesktop.com/v2/docs/<id>.md` with offline bundled fallback.\n- **`todesktop explain CODE`** \u2014 print the documentation topic for any CLI or\n  service error code.\n\n```bash\nnpx @todesktop/v2 docs --search rollback\nnpx @todesktop/v2 docs rollouts\nnpx @todesktop/v2 explain not-trusted\n```\n\n## Usage errors (exit `2`)\n\n- **`usage`** \u2014 unknown/malformed flag (including `--app` on a command that\n  doesn't take it) or missing required positional argument.\n- **`invalid-stage`** \u2014 `TODESKTOP_STAGE` is not `prod`, `dev`, or `local`.\n- **`invalid-app`** \u2014 `--app` or `TODESKTOP_APP` does not match\n  `^[a-z0-9][a-z0-9-]{1,62}$`.\n- **`no-app`** \u2014 no `--app`, `TODESKTOP_APP`, or plain-string `appId` found in\n  `todesktop.config.*` in the current directory.\n- **`invalid-wait-for`** \u2014 `status --wait-for` is not `config`, `trust`,\n  `upload`, `build`, or `release`.\n- **`invalid-timeout`** \u2014 `--timeout` does not match `^\\d+(s|m|h)?$` (bare\n  digits mean seconds).\n- **`invalid-until`** \u2014 `builds wait --until` is not `ready` or `smoke`.\n- **`unknown-topic`** \u2014 `docs TOPIC` does not match any topic ID; run\n  `todesktop docs --search <word>`.\n- **`unknown-error-code`** \u2014 `explain CODE` has no mapped topic for `CODE`.",
+  "cli": "# CLI reference\n\nRun commands with `npx @todesktop/v2 <command>` or install globally\n(`npm install -g @todesktop/v2` for `todesktop <command>`). Note that\n`@todesktop/cli` (v1) and `@todesktop/v2` share the `todesktop` binary name \u2014\ninstall only one globally, or use `npx @todesktop/v2`. Requires Node.js `>= 24`.\n\n## Common flags\n\n- **`--json`** \u2014 force JSON envelope output (enabled automatically when stdout\n  is not a TTY). Not accepted by `upload`, `report`, or `tauri-bridge` (exits\n  `2`).\n- **`--app ID`** \u2014 the app a command acts on (precedence: `--app` \u2192\n  `TODESKTOP_APP` \u2192 plain-string `appId` in `todesktop.config.*`). Only the\n  commands whose usage below lists it take it: `logout`, `apps list`, `docs`,\n  `explain`, and `commands` reject it (exit `2`). `upload` ignores it and uses\n  the `appId` in the config file.\n- **`--help`** \u2014 show command usage, description, and related `todesktop docs`\n  topics.\n\n## Waiting and timeouts\n\n`status --wait-for`, `builds wait`, and `approvals wait` poll until their target\nstate arrives. `--timeout DURATION` (`30s`, `10m`, `2h`; bare digits mean\nseconds) defaults to `30m` at a terminal and `110s` without one, so a coding\nagent's command finishes inside its tool time limit. On timeout they exit `5`\n(`timed-out`); nothing failed, and running the same command again resumes\nwaiting.\n\n`login` is different; see [Auth](#auth).\n\n## Auth\n\n- `todesktop login [--access read|write] [--app ID] [--timeout DURATION]` \u2014\n  browser device-code sign-in (saved to `~/.config/todesktop/v2.json`, mode\n  `0600`).\n  - `--access` \u2014 `read` (default) or `write`, the level the sign-in page asks\n    for.\n  - `--app` \u2014 the app the sign-in page starts with selected.\n  - At a terminal, `login` prints the link and waits until you approve or the\n    10-minute code expires (`--timeout` does not apply).\n  - Without a TTY (or with `--json`), the first `login` returns the link at once\n    (exit `3`, `needs.kind: \"browser\"`). Hand it to a person, then run `login`\n    again: it waits up to `--timeout` (default `110s`) for approval. If nobody\n    has approved by then, it returns the same link again (exit `3`), so run it\n    again after approval. It exits `5` (`expired`) only when the code itself\n    expires; then start over with `todesktop login`.\n- `todesktop logout` \u2014 revoke and delete this machine's saved sign-in.\n- `todesktop whoami [--app ID]` \u2014 show signed-in user, token source, access\n  level, expiry, accessible app count, and detected app ID.\n\n## Apps and setup\n\n- `todesktop apps list` \u2014 list accessible v2 apps.\n- `todesktop apps show [--app ID]` \u2014 show app settings, signing slots, setup\n  progress, and latest build.\n- `todesktop status [--wait-for config|trust|upload|build|release] [--timeout DURATION] [--app ID]`\n  \u2014 inspect setup steps, refused CI uploads, and trust links. `--wait-for` waits\n  until that step is done (see [Waiting and timeouts](#waiting-and-timeouts)).\n- `todesktop integrate [--step config|updates|trust|workflow|push] [--write] [--framework ID] [--dir DIR] [--app ID]`\n  \u2014 inspect a repo and draft setup files.\n  - `--step` \u2014 show only that setup step.\n  - `--write` \u2014 write the drafted files (never overwrites existing files). Once\n    the config is there, it also adds a short ToDesktop section to the end of\n    `AGENTS.md` (and of a `CLAUDE.md` you have), so coding agents know the app\n    ships with ToDesktop. It's added once; edit or delete it as you like.\n  - `--framework` \u2014 the framework to draft for (default: the one detected in the\n    repo, else the one chosen in the dashboard).\n  - `--dir` \u2014 the repo directory (default: the current directory).\n- `todesktop ci workflow [--write] [--framework ID] [--dir DIR] [--app ID]` \u2014\n  draft `.github/workflows/todesktop.yml` (works signed out). Flags as for\n  `integrate`.\n- `todesktop config check [--config FILE] [--dir DIR] [--app ID]` \u2014 validate\n  `todesktop.config.*` across platforms and inspect locally built apps.\n  `--config` names the config file; `--dir` is where to look for one.\n\n## Builds and smoke tests\n\n`BUILD` accepts a build ID (`b12-6102e4`), build number (`12` or `#12`), or\n`latest` (default).\n\n- `todesktop builds list [--status building|failed|ready] [--limit N] [--app ID]`\n  \u2014 newest builds first. `--status` shows only builds with that status;\n  `--limit` caps how many are shown.\n- `todesktop builds show [BUILD | latest] [--app ID]`\n- `todesktop builds logs [BUILD | latest] [--platform mac|windows|linux] [--app ID]`\n  \u2014 `--platform` shows only that platform's logs.\n- `todesktop builds wait [BUILD | latest] [--until ready|smoke] [--timeout DURATION] [--app ID]`\n  \u2014 wait until the build is `ready` (default) or its smoke tests finished\n  (`smoke`).\n- `todesktop builds contents [BUILD | latest] [--target linux_x64] [--full] [--app ID]`\n  \u2014 the files in the build's app for one target, with sizes. `--full` adds each\n  file's SHA-256 and what Linux binaries link against. Without `--target`, it\n  uses the build's only target or lists the ones it has.\n- `todesktop builds compare BASE [HEAD | latest] [--app ID]` \u2014 the commits and\n  files that changed between [two builds](/v2/docs/compare-builds). With\n  `--json`, `compareUrl` is GitHub's page of that comparison.\n- `todesktop smoke show [BUILD | latest] [--full] [--app ID]` \u2014 `--full` shows\n  the app's whole output during the test, not only its last lines. The run's\n  screenshots, recordings and logs are links that fetch them, with no sign-in.\n- `todesktop smoke run [BUILD | latest] [--app ID]` \u2014 run the build's smoke test\n  again, or for the first time. Needs `write` access.\n- `todesktop smoke settings [--tests on|off] [--on-failure block|warn] [--machines default|ID,ID] [--memory-percent N] [--launch-percent N] [--healthy-seconds N] [--app ID]`\n  \u2014 show the app's [smoke-test settings](/v2/docs/smoke-tests), or change the\n  ones given (needs `write` access).\n  - `--tests` \u2014 whether every new build is tested.\n  - `--on-failure` \u2014 whether a failed test blocks the release or only warns.\n  - `--machines` \u2014 the [test machines](/v2/docs/smoke-tests#test-machines) by\n    ID, or `default` for one per platform.\n  - `--memory-percent`, `--launch-percent`, `--healthy-seconds` \u2014 the\n    [warning](/v2/docs/smoke-warnings) limits.\n\n## Test variables and the App lab\n\nThese need `write` access, except `variables list` and `lab show`.\n\n- `todesktop variables list [--app ID]` \u2014 the app's\n  [test variables](/v2/docs/test-variables). An encrypted one's value is never\n  shown.\n- `todesktop variables set NAME VALUE|- [--encrypted | --plain] [--app ID]` \u2014\n  add a variable or replace its value. `-` reads the value from stdin. A new\n  variable whose name has `PASSWORD`, `TOKEN`, `KEY`, `SECRET`, `PASSCODE` or\n  `PIN` is encrypted unless `--plain` is given. One that exists stays encrypted\n  or plain as it was, unless a flag says otherwise.\n- `todesktop variables delete NAME [--app ID]`\n- `todesktop lab show [BUILD | latest] [--app ID]` \u2014 the build's\n  [App lab](/v2/docs/app-lab): its machines, the commands sent, what each\n  machine saw with a link to its screenshot, and today's lab minutes.\n- `todesktop lab start [BUILD | latest] [--platforms mac,windows,linux] [--app ID]`\n  \u2014 open a lab, or join the one that's open. Nobody needs to watch its page: it\n  ends 10 minutes after its last command, or 30 minutes after it opened.\n- `todesktop lab send [BUILD | latest] [--do TEXT] [--expect TEXT] [--machines ID,ID] [--app ID]`\n  \u2014 send a command in plain English: what to do, what to expect to see, or both.\n  `--machines` sends it to some of the lab's machines.\n- `todesktop lab stop|restart|fresh-profile [BUILD | latest] [--machines ID,ID] [--app ID]`\n  \u2014 the lab's [live controls](/v2/docs/app-lab#live-controls), on every machine\n  or the ones named.\n- `todesktop lab keep-open|end [BUILD | latest] [--app ID]` \u2014 keep the whole lab\n  from ending idle, or end it for everyone.\n\n## Releasing and rollouts\n\nChanges need a sign-in with `write` access (`todesktop login --access write`).\n`rollouts list`, `channels list`, `releases log` and `approvals list|show|wait`\nonly read, so `read` access is enough.\n\nHigh-risk changes (`release`, `rollback`, `rollouts resume|advance`, and\n`unfreeze`) create a dashboard [approval](/v2/docs/approvals) that needs your\nsecurity key. At a terminal the command waits for the approval and then prints\nthe result. Without a TTY it returns the approval page at once (exit `3`,\n`needs.kind: \"dashboard\"`); after approving, run `todesktop approvals wait ID`\nor the same command again. Requests expire after 24 hours. `rollouts pause`,\n`rollouts cancel`, `freeze`, `notes set`, `channels set|remove` and\n`requests open|withdraw|decline` take effect immediately.\n\n- `todesktop release [BUILD | latest] [--phases 0:10,24h:50,3d:100] [--platforms mac,windows,linux] [--guardrail floor=98,max-drop=0.5,min-launches=200,window=6h | --no-guardrail] [--notes TEXT] [--channel ID] [--required] [--anyway REASON] [--app ID]`\n  - `--phases` \u2014 rollout phases as `DELAY:PERCENT` (default: everyone at once).\n  - `--platforms` \u2014 release only these platforms.\n  - `--guardrail` \u2014 tune the rollout's [health guardrail](/v2/docs/guardrails):\n    any of `floor` (%), `max-drop` (percentage points), `min-launches` and\n    `window` (like `90m`, `12h`, `2d`). A rollout gets the default guardrail\n    without it.\n  - `--no-guardrail` \u2014 start the rollout without a guardrail.\n  - `--notes` \u2014 release notes.\n  - `--channel` \u2014 release to this [channel](/v2/docs/channels).\n  - `--required` \u2014 mark the update as [required](/v2/docs/required-updates).\n  - `--anyway REASON` \u2014 release despite failed or missing smoke tests, recording\n    why.\n- `todesktop rollouts list [--app ID]`\n- `todesktop rollouts pause|cancel|resume|advance [ROLLOUT] [--app ID]` \u2014\n  `ROLLOUT` defaults to the one rollout running.\n- `todesktop rollback [ROLLOUT] [--reason TEXT] [--app ID]`\n- `todesktop notes set TEXT [--rollout ID] [--channel ID] [--app ID]`\n- `todesktop freeze [--reason TEXT] [--app ID]`\n- `todesktop unfreeze [--app ID]`\n- `todesktop approvals list [--app ID]`\n- `todesktop approvals show ID [--app ID]`\n- `todesktop approvals wait ID [--timeout DURATION] [--app ID]`\n- `todesktop releases log [--limit N] [--page TOKEN] [--app ID]` \u2014 the release\n  log, newest first. `--page` takes the `nextPageToken` of the page before.\n- `todesktop channels list [--app ID]` \u2014 the app's [channels](/v2/docs/channels)\n  and what each one's installs get.\n- `todesktop channels set CHANNEL [--inherits-stable | --independent] [--app ID]`\n  \u2014 add a channel, or change whether an existing one inherits Stable. A new\n  channel inherits Stable unless `--independent` is given.\n- `todesktop channels remove CHANNEL [--app ID]`\n- `todesktop requests open [BUILD | latest] [--note TEXT] [--app ID]` \u2014 ask for\n  a build to be released ([release requests](/v2/docs/release-requests)).\n- `todesktop requests withdraw [BUILD | latest] [--app ID]` \u2014 take your request\n  back.\n- `todesktop requests decline BUILD [--reason TEXT] [--app ID]` \u2014 say no to\n  someone's request (needs release permission).\n\n## Trusted workflows\n\n- `todesktop trust show [--app ID]` \u2014 the repository and refs whose GitHub\n  Actions runs may upload builds ([trusted workflows](/v2/docs/trust)).\n- `todesktop trust set [--repository OWNER/REPO] [--refs REF,REF] [--app ID]` \u2014\n  set them, in place of what was trusted. Refs are full refs, optionally ending\n  in `*` (`refs/tags/v*`). In the app's folder, the repository defaults to its\n  GitHub origin and the refs to the ones its release workflow runs on. Needs\n  `write` access; trusting more than before creates an\n  [approval](/v2/docs/approvals), as a release does.\n\n## Hooks\n\nAdding, changing and removing hooks is done in the dashboard (**Settings \u203A\nHooks**). `hooks test` and `hooks resend` need `write` access.\n\n- `todesktop hooks list [--app ID]` \u2014 the app's [webhooks](/v2/docs/webhooks)\n  and [GitHub events](/v2/docs/github-events), and whether each is delivering.\n- `todesktop hooks deliveries [--hook ID] [--build BUILD] [--limit N] [--app ID]`\n  \u2014 [what was sent](/v2/docs/hook-deliveries), newest first.\n- `todesktop hooks delivery ID [--app ID]` \u2014 one delivery: the event, and each\n  attempt.\n- `todesktop hooks test [HOOK] [--app ID]` \u2014 send a test event. `HOOK` defaults\n  to the app's only hook.\n- `todesktop hooks resend DELIVERY [--app ID]` \u2014 send a delivery again, or now\n  when it's waiting for its next retry.\n\n## Installs\n\n- `todesktop installs [--full] [--app ID]` \u2014 how many installs are on each\n  build: the active ones (seen in the last 7 days) and those running in the last\n  24 hours. `--full` adds the last hour.\n- `todesktop telemetry [--days N] [--full] [--app ID]` \u2014 what **Analytics**\n  shows: [installs](/v2/docs/installed-base), launches and\n  [update results](/v2/docs/release-health) by build, platform, channel and day.\n  `--days` is the history to include (1\u201390, default 30); `--full` adds the last\n  hour, a point every 5 seconds.\n\n## CI and migration (plain text only)\n\n`upload` and `report` run only in GitHub Actions, in a job with\n`permissions: id-token: write`: they authenticate with the job's GitHub OIDC\ntoken. Sign-ins from `todesktop login` and `TODESKTOP_TOKEN` are not accepted,\nand other CI providers and local uploads are not supported. Anywhere else they\nfail with [`no-ci-identity`](/v2/docs/upload-action#errors). Most workflows use\nthe [upload action](/v2/docs/upload-action), which runs them for you.\n\n- `todesktop upload [--config FILE] [--version X.Y.Z] [--test] [--input PLATFORM/ARCH=PATH]... [--dry-run] [--wait [--wait-timeout MINUTES] [--details auto|true|false] [--no-comment]]`\n  - `--config` \u2014 the config file (default: `todesktop.config.*` in the current\n    directory).\n  - `--version` \u2014 the build's version (default: the config's `version`, else the\n    version the Mac app states).\n  - `--test` \u2014 make a [test build](/v2/docs/test-builds): built, signed, and\n    smoke-tested, never released. Every job in the run must pass it.\n  - `--input` \u2014 override the path of one app in the config for this run, as\n    `PLATFORM/ARCH=PATH`. Repeat for each.\n  - `--dry-run` \u2014 validate and prepare the apps without uploading.\n  - `--wait` \u2014 after uploading, wait for the build result, like `report`.\n- `todesktop report [--app ID | --config FILE] [--wait-timeout MINUTES] [--details auto|true|false] [--no-comment]`\n  \u2014 wait for this workflow run's build result and write it to the job log and\n  summary. It uploads nothing, so a final job without a checkout can run it with\n  `--app` (otherwise `appId` is read from the config). Exits `0` if the smoke\n  test passed or none ran, and `1` if the build or smoke test failed.\n  - `--wait-timeout` \u2014 how long to wait, in minutes (default `90`). When it runs\n    out, `report` and `upload --wait` exit `1`; re-run the job to keep waiting.\n  - `--details` \u2014 whether a failed app's output is printed: `auto` (default)\n    prints it only in private repositories.\n  - `--no-comment` \u2014 don't post or update the pull request comment (which needs\n    `TODESKTOP_GITHUB_TOKEN` and `permissions: pull-requests: write`).\n- `todesktop tauri-bridge --from DOWNLOAD_URL --base-url URL [--key-file KEY] [--notes TEXT] [--out DIR]`\n  \u2014 macOS apps only. Writes the last update Tauri's updater installs, which\n  [moves existing installs](/v2/docs/move-from-tauri) to ToDesktop's updater:\n  the build as a signed `.app.tar.gz` and a `latest.json` that points at it.\n  - `--from` \u2014 the download URL of a released build's Mac zip.\n  - `--base-url` \u2014 where the tarball will be served from (`latest.json` points\n    there).\n  - `--key-file` \u2014 your Tauri updater private key (default:\n    `TAURI_SIGNING_PRIVATE_KEY`; its password comes from\n    `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`).\n  - `--notes` \u2014 the notes in `latest.json` (default: \"From VERSION, updates come\n    from ToDesktop.\").\n  - `--out` \u2014 the output directory (default `tauri-bridge`).\n\n## Discovery and docs\n\n- **`todesktop commands [--json]`** \u2014 list every command, usage, summary, docs\n  topics, and exit codes.\n- **`todesktop docs [TOPIC] [--search WORDS]`** \u2014 list topics, search by\n  keyword, or print a topic's Markdown. CLI reference topics come from the\n  installed CLI bundle; service topics fetch latest from\n  `https://www.todesktop.com/v2/docs/<id>.md` with offline bundled fallback.\n- **`todesktop explain CODE`** \u2014 print the documentation topic for any CLI or\n  service error code.\n\n```bash\nnpx @todesktop/v2 docs --search rollback\nnpx @todesktop/v2 docs rollouts\nnpx @todesktop/v2 explain not-trusted\n```\n\n## Usage errors (exit `2`)\n\n- **`usage`** \u2014 unknown/malformed flag (including `--app` on a command that\n  doesn't take it) or missing required positional argument.\n- **`invalid-stage`** \u2014 `TODESKTOP_STAGE` is not `prod`, `dev`, or `local`.\n- **`invalid-app`** \u2014 `--app` or `TODESKTOP_APP` does not match\n  `^[a-z0-9][a-z0-9-]{1,62}$`.\n- **`no-app`** \u2014 no `--app`, `TODESKTOP_APP`, or plain-string `appId` found in\n  `todesktop.config.*` in the current directory.\n- **`invalid-wait-for`** \u2014 `status --wait-for` is not `config`, `trust`,\n  `upload`, `build`, or `release`.\n- **`invalid-timeout`** \u2014 `--timeout` does not match `^\\d+(s|m|h)?$` (bare\n  digits mean seconds).\n- **`invalid-until`** \u2014 `builds wait --until` is not `ready` or `smoke`.\n- **`unknown-topic`** \u2014 `docs TOPIC` does not match any topic ID; run\n  `todesktop docs --search <word>`.\n- **`unknown-error-code`** \u2014 `explain CODE` has no mapped topic for `CODE`.",
   "cli-errors": '# Errors and exit codes\n\nWhen `--json` is passed \u2014 or automatically whenever stdout is not a TTY \u2014\n`@todesktop/v2` writes a single structured JSON envelope to stdout (except\n`upload`, `report`, and `tauri-bridge`, which are plain text only).\n\n## JSON envelopes\n\n### Success (exit `0`)\n\n```json\n{\n  "ok": true,\n  "data": { "...": "..." },\n  "next": [{ "command": "todesktop ...", "why": "..." }],\n  "progress": ["..."]\n}\n```\n\n### Human action required (exit `3`)\n\n`needs.kind` is `browser` (a sign-in to approve) or `dashboard` (a page in the\ndashboard: an approval, CI trust, or making an access token that can make\nchanges).\n\n```json\n{\n  "ok": false,\n  "needs": {\n    "kind": "browser",\n    "message": "Open this link to sign in.",\n    "url": "https://app.todesktop.com/cli?code=WDJB-MJHT"\n  },\n  "data": { "...": "..." },\n  "next": [{ "command": "todesktop login", "why": "..." }]\n}\n```\n\n### Error (exit `1`, `2`, `4`, or `5`)\n\n```json\n{\n  "ok": false,\n  "error": {\n    "code": "not-found",\n    "message": "Build 99 was not found.",\n    "fix": [\n      { "command": "todesktop builds list", "why": "See available builds." }\n    ],\n    "docs": {\n      "topic": "cli-errors",\n      "url": "https://www.todesktop.com/v2/docs/cli-errors"\n    }\n  }\n}\n```\n\n## Exit codes\n\n- **`0` (`ok`)** \u2014 command succeeded.\n- **`1` (`failed`)** \u2014 API error, network/service failure, generic error, or\n  `upload` / `report` failure.\n- **`2` (`usage`)** \u2014 invalid flags, arguments, app ID, stage, or missing local\n  config.\n- **`3` (`needsPerson`)** \u2014 a person has to act at `needs.url`: approve a\n  browser sign-in, set up CI trust, approve a change with their security key, or\n  replace a read-only `TODESKTOP_TOKEN` with one that can make changes (the link\n  is the dashboard\'s Access tokens page). Hand the link to a person, then run\n  the command in `next` (or the same command again).\n  - `login` returns exit `3` again, with the same link, when its `--timeout`\n    runs out before anyone approved.\n  - High-risk commands without a TTY return the approval page at once; requests\n    expire after 24 hours.\n- **`4` (`blocked`)** \u2014 blocked by a failed build, failed/missing/skipped smoke\n  test, failed `config check`, denied or stale approval, or incomplete trust\n  link.\n- **`5` (`timedOut`)** \u2014 `builds wait`, `status --wait-for`, or `approvals wait`\n  hit `--timeout` (default `30m` at a terminal, `110s` without one). Not a\n  failure verdict; re-run the command to resume waiting. `login` exits `5`\n  (`expired`) only when its 10-minute sign-in code expires; run\n  `todesktop login` to start over.\n\n## Generic CLI and API error codes\n\nRun `todesktop explain <code>` for any specific error code.\n\n- **`failed`** (exit `1`) \u2014 fallback code for an unexpected exception or untyped\n  API error.\n- **`unavailable`** (exit `1`, HTTP `502` or `503`, or a network error) \u2014\n  DNS/network error reaching ToDesktop, or a downstream service (signer, edge,\n  GitHub, security-key verifier) was temporarily unreachable. Safe to retry.\n- **`internal`** (exit `1`, HTTP `500`) \u2014 unexpected server error on ToDesktop\'s\n  side. Retry or contact support with the request details.\n- **`invalid-argument`** (exit `1`, HTTP `400`) \u2014 malformed JSON or invalid\n  field value (for example, invalid `limit`, `buildId`, `approvalId`,\n  `owner/repo`, or release notes over 10,000 characters).\n- **`failed-precondition`** (exit `1`, HTTP `400` or `409`) \u2014 the app or\n  resource\'s current state does not allow the action (for example, GitHub is not\n  connected, a build is still `building`, or a request was already closed).\n- **`unsupported-media-type`** (exit `1`, HTTP `415`) \u2014 API request lacked\n  `Content-Type: application/json`.\n- **`resource-exhausted`** (exit `1`, HTTP `429`) \u2014 the app already has 5\n  approval requests waiting. Approve, deny, or let some expire (after 24 hours)\n  before asking for another; `todesktop approvals list` shows them.\n- **`payload-too-large`** (exit `1`, HTTP `413`) \u2014 the request body was over the\n  API\'s size limit: 16 KiB for most endpoints (the message gives the limit).\n  Shorten long input, such as release notes, and try again.\n- **`not-found`** (exit `1`, HTTP `404`) \u2014 the requested build (by ID or build\n  number within the latest 100 builds), approval request, or release request\n  does not exist.\n- **`timed-out`** (exit `5`) \u2014 a wait command reached `--timeout` before the\n  target state arrived. Re-run the `fix` command to keep waiting.',
   "environment-variables": '# Environment variables\n\n## CLI authentication and targeting\n\n- **`TODESKTOP_TOKEN`** \u2014 personal access token (`tdp_...`) for automation or\n  cloud agents. Overrides `~/.config/todesktop/v2.json`.\n- **`TODESKTOP_APP`** \u2014 default app ID when `--app` is omitted (takes precedence\n  over `todesktop.config.ts`).\n- **`TODESKTOP_CONFIG_DIR`** \u2014 directory storing `v2.json` credentials (default:\n  `$XDG_CONFIG_HOME/todesktop` or `~/.config/todesktop`).\n- **`TODESKTOP_STAGE`** \u2014 target environment: `prod` _(default)_, `dev`, or\n  `local`.\n- **`TODESKTOP_API_URL`** \u2014 override API base URL (default:\n  `https://api.todesktop.com`).\n- **`TODESKTOP_URL`** \u2014 override edge upload/update URL for `upload` and\n  `report` (default: `https://updates.todesktop.com`).\n- **`TODESKTOP_DASHBOARD_URL`** \u2014 override dashboard URL used in CLI links and\n  PR comments (default: `https://app.todesktop.com`).\n- **`TODESKTOP_FUNCTIONS_URL`** \u2014 override auth Functions URL for `login` /\n  `logout`.\n- **`TODESKTOP_DOCS_URL`** \u2014 override docs origin for `todesktop docs` (default:\n  `https://www.todesktop.com`).\n\n## CLI polling, uploads, and GitHub Actions\n\n- **`TODESKTOP_POLL_MS`** \u2014 override polling interval in milliseconds (defaults:\n  `10000` for `status` / `builds wait`, `3000` for `approvals wait`, `15000` \u2192\n  `30000` for `report`).\n- **`TODESKTOP_UPLOAD_PART_MB`** \u2014 multipart upload chunk size in MiB for\n  `todesktop upload` (default: `64`, minimum `5`).\n- **`TODESKTOP_GITHUB_TOKEN`** \u2014 GitHub token used by `todesktop report` /\n  `upload --wait` to post or update PR comments (read and deleted from\n  `process.env` at CLI startup so `hooks.prepareApp` never sees it).\n- **`ACTIONS_ID_TOKEN_REQUEST_URL`**, **`ACTIONS_ID_TOKEN_REQUEST_TOKEN`** \u2014\n  provided automatically by GitHub Actions when `permissions: id-token: write`\n  is set.\n- **`GITHUB_ACTIONS`**, **`GITHUB_STEP_SUMMARY`**, **`GITHUB_EVENT_PATH`**,\n  **`GITHUB_REPOSITORY`**, **`GITHUB_SHA`**, **`GITHUB_SERVER_URL`**,\n  **`GITHUB_RUN_ID`**, **`GITHUB_API_URL`** \u2014 standard GitHub Actions variables\n  used for summaries, annotations, private-repo log gating (`details: auto`),\n  and PR comments.\n\n## `tauri-bridge` and `tauriConfig()`\n\n- **`TAURI_SIGNING_PRIVATE_KEY`** \u2014 Tauri updater private key string\n  (alternative to `--key-file` in `todesktop tauri-bridge`).\n- **`TAURI_SIGNING_PRIVATE_KEY_PASSWORD`** \u2014 password for an encrypted Tauri\n  signing key (default: `""`).\n- **`TAURI_CLI`** \u2014 override signer command for `tauri-bridge` (default:\n  `npx --yes @tauri-apps/cli@2.12.1`).\n- **`CARGO_BUILD_TARGET`**, **`CARGO_TARGET_DIR`**, **`CARGO_BUILD_TARGET_DIR`**\n  \u2014 honored by `tauriConfig()` when resolving Tauri build outputs.\n\n## Updater runtime and smoke tests (inside installed apps)\n\n- **`TODESKTOP_SMOKE_TEST`** \u2014 set to `1` (or `true`) during ToDesktop smoke\n  tests; use only to bypass interactive quit dialogs.\n- **`TODESKTOP_PROXY`** \u2014 explicit proxy URL for the updater, or `direct` /\n  `none` to bypass system/environment proxies (`HTTPS_PROXY`, `HTTP_PROXY`,\n  `ALL_PROXY`, `NO_PROXY`).\n- **`TODESKTOP_UPDATER_HELPER`** \u2014 explicit path to the `todesktop-updater`\n  sidecar binary for unprivileged hand-offs (used by `@todesktop/updater` in\n  Node apps; ignored for elevated installs).\n- **`TODESKTOP_POLICY_FILE`**, **`TODESKTOP_POLICY_DIR`** \u2014 override managed IT\n  policy JSON file or `/etc/todesktop` directory for local testing.',
   "upload-action": "# Upload action\n\n`ToDesktop/upload-action@v1` is a composite GitHub Action that sets up Node 24,\nvalidates `todesktop.config.ts`, uploads your unsigned build outputs via GitHub\nOIDC (`todesktop upload`), and optionally waits for build and smoke-test results\n(`todesktop report`).\n\n## Required permissions\n\nUploads authenticate with the job's GitHub OIDC token, so `todesktop upload` and\n`todesktop report` (and this action) run only in GitHub Actions. Sign-ins from\n`todesktop login` and `TODESKTOP_TOKEN` are not accepted for uploads, and other\nCI providers and uploads from your own machine are not supported.\n\n- **Upload job** \u2014 `id-token: write` and `contents: read`.\n- **Separate report job (`wait: only`)** \u2014 `id-token: write` and\n  `pull-requests: write` (no `actions/checkout` needed when you pass `app`).\n\n## Inputs\n\n- **`version`** _(optional)_ \u2014 release version string. A leading `v` is stripped\n  automatically (`v1.2.3` \u2192 `1.2.3`), so `${{ github.ref_name }}` works\n  directly. Falls back to `todesktop.config.ts`, macOS\n  `CFBundleShortVersionString`, or `0.0.0-test` on test builds.\n- **`test`** _(optional, default `'false'`)_ \u2014 set to `'true'` to pass `--test`\n  and create an unreleasable [test build](/v2/docs/test-builds). Must match\n  across all jobs in a workflow run.\n- **`config`** _(optional)_ \u2014 path to `todesktop.config.*` if not in the\n  repository root (useful in monorepos or for [variants](/v2/docs/variants)).\n- **`wait`** _(optional, default `'false'`)_:\n  - `'false'` \u2014 upload and finish immediately.\n  - `'true'` \u2014 upload, then wait for build and smoke tests\n    (`todesktop upload --wait`).\n  - `'only'` \u2014 skip uploading and wait for this workflow run's build\n    (`todesktop report`), ideal for a final job depending on all upload matrix\n    jobs.\n- **`wait-timeout`** _(optional, default `'90'`)_ \u2014 maximum minutes to wait\n  before exiting `1` (the build continues on ToDesktop; re-run the job to resume\n  waiting).\n- **`app`** _(optional)_ \u2014 app ID for `wait: only` jobs that skip\n  `actions/checkout`.\n- **`details`** _(optional, default `'auto'`)_ \u2014 whether to print trailing app\n  stdout/stderr on smoke failures: `'auto'` (only when the repository is\n  private), `'true'`, or `'false'`.\n- **`comment`** _(optional, default `'true'`)_ \u2014 when waiting (`wait: true` or\n  `only`), post/update a single status comment on any open non-fork PR matching\n  `GITHUB_SHA` (`<!-- todesktop-build-result <appId> -->`). Set `'false'` to\n  disable.\n- **`github-token`** _(optional, default `${{ github.token }}`)_ \u2014 token passed\n  only for PR comments (stripped from the environment before `hooks.prepareApp`\n  runs, and unused when `wait: false`).\n- **`url`** _(optional, default `https://updates.todesktop.com`)_ \u2014 override\n  upload edge URL (leave unset in production).\n\n## Example: upload matrix + report job\n\n```yaml\njobs:\n  build:\n    strategy:\n      matrix:\n        include:\n          - os: macos-15\n          - os: windows-latest\n          - os: ubuntu-22.04\n    runs-on: ${{ matrix.os }}\n    permissions:\n      id-token: write\n      contents: read\n    steps:\n      - uses: actions/checkout@v5\n      - run: npm ci && npm run build:unsigned\n      - uses: ToDesktop/upload-action@v1\n        with:\n          version: ${{ github.ref_type == 'tag' && github.ref_name || '' }}\n          test: ${{ github.ref == 'refs/heads/todesktop-test' }}\n\n  report:\n    needs: build\n    if: ${{ github.ref == 'refs/heads/todesktop-test' }}\n    runs-on: ubuntu-latest\n    permissions:\n      id-token: write\n      pull-requests: write\n    steps:\n      - uses: ToDesktop/upload-action@v1\n        with:\n          wait: only\n          app: 'your-app-id'\n```\n\nApp output in CI logs is wrapped in `::stop-commands::` and fenced code blocks\nin job summaries and PR comments so untrusted app output cannot inject workflow\ncommands. Comment permission errors or fork PRs never fail the job.\n\n## Errors\n\n- **`no-ci-identity`** (exit `1`) \u2014 `todesktop upload` or `todesktop report`\n  found no GitHub OIDC token. Run it in GitHub Actions, in a job with\n  `permissions: id-token: write` (for a reusable workflow, the caller needs it\n  too). Running it on your own machine or on another CI provider isn't\n  supported.",
-  "config-reference": "# Config reference\n\nAll objects in `todesktop.config.ts` (`.mts`, `.js`, `.mjs`, `.json`) use strict\nschemas \u2014 unknown keys are rejected. At least one of `mac`, `windows`, or\n`linux` is required, and relative paths resolve against the config file's\ndirectory.\n\n## Top-level options\n\n- **`$schema`** (`string`, optional) \u2014 editor JSON Schema URI\n  (`@todesktop/config/schema.json`); ignored at runtime.\n- **`extends`** (`Preset | Preset[]`, optional, TS/JS only) \u2014 presets applied in\n  order before your config. See [Presets and extends](/v2/docs/presets).\n- **`hooks.prepareApp`** (`(ctx) => void | Promise<void>`, optional, TS/JS only)\n  \u2014 local pre-upload hook running on a copy of each app (`ctx`:\n  `{ appDir, arch, config, platform, version }`). See\n  [todesktop.config.ts](/v2/docs/config).\n- **`appId`** (`string`, **required**) \u2014 `^[a-z0-9][a-z0-9-]{1,62}$`; cannot be\n  `ci`, `runtime`, or `v2`.\n- **`productName`** (`string`, **required**) \u2014 non-empty display name.\n- **`description`** (`string`, **required**) \u2014 non-empty one-line summary.\n- **`maintainer`** (`string`, **required**) \u2014 non-empty `\"Name <email>\"`.\n- **`homepage`** (`string`, optional) \u2014 valid URI.\n- **`version`** (`string`, optional) \u2014 `^\\d+\\.\\d+\\.\\d+([-+][\\w.-]+)?$`;\n  overridden by `--version`.\n- **`urlSchemes`** (`string[]`, optional) \u2014 lowercase schemes without `://`\n  (`^[a-z][a-z0-9+.-]{1,62}$`; \u2264 39 chars for MSIX; excludes reserved schemes\n  like `http`, `https`, `file`, `mailto`). See\n  [URL schemes and file types](/v2/docs/url-schemes).\n- **`fileAssociations`** (`FileAssociation[]`, optional) \u2014\n  `{ ext: string | string[], name?, description?, mimeType?, icon?: { mac?: string, windows?: string } }`.\n  Extensions (`^[A-Za-z0-9][A-Za-z0-9_+-]{0,31}$`, no leading dot) must be\n  unique across entries.\n\n## `updates`\n\nEither `'manual'` or an object (defaults shown):\n\n```ts\nupdates: {\n  check: { every: '1h' },   // 'manual' | { every: /^\\d+[smhd]$/ }\n  download: 'automatic',    // 'automatic' | 'manual'\n  install: 'on-quit',       // 'on-quit' | 'immediately' | 'manual'\n  urgent: 'check-daily',    // 'check-daily' | 'off'\n  lifecycleHooks: false,    // boolean (--todesktop-hook=install|updated|uninstall)\n}\n```\n\nSee [Update policy](/v2/docs/update-policy),\n[Install on quit or restart now](/v2/docs/install-timing), and\n[Install, update and uninstall hooks](/v2/docs/lifecycle-hooks).\n\n## `mac`\n\n- **`mac.apps`** (`{ arm64?: string, x64?: string, universal?: string }`,\n  **required**) \u2014 paths to `.app` bundles. At least one required; `universal`\n  cannot be combined with `arm64` or `x64`.\n- **`mac.formats`** (`('dmg' | 'installer' | 'pkg')[]`, default `[]`) \u2014 `.zip`\n  is always built. See\n  [Mac: DMG, pkg and the web installer](/v2/docs/mac-formats).\n- **`mac.entitlements`** (`string`, optional) \u2014 entitlements plist for main\n  `.app` and nested `.app`s.\n- **`mac.provisioningProfile`** (`string`, optional) \u2014 Developer ID\n  `.provisionprofile` embedded as `Contents/embedded.provisionprofile`.\n- **`mac.nested`**\n  (`Record<'Contents/...', { entitlements?: string, provisioningProfile?: string }>`,\n  optional) \u2014 per-path signing overrides inside `.app`. See\n  [Mac: entitlements and provisioning profiles](/v2/docs/mac-entitlements).\n\n## `windows`\n\n- **`windows.apps`** (`{ x64?: string, arm64?: string }`, **required**) \u2014 paths\n  to unpacked app folders.\n- **`windows.executable`** (`string`, **required**) \u2014 `.exe` filename\n  (`^[\\w .-]+\\.exe$`, not a path).\n- **`windows.formats`** (`('exe' | 'msi' | 'msix' | 'msix-store' | 'nsis')[]`,\n  default `['exe']`) \u2014 `exe` + `.tar.gz` always built; `nsis` is a deprecated\n  alias for `exe`; `msi` requires `windows.apps.x64`; `msix-store` requires\n  `windows.msix.store`.\n- **`windows.icon`** (`string`, optional) \u2014 relative path to `.ico`.\n- **`windows.publisher`** (`string`, optional) \u2014 publisher name in Apps &\n  features and PE metadata.\n- **`windows.msi`** (`{ mode?: 'per-machine' | 'per-user' }`, optional) \u2014\n  default `'per-machine'`.\n- **`windows.msix`**\n  (`{ identityName?, publisher?, publisherDisplayName?, store?: { identityName, publisher, publisherDisplayName } }`,\n  optional) \u2014 `identityName` matches `^[A-Za-z0-9.-]{3,50}$`, `publisher` starts\n  with `CN=`.\n- **`windows.migrateFrom`** (`{ appId: string }`, optional) \u2014 v1 /\n  electron-builder `appId` (`^[A-Za-z0-9][\\w.-]{0,127}$`) for in-place Windows\n  takeover.\n\nSee [Windows: installer, MSI and MSIX](/v2/docs/windows-formats) and\n[Microsoft Store](/v2/docs/microsoft-store).\n\n## `linux`\n\n- **`linux.apps`** (`{ x64?: string, arm64?: string }`, **required**) \u2014 paths to\n  unpacked app folders.\n- **`linux.executable`** (`string`, **required**) \u2014 filename or relative subpath\n  (e.g. `acme` or `bin/acme`).\n- **`linux.formats`** (`('deb' | 'rpm' | 'pacman' | 'tar.gz' | 'appimage')[]`,\n  **required**, min 1) \u2014 `appimage` is x64-only (if `arm64` is set, include at\n  least one other format).\n- **`linux.icon`** (`string`, optional) \u2014 relative path to `.png`.\n- **`linux.depends`** (`string[]`, default `[]`) \u2014 package dependencies.\n- **`linux.usrLib`** (`string[]`, optional) \u2014 directory names under `usr/lib/`\n  symlinked from `/usr/lib/` by packages.\n- **`linux.service`** (`{ description: string, args?: string[] }`, optional) \u2014\n  `systemd` unit configuration. See [Daemons and tray apps](/v2/docs/daemons).",
-  "updater-api": "# Updater API\n\nAll ToDesktop v2 updater libraries share the same state machine and types.\n\n## Core types\n\n### `UpdateState`\n\n```ts\ntype UpdateState =\n  | { status: 'idle'; lastCheckedAt?: string }\n  | { status: 'checking' }\n  | { status: 'available'; update: Update }\n  | { status: 'downloading'; update: Update; progress: number }\n  | { status: 'ready'; update: Update }\n  | { status: 'error'; message: string; retryAt?: string }\n  | {\n      status: 'managed';\n      by: string; // 'apt' | 'dnf' | 'pacman' | 'policy' | 'msi' | 'msix'\n      update?: PackageUpdate;\n      restartNeeded?: boolean;\n    }\n  | {\n      status: 'blocked';\n      reason: 'translocated' | 'read-only-volume' | 'needs-admin';\n      message: string;\n      update?: Update;\n    };\n```\n\n### `Update`\n\n```ts\ninterface Update {\n  version: string;\n  buildNumber: number;\n  notes?: string; // Plain text only (unsigned metadata)\n  releasedAt?: string; // RFC 3339 UTC\n  sizeBytes: number; // Delta size if delta applies, else full archive\n  required: boolean; // Unsigned flag; prompt before restarting\n  rollback: boolean; // Authorized by a signed rollback statement\n  needsAdmin?: boolean; // True when install will prompt for admin/UAC\n}\n```\n\n### `PackageUpdate`\n\n```ts\ninterface PackageUpdate {\n  version: string;\n  buildNumber: number;\n  manager: 'apt' | 'dnf' | 'pacman';\n  command: string;\n  notes?: string;\n  releasedAt?: string;\n}\n```\n\n### `InstallInfo`\n\n```ts\ninterface InstallInfo {\n  version: string;\n  buildNumber: number;\n  buildId: string;\n  installId: null | string;\n  installKind: string; // 'dmg' | 'zip' | 'pkg' | 'installer' | 'exe' | 'tar.gz' | 'appimage' | 'deb' | 'rpm' | 'pacman' | 'msi' | 'msix'\n  channel: null | string; // null = Stable\n  channelLocked?: boolean;\n  launch: 'first-run' | 'normal' | 'updated';\n  previousBuildId?: string;\n}\n```\n\n## `@todesktop/updater` (Node)\n\n- `Updates.fromCurrentExe(): Updates` \u2014 create updater for the running binary.\n- `Updates.fromAppDir(dir: string): Updates` \u2014 create updater for an explicit\n  app directory.\n- `updates.state(): UpdateState` \u2014 read current state synchronously.\n- `updates.policy(): UpdatePolicy` \u2014 read effective policy (`checkEverySeconds`,\n  `download`, `install`, `urgent`, `healthSeconds`, `lifecycleHooks`).\n- `updates.onChange(listener: (state: UpdateState) => void): void` \u2014 subscribe\n  to state changes.\n- `updates.quitWith(quit: () => void): void` \u2014 register how `restart()` asks the\n  process to quit.\n- `updates.start(): void` \u2014 begin scheduled checks.\n- `updates.check(): Promise<UpdateState>` \u2014 check immediately.\n- `updates.download(): Promise<UpdateState>` \u2014 download the available update.\n- `updates.restart(): Promise<UpdateState>` \u2014 stage/apply ready update and call\n  `quitWith()`.\n- `updates.installOnQuit(): void` \u2014 apply ready update when `onQuit()` runs.\n- `updates.onQuit(): void` \u2014 call during shutdown to apply pending updates.\n- `updates.installWithPackageManager(): Promise<UpdateState>` \u2014 run PackageKit\n  (`pkcon`) update on Linux `deb`/`rpm`/`pacman`.\n- `updates.info(): InstallInfo` \u2014 build, install, and launch metadata.\n- `updates.channel(): null | string` \u2014 active channel (`null` = Stable).\n- `updates.joinChannel(channel: null | string): Promise<UpdateState>` \u2014 switch\n  channel and check immediately.\n- `updates.healthReady(): void` \u2014 report a healthy launch.\n- `requestedHook(argv: string[]): 'install' | 'updated' | 'uninstall' | null`\n- `sidecarPath(): null | string`\n- `isSmokeTest: boolean`\n\n## `@todesktop/updater/electron` (Electron)\n\nRe-exports `Updates`, `isSmokeTest`, and all types, plus:\n\n- `startUpdates(app, options?: { appUserModelId?: boolean; start?: boolean }): Updates | null`\n  \u2014 sets Windows `AppUserModelID`, configures `TODESKTOP_UPDATER_HELPER`, wires\n  `app.quit()` and `will-quit`, and starts checking unless `start: false`.\n  Returns `null`, with a warning, in a build ToDesktop didn't make (0.6.0+;\n  earlier versions throw).\n- `requestedHook(argv?: string[]): 'install' | 'updated' | 'uninstall' | null`\n  (defaults to `process.argv`).\n- `sidecarPath(exe?: string): null | string`\n- `identityAppId(exe?: string): null | string`\n- `identityAppUserModelId(exe?: string): null | string`\n- `updateReadyAction(updates, options?): { skipNext(): void }` \u2014 built-in OS\n  notification and restart prompt helper.\n- `simulatedUpdates(scenario?, options?): Updates` \u2014 dev preview without a\n  packaged build.\n\n## `@todesktop/tauri` & `tauri-plugin-todesktop` (Tauri v2)\n\n### Frontend (`@todesktop/tauri`)\n\n- `updates.state(): Promise<UpdateState>`\n- `updates.subscribe(fn: (state: UpdateState) => void): Promise<UnlistenFn>`\n  (invokes immediately with current state)\n- `updates.check(): Promise<UpdateState>`\n- `updates.download(): Promise<UpdateState>`\n- `updates.restart(): Promise<void>`\n- `updates.installOnQuit(): Promise<void>`\n- `install.info(): Promise<InstallInfo>`\n- `channels.current(): Promise<string | null>`\n- `channels.join(channel: string | null): Promise<UpdateState>`\n- `health.ready(): Promise<void>`\n- `health.report(event: string, data?: Record<string, unknown>): Promise<void>`\n- `isSmokeTest: boolean`\n\n### Rust (`tauri-plugin-todesktop`)\n\n- `tauri_plugin_todesktop::init()` \u2014 register plugin on `tauri::Builder`.\n- `app.todesktop().updates() -> Option<&Updates>` (`None` in `tauri dev`).\n- `app.todesktop().is_smoke_test() -> bool`.\n- `STATE_EVENT` \u2014 `\"todesktop://update-state\"`.\n\n## `todesktop-updater` (Rust crate)\n\n- `Updater::from_current_exe()`, `Updater::from_app_dir(&Path)`\n- `Updates::new(Updater)`, `Updates::with_policy(Updater, UpdatePolicy)`\n- `relaunch_by_spawning()`, `set_relaunch(fn)`, `quit_with(fn)`, `start()`,\n  `state()`, `policy()`, `on_change(fn)`, `check()`, `download()`, `restart()`,\n  `restart_after_exit()`, `install_on_quit()`, `on_quit()`,\n  `install_with_package_manager()`, `info()`, `channel()`,\n  `join_channel(Option<&str>)`, `health_ready()`, `window_shown()`,\n  `report(&str, Value)`\n- `hooks::requested()`, `hooks::parse(args)`, `is_smoke_test()`,\n  `RUNTIME_VERSION`\n\n## Native sidecar clients\n\nAdded by `todesktop integrate --write`; return `null` / `nil` / `nullptr` when\nrun without a sidecar beside the executable.\n\n### Swift (`ToDesktopUpdater`, macOS 12+)\n\n- `ToDesktop.Updater.start(arguments?: [String]) -> Updater?`,\n  `ToDesktop.Updater.isSmokeTest`\n- Callbacks: `onStateChange`, `onQuit` (defaults to `NSApp.terminate(nil)`)\n- Async methods: `hello()`, `state()`, `check()`, `download()`, `restart()`,\n  `installOnQuit()`, `info()`, `channel()`, `joinChannel(_:)`, `healthReady()`,\n  `windowShown()`, `report(_:data:)`, `call(_:params:)`\n- `shutdown()` (also registered via `atexit`)\n\n### C# / .NET (`ToDesktopUpdater.cs`)\n\n- `ToDesktop.Updater.Start(string[]? args = null) -> Updater?`,\n  `Updater.IsSmokeTest`\n- Events: `StateChanged` (`Action<JsonNode>`), `QuitRequested` (`Action`)\n- Async methods: `StateAsync()`, `CheckAsync()`, `DownloadAsync()`,\n  `RestartAsync()`, `InstallOnQuitAsync()`, `InfoAsync()`,\n  `JoinChannelAsync(string?)`, `HealthReadyAsync()`, `WindowShownAsync()`,\n  `ReportAsync(string, JsonObject?)`, `CallAsync(string, JsonObject?)`\n- `Shutdown()`, `Dispose()`\n\n### Go (`todesktopupdater`)\n\n- `Start(Options{ Args, OnState, OnQuit, Log, Sidecar, Env }) (*Updater, error)`\n  (nil-safe on all methods), `IsSmokeTest()`\n- Methods (taking `context.Context`): `Hello`, `State`, `Check`, `Download`,\n  `Channel`, `JoinChannel` (`\"\"` = Stable), `Restart`, `InstallOnQuit`, `Info`,\n  `HealthReady`, `WindowShown`, `Report`, `Call`, plus `Shutdown()` and\n  `Close()`\n\n### Qt C++ (`ToDesktop::Updater`, Qt 5.15 / Qt 6, C++17)\n\n- `Updater::start(options)` \u2192 `nullptr` in dev, `Updater::instance()`,\n  `Updater::isSmokeTest()`\n- Signals: `stateChanged(const QJsonObject&)`, `quitRequested()` (defaults to\n  `QCoreApplication::quit()`)\n- Callback methods on main loop: `hello`, `state`, `check`, `download`,\n  `restart`, `installOnQuit`, `info`, `channel`, `joinChannel`, `healthReady`,\n  `windowShown`, `report`, `call`, plus `shutdown()` (auto-wired to\n  `aboutToQuit`)\n\n### Flutter / Dart (`ToDesktopUpdater`, Dart 3.0+)\n\n- `ToDesktopUpdater.start({ args, onState, onQuit, sidecar, environment })` \u2192\n  `Future<ToDesktopUpdater?>`, `ToDesktopUpdater.isSmokeTest`\n- Methods: `state()`, `check()`, `download()`, `channel()`,\n  `joinChannel(String?)`, `restart()`, `installOnQuit()`, `info()`,\n  `healthReady()`, `windowShown()`, `report(event, [data])`, `shutdown()`,\n  `close()`, `call(method, [params])`",
+  "config-reference": "# Config reference\n\nAll objects in `todesktop.config.ts` (`.mts`, `.js`, `.mjs`, `.json`) use strict\nschemas \u2014 unknown keys are rejected. At least one of `mac`, `windows`, or\n`linux` is required, and relative paths resolve against the config file's\ndirectory.\n\n## Top-level options\n\n- **`$schema`** (`string`, optional) \u2014 editor JSON Schema URI\n  (`@todesktop/config/schema.json`); ignored at runtime.\n- **`extends`** (`Preset | Preset[]`, optional, TS/JS only) \u2014 presets applied in\n  order before your config. See [Presets and extends](/v2/docs/presets).\n- **`hooks.prepareApp`** (`(ctx) => void | Promise<void>`, optional, TS/JS only)\n  \u2014 local pre-upload hook running on a copy of each app (`ctx`:\n  `{ appDir, arch, config, platform, version }`). See\n  [todesktop.config.ts](/v2/docs/config).\n- **`appId`** (`string`, **required**) \u2014 `^[a-z0-9][a-z0-9-]{1,62}$`; cannot be\n  `ci`, `runtime`, or `v2`.\n- **`productName`** (`string`, **required**) \u2014 non-empty display name.\n- **`description`** (`string`, **required**) \u2014 non-empty one-line summary.\n- **`maintainer`** (`string`, **required**) \u2014 non-empty `\"Name <email>\"`.\n- **`homepage`** (`string`, optional) \u2014 valid URI.\n- **`version`** (`string`, optional) \u2014 `^\\d+\\.\\d+\\.\\d+([-+][\\w.-]+)?$`;\n  overridden by `--version`.\n- **`urlSchemes`** (`string[]`, optional) \u2014 lowercase schemes without `://`\n  (`^[a-z][a-z0-9+.-]{1,62}$`; \u2264 39 chars for MSIX; excludes reserved schemes\n  like `http`, `https`, `file`, `mailto`). See\n  [URL schemes and file types](/v2/docs/url-schemes).\n- **`fileAssociations`** (`FileAssociation[]`, optional) \u2014\n  `{ ext: string | string[], name?, description?, mimeType?, icon?: { mac?: string, windows?: string } }`.\n  Extensions (`^[A-Za-z0-9][A-Za-z0-9_+-]{0,31}$`, no leading dot) must be\n  unique across entries.\n\n## `personalization`\n\nOptional top-level object for\n[personalized Mac installers and updates](/v2/docs/personalization). Requires\n`mac`, access enabled by ToDesktop and separate approval for each released\nbuild. Omit it for ordinary builds. Keep customer values out of the config.\n\n| Field                  | Accepted values                                                                                                    |\n| ---------------------- | ------------------------------------------------------------------------------------------------------------------ |\n| `targets`              | Required. Include `'mac.pkg'` and optionally `'mac.update'` once each, in either order.                            |\n| `schema`               | Required. Exactly `{ organizationId: { type: 'string', required: true } }`.                                        |\n| `generation`           | Only `'on-demand'` (default).                                                                                      |\n| `branding.mode`        | `'runtime'` (default) or `'bundled'`.                                                                              |\n| `branding.displayName` | Boolean, default `false`. Allow a per-organization name.                                                           |\n| `branding.icon`        | Boolean, default `false`. Allow [PNG or, in bundled mode, Icon Composer artwork](/v2/docs/personalized-app-icons). |\n\nThe entire `branding` object is optional. Bundled mode needs `'mac.update'` for\nin-app updates. Runtime mode uses the shared update policy. `mac.formats`\nseparately selects generic packages.\n\n## `updates`\n\nEither `'manual'` or an object (defaults shown):\n\n```ts\nupdates: {\n  check: { every: '1h' },   // 'manual' | { every: /^\\d+[smhd]$/ }\n  download: 'automatic',    // 'automatic' | 'manual'\n  install: 'on-quit',       // 'on-quit' | 'immediately' | 'manual'\n  urgent: 'check-daily',    // 'check-daily' | 'off'\n  lifecycleHooks: false,    // boolean (--todesktop-hook=install|updated|uninstall)\n}\n```\n\nSee [Update policy](/v2/docs/update-policy),\n[Install on quit or restart now](/v2/docs/install-timing), and\n[Install, update and uninstall hooks](/v2/docs/lifecycle-hooks).\n\n## `mac`\n\n- **`mac.apps`** (`{ arm64?: string, x64?: string, universal?: string }`,\n  **required**) \u2014 paths to `.app` bundles. At least one required; `universal`\n  cannot be combined with `arm64` or `x64`.\n- **`mac.formats`** (`('dmg' | 'installer' | 'pkg')[]`, default `[]`) \u2014 `.zip`\n  is always built. See\n  [Mac: DMG, pkg and the web installer](/v2/docs/mac-formats).\n- **`mac.entitlements`** (`string`, optional) \u2014 entitlements plist for main\n  `.app` and nested `.app`s.\n- **`mac.provisioningProfile`** (`string`, optional) \u2014 Developer ID\n  `.provisionprofile` embedded as `Contents/embedded.provisionprofile`.\n- **`mac.nested`**\n  (`Record<'Contents/...', { entitlements?: string, provisioningProfile?: string }>`,\n  optional) \u2014 per-path signing overrides inside `.app`. See\n  [Mac: entitlements and provisioning profiles](/v2/docs/mac-entitlements).\n\n## `windows`\n\n- **`windows.apps`** (`{ x64?: string, arm64?: string }`, **required**) \u2014 paths\n  to unpacked app folders.\n- **`windows.executable`** (`string`, **required**) \u2014 `.exe` filename\n  (`^[\\w .-]+\\.exe$`, not a path).\n- **`windows.formats`** (`('exe' | 'msi' | 'msix' | 'msix-store' | 'nsis')[]`,\n  default `['exe']`) \u2014 `exe` + `.tar.gz` always built; `nsis` is a deprecated\n  alias for `exe`; `msi` requires `windows.apps.x64`; `msix-store` requires\n  `windows.msix.store`.\n- **`windows.icon`** (`string`, optional) \u2014 relative path to `.ico`.\n- **`windows.publisher`** (`string`, optional) \u2014 publisher name in Apps &\n  features and PE metadata.\n- **`windows.msi`** (`{ mode?: 'per-machine' | 'per-user' }`, optional) \u2014\n  default `'per-machine'`.\n- **`windows.msix`**\n  (`{ identityName?, publisher?, publisherDisplayName?, store?: { identityName, publisher, publisherDisplayName } }`,\n  optional) \u2014 `identityName` matches `^[A-Za-z0-9.-]{3,50}$`, `publisher` starts\n  with `CN=`.\n- **`windows.migrateFrom`** (`{ appId: string }`, optional) \u2014 v1 /\n  electron-builder `appId` (`^[A-Za-z0-9][\\w.-]{0,127}$`) for in-place Windows\n  takeover.\n\nSee [Windows: installer, MSI and MSIX](/v2/docs/windows-formats) and\n[Microsoft Store](/v2/docs/microsoft-store).\n\n## `linux`\n\n- **`linux.apps`** (`{ x64?: string, arm64?: string }`, **required**) \u2014 paths to\n  unpacked app folders.\n- **`linux.executable`** (`string`, **required**) \u2014 filename or relative subpath\n  (e.g. `acme` or `bin/acme`).\n- **`linux.formats`** (`('deb' | 'rpm' | 'pacman' | 'tar.gz' | 'appimage')[]`,\n  **required**, min 1) \u2014 `appimage` is x64-only (if `arm64` is set, include at\n  least one other format).\n- **`linux.icon`** (`string`, optional) \u2014 relative path to `.png`.\n- **`linux.depends`** (`string[]`, default `[]`) \u2014 package dependencies.\n- **`linux.usrLib`** (`string[]`, optional) \u2014 directory names under `usr/lib/`\n  symlinked from `/usr/lib/` by packages.\n- **`linux.service`** (`{ description: string, args?: string[] }`, optional) \u2014\n  `systemd` unit configuration. See [Daemons and tray apps](/v2/docs/daemons).",
+  "updater-api": "# Updater API\n\nAll ToDesktop v2 updater libraries share the same state machine and types.\n\n## Core types\n\n### `UpdateState`\n\n```ts\ntype UpdateState =\n  | { status: 'idle'; lastCheckedAt?: string }\n  | { status: 'checking' }\n  | { status: 'available'; update: Update }\n  | { status: 'downloading'; update: Update; progress: number }\n  | { status: 'ready'; update: Update }\n  | { status: 'error'; message: string; retryAt?: string }\n  | {\n      status: 'managed';\n      by: string; // 'apt' | 'dnf' | 'pacman' | 'policy' | 'msi' | 'msix'\n      update?: PackageUpdate;\n      restartNeeded?: boolean;\n    }\n  | {\n      status: 'blocked';\n      reason: 'translocated' | 'read-only-volume' | 'needs-admin';\n      message: string;\n      update?: Update;\n    };\n```\n\n### `Update`\n\n```ts\ninterface Update {\n  version: string;\n  buildNumber: number;\n  notes?: string; // Plain text only (unsigned metadata)\n  releasedAt?: string; // RFC 3339 UTC\n  sizeBytes: number; // Delta size if delta applies, else full archive\n  required: boolean; // Unsigned flag; prompt before restarting\n  rollback: boolean; // Authorized by a signed rollback statement\n  needsAdmin?: boolean; // True when install will prompt for admin/UAC\n}\n```\n\n### `PackageUpdate`\n\n```ts\ninterface PackageUpdate {\n  version: string;\n  buildNumber: number;\n  manager: 'apt' | 'dnf' | 'pacman';\n  command: string;\n  notes?: string;\n  releasedAt?: string;\n}\n```\n\n### `InstallInfo`\n\n```ts\ninterface InstallInfo {\n  version: string;\n  buildNumber: number;\n  buildId: string;\n  installId: null | string;\n  installKind: string; // 'dmg' | 'zip' | 'pkg' | 'installer' | 'exe' | 'tar.gz' | 'appimage' | 'deb' | 'rpm' | 'pacman' | 'msi' | 'msix'\n  channel: null | string; // null = Stable\n  channelLocked?: boolean;\n  launch: 'first-run' | 'normal' | 'updated';\n  previousBuildId?: string;\n  reporting: Reporting; // 0.9.0+\n  reportingLocked?: boolean; // an organization's policy set it\n}\n```\n\n### `Reporting`\n\n```ts\ntype Reporting = 'full' | 'health' | 'off';\n```\n\nHow much an install reports to ToDesktop (0.9.0+). See\n[Limit what installs report](/v2/docs/update-reporting).\n\n## `@todesktop/updater` (Node)\n\n- `Updates.fromCurrentExe(): Updates` \u2014 create updater for the running binary.\n- `Updates.fromAppDir(dir: string): Updates` \u2014 create updater for an explicit\n  app directory.\n- `updates.state(): UpdateState` \u2014 read current state synchronously.\n- `updates.policy(): UpdatePolicy` \u2014 read effective policy (`checkEverySeconds`,\n  `download`, `install`, `urgent`, `healthSeconds`, `lifecycleHooks`).\n- `updates.onChange(listener: (state: UpdateState) => void): void` \u2014 subscribe\n  to state changes.\n- `updates.quitWith(quit: () => void): void` \u2014 register how `restart()` asks the\n  process to quit.\n- `updates.start(): void` \u2014 begin scheduled checks.\n- `updates.check(): Promise<UpdateState>` \u2014 check immediately.\n- `updates.download(): Promise<UpdateState>` \u2014 download the available update.\n- `updates.restart(): Promise<UpdateState>` \u2014 stage/apply ready update and call\n  `quitWith()`.\n- `updates.installOnQuit(): void` \u2014 apply ready update when `onQuit()` runs.\n- `updates.onQuit(): void` \u2014 call during shutdown to apply pending updates.\n- `updates.installWithPackageManager(): Promise<UpdateState>` \u2014 run PackageKit\n  (`pkcon`) update on Linux `deb`/`rpm`/`pacman`.\n- `updates.info(): InstallInfo` \u2014 build, install, and launch metadata.\n- `updates.channel(): null | string` \u2014 active channel (`null` = Stable).\n- `updates.joinChannel(channel: null | string): Promise<UpdateState>` \u2014 switch\n  channel and check immediately.\n- `updates.reporting(): Reporting` \u2014 how much this install reports now.\n- `updates.setReporting(reporting: Reporting): void` \u2014 save it for this install,\n  from the next request on. Throws when policy sets it (`reportingLocked`).\n- `updates.setDefaultReporting(reporting: Reporting): void` \u2014 the mode for\n  installs that have saved none; call it before `start()`.\n- `updates.healthReady(): void` \u2014 report a healthy launch.\n- `requestedHook(argv: string[]): 'install' | 'updated' | 'uninstall' | null`\n- `sidecarPath(): null | string`\n- `isSmokeTest: boolean`\n\n## `@todesktop/updater/electron` (Electron)\n\nRe-exports `Updates`, `isSmokeTest`, and all types, plus:\n\n- `startUpdates(app, options?: { appUserModelId?: boolean; reporting?: Reporting; start?: boolean }): Updates | null`\n  \u2014 sets Windows `AppUserModelID`, configures `TODESKTOP_UPDATER_HELPER`, wires\n  `app.quit()` and `will-quit`, and starts checking unless `start: false`.\n  `reporting` is the mode for installs that have saved none. Returns `null`,\n  with a warning, in a build ToDesktop didn't make (0.6.0+; earlier versions\n  throw).\n- `requestedHook(argv?: string[]): 'install' | 'updated' | 'uninstall' | null`\n  (defaults to `process.argv`).\n- `sidecarPath(exe?: string): null | string`\n- `identityAppId(exe?: string): null | string`\n- `identityAppUserModelId(exe?: string): null | string`\n- `updateReadyAction(updates, options?): { skipNext(): void }` \u2014 built-in OS\n  notification and restart prompt helper.\n- `simulatedUpdates(scenario?, options?): Updates` \u2014 dev preview without a\n  packaged build.\n\n## `@todesktop/tauri` & `tauri-plugin-todesktop` (Tauri v2)\n\n### Frontend (`@todesktop/tauri`)\n\n- `updates.state(): Promise<UpdateState>`\n- `updates.subscribe(fn: (state: UpdateState) => void): Promise<UnlistenFn>`\n  (invokes immediately with current state)\n- `updates.check(): Promise<UpdateState>`\n- `updates.download(): Promise<UpdateState>`\n- `updates.restart(): Promise<void>`\n- `updates.installOnQuit(): Promise<void>`\n- `install.info(): Promise<InstallInfo>`\n- `channels.current(): Promise<string | null>`\n- `channels.join(channel: string | null): Promise<UpdateState>`\n- `reporting.current(): Promise<Reporting>`\n- `reporting.set(mode: Reporting): Promise<Reporting>`\n- `health.ready(): Promise<void>`\n- `health.report(event: string, data?: Record<string, unknown>): Promise<void>`\n- `isSmokeTest: boolean`\n\n### Rust (`tauri-plugin-todesktop`)\n\n- `tauri_plugin_todesktop::init()` \u2014 register plugin on `tauri::Builder`.\n- `tauri_plugin_todesktop::Builder::new().reporting(Reporting).build()` \u2014 the\n  same, with the reporting mode for installs that have saved none.\n- `app.todesktop().updates() -> Option<&Updates>` (`None` in `tauri dev`).\n- `app.todesktop().is_smoke_test() -> bool`.\n- `STATE_EVENT` \u2014 `\"todesktop://update-state\"`.\n\n## `todesktop-updater` (Rust crate)\n\n- `Updater::from_current_exe()`, `Updater::from_app_dir(&Path)`\n- `Updates::new(Updater)`, `Updates::with_policy(Updater, UpdatePolicy)`\n- `relaunch_by_spawning()`, `set_relaunch(fn)`, `quit_with(fn)`, `start()`,\n  `state()`, `policy()`, `on_change(fn)`, `check()`, `download()`, `restart()`,\n  `restart_after_exit()`, `install_on_quit()`, `on_quit()`,\n  `install_with_package_manager()`, `info()`, `channel()`,\n  `join_channel(Option<&str>)`, `reporting()`, `set_reporting(Reporting)`,\n  `set_default_reporting(Reporting)`, `health_ready()`, `window_shown()`,\n  `report(&str, Value)`\n- `hooks::requested()`, `hooks::parse(args)`, `is_smoke_test()`,\n  `RUNTIME_VERSION`\n\n## Native sidecar clients\n\nAdded by `todesktop integrate --write`; return `null` / `nil` / `nullptr` when\nrun without a sidecar beside the executable.\n\n### Swift (`ToDesktopUpdater`, macOS 12+)\n\n- `ToDesktop.Updater.start(arguments?: [String], reporting?: Reporting) -> Updater?`,\n  `ToDesktop.Updater.isSmokeTest`\n- Callbacks: `onStateChange`, `onQuit` (defaults to `NSApp.terminate(nil)`)\n- Async methods: `hello()`, `state()`, `check()`, `download()`, `restart()`,\n  `installOnQuit()`, `info()`, `channel()`, `joinChannel(_:)`, `reporting()`,\n  `setReporting(_:)`, `healthReady()`, `windowShown()`, `report(_:data:)`,\n  `call(_:params:)`\n- `shutdown()` (also registered via `atexit`)\n\n### C# / .NET (`ToDesktopUpdater.cs`)\n\n- `ToDesktop.Updater.Start(string[]? args = null, string? reporting = null) -> Updater?`,\n  `Updater.IsSmokeTest`\n- Events: `StateChanged` (`Action<JsonNode>`), `QuitRequested` (`Action`)\n- Async methods: `StateAsync()`, `CheckAsync()`, `DownloadAsync()`,\n  `RestartAsync()`, `InstallOnQuitAsync()`, `InfoAsync()`,\n  `JoinChannelAsync(string?)`, `ReportingAsync()`, `SetReportingAsync(string)`,\n  `HealthReadyAsync()`, `WindowShownAsync()`,\n  `ReportAsync(string, JsonObject?)`, `CallAsync(string, JsonObject?)`\n- `Shutdown()`, `Dispose()`\n\n### Go (`todesktopupdater`)\n\n- `Start(Options{ Args, OnState, OnQuit, Log, Sidecar, Env, Reporting }) (*Updater, error)`\n  (nil-safe on all methods), `IsSmokeTest()`\n- Methods (taking `context.Context`): `Hello`, `State`, `Check`, `Download`,\n  `Channel`, `JoinChannel` (`\"\"` = Stable), `Reporting`, `SetReporting`,\n  `Restart`, `InstallOnQuit`, `Info`, `HealthReady`, `WindowShown`, `Report`,\n  `Call`, plus `Shutdown()` and `Close()`\n\n### Qt C++ (`ToDesktop::Updater`, Qt 5.15 / Qt 6, C++17)\n\n- `Updater::start(options)` \u2192 `nullptr` in dev, `Updater::instance()`,\n  `Updater::isSmokeTest()`\n- Signals: `stateChanged(const QJsonObject&)`, `quitRequested()` (defaults to\n  `QCoreApplication::quit()`)\n- Callback methods on main loop: `hello`, `state`, `check`, `download`,\n  `restart`, `installOnQuit`, `info`, `channel`, `joinChannel`, `reporting`,\n  `setReporting`, `healthReady`, `windowShown`, `report`, `call`, plus\n  `shutdown()` (auto-wired to `aboutToQuit`)\n\n### Flutter / Dart (`ToDesktopUpdater`, Dart 3.0+)\n\n- `ToDesktopUpdater.start({ args, onState, onQuit, reporting, sidecar, environment })`\n  \u2192 `Future<ToDesktopUpdater?>`, `ToDesktopUpdater.isSmokeTest`\n- Methods: `state()`, `check()`, `download()`, `channel()`,\n  `joinChannel(String?)`, `reporting()`, `setReporting(String)`, `restart()`,\n  `installOnQuit()`, `info()`, `healthReady()`, `windowShown()`,\n  `report(event, [data])`, `shutdown()`, `close()`, `call(method, [params])`",
   "troubleshooting": "# Known problems\n\n## CI and uploads\n\n- **Upload rejected with `403 not-trusted`** \u2014 your repository or Git ref\n  (including `refs/heads/todesktop-test`) is not in\n  [Trusted workflows](/v2/docs/trust). Open the pre-filled dashboard link\n  printed by `todesktop status` or `upload`, confirm with your security key, and\n  re-run the workflow.\n- **Build stuck in `building` waiting for uploads** \u2014 one CI matrix job failed\n  or was cancelled before uploading. Re-run the failed job. After **6 hours**\n  without an upload the build fails; re-running the failed job then starts a new\n  build from the uploads that did arrive.\n- **Re-run refused with `409` \"This run's build \u2026 failed \u2026 so this attempt of\n  the run takes no more uploads\"** \u2014 the upload came from the attempt whose\n  build failed. Re-run the workflow's jobs in GitHub, which starts a new build,\n  or push again. See\n  [Rebuilding after a failure](/v2/docs/build-failures#rebuilding-after-a-failure).\n- **Cross-job mismatch (`409`)** \u2014 all matrix jobs in a workflow run must\n  resolve the exact same `version`, `--test` flag, `configSha256`, and expected\n  platform/arch list. Pad two-part versions (`2026.24` \u2192 `2026.24.0`), and\n  ensure `package.json` matches your Git tag.\n- **Platform-specific `todesktop.config.ts` rejected** \u2014 returning different\n  config values depending on `context.platform` fails `config check` and\n  `upload`. Return one identical config object across all OSes (branch on\n  `platform` inside `hooks.prepareApp` if needed).\n- **`ENOENT` reading local files inside `todesktop.config.ts`** \u2014 bundled TS/JS\n  configs execute from a temp directory. Resolve files with\n  `new URL('./file', import.meta.url)` or\n  `path.join(import.meta.dirname, 'file')` instead of `process.cwd()`.\n- **Outdated updater refused on upload (`409`)** \u2014 `@todesktop/updater` or\n  `todesktop-updater` is below the minimum floor (`0.2.0`). Upgrade with\n  `npm install @todesktop/updater@latest` or\n  `cargo update -p todesktop-updater`, rebuild, and upload.\n- **PR comments skipped by `upload-action` / `report`** \u2014 verify\n  `permissions: pull-requests: write` is set and the commit is the head of an\n  open **non-fork** PR.\n- **Smoke failure hides app logs in CI** \u2014 `details: auto` hides app\n  stdout/stderr on public repositories to avoid leaking secrets. Pass\n  `details: true` or run `npx @todesktop/v2 smoke show <build> --full` locally.\n- **`todesktop` invokes the v1 CLI instead of v2** \u2014 both `@todesktop/cli` and\n  `@todesktop/v2` install a `todesktop` binary. Run `npx @todesktop/v2 ...` or\n  keep only one installed globally.\n\n## Linux\n\n- **Smoke test fails with `GLIBC_2.38 not found` (or similar)** \u2014 CI built on\n  `ubuntu-latest` (24.04), linking against newer glibc than the default\n  `ubuntu-22.04` smoke machine. Switch your Linux CI runner to `ubuntu-22.04`\n  (or enable Ubuntu 24.04 / Debian 12 smoke machines in **Settings \u203A Smoke\n  tests**).\n- **Linux smoke test is `skipped`** \u2014 Linux smoke machines install the\n  `appimage` format. Add `'appimage'` to `linux.formats`.\n- **Tauri Linux `tray-icon` panics at launch** \u2014 install\n  `libayatana-appindicator3-dev` and `patchelf` on your Linux CI runner so\n  `tauriConfig()` can bundle tray libraries.\n- **Tauri `bundle.resources` missing in `tar.gz`** \u2014 `tar.gz` has no\n  `/usr/lib/<productName>` symlink or `APPDIR`; distribute `deb`, `rpm`,\n  `pacman`, or `appimage`.\n\n## macOS\n\n- **App never updates / `config check` fails on App Sandbox** \u2014 remove\n  `com.apple.security.app-sandbox` from `mac.entitlements` (the updater cannot\n  replace a sandboxed main app; nested extensions in `mac.nested` may stay\n  sandboxed).\n- **Restricted entitlements or Xcode variables rejected at upload** \u2014\n  `com.apple.developer.*` and `aps-environment` require a Developer ID\n  `.provisionprofile`. Only `$(PRODUCT_BUNDLE_IDENTIFIER)`,\n  `$(TeamIdentifierPrefix)`, and `$(AppIdentifierPrefix)` are expanded; replace\n  any other `$(...)` variable.\n- **Build fails on `.pkg` signing** \u2014 `mac.formats: ['pkg']` on a signed build\n  requires an assigned **Developer ID Installer** certificate (`macInstaller`)\n  in **Settings \u203A Signing**.\n\n## Framework and smoke-test gotchas\n\n- **Tauri `tauri-build < 2.7.0` panics with `\"Is a directory\"` on Rust 1.100+**\n  \u2014 pin `dtolnay/rust-toolchain@1.99.0` or upgrade `tauri-build` to `>= 2.7.0`.\n- **Electron + pnpm packaging fails** \u2014 set `nodeLinker: hoisted` in\n  `pnpm-workspace.yaml` (or `node-linker=hoisted` in `.npmrc`) and\n  `injectWorkspacePackages: true` for workspace packages.\n- **`electronBuilderConfig()` fails without `node_modules`** \u2014 run `npm ci`\n  before `todesktop upload` when using a JS/TS electron-builder config or\n  `extends` preset.\n- **Icons fail or are missing** \u2014 ToDesktop does not convert icon formats;\n  provide `.ico` for `windows.icon` and `.png` for `linux.icon`.\n- **Smoke test `update` journey still fails after fixing quit dialogs** \u2014 the\n  `update` journey runs your **live released** build until the new build\n  launches; quit-handling fixes take effect in `update` after shipping a release\n  containing the fix.\n- **HTTP `402` on upload or release** \u2014 the app needs an active, trialing, or\n  past-due [plan](/v2/docs/plans) for uploads and forward releases (pause,\n  cancel, rollback, and freeze always work)."
 };
 
@@ -32014,10 +32247,10 @@ function parseBinaryPlist(buffer) {
   const trailer = buffer.length - 32;
   const offsetSize = buffer.readUInt8(trailer + 6);
   const refSize = buffer.readUInt8(trailer + 7);
-  const count = Number(buffer.readBigUInt64BE(trailer + 8));
+  const count2 = Number(buffer.readBigUInt64BE(trailer + 8));
   const top = Number(buffer.readBigUInt64BE(trailer + 16));
   const table = Number(buffer.readBigUInt64BE(trailer + 24));
-  if (!offsetSize || offsetSize > 8 || !refSize || refSize > 8 || top >= count || table < 8 || table + count * offsetSize > trailer) {
+  if (!offsetSize || offsetSize > 8 || !refSize || refSize > 8 || top >= count2 || table < 8 || table + count2 * offsetSize > trailer) {
     throw new Error("Malformed binary plist trailer");
   }
   const within = (at, length) => {
@@ -32036,7 +32269,7 @@ function parseBinaryPlist(buffer) {
   const offsetOf = (ref) => uint(table + ref * offsetSize, offsetSize);
   const reading = /* @__PURE__ */ new Set();
   const object2 = (ref) => {
-    if (ref >= count) throw new Error("Binary plist reference out of range");
+    if (ref >= count2) throw new Error("Binary plist reference out of range");
     if (reading.has(ref)) throw new Error("Binary plist reference cycle");
     if (reading.size >= maxPlistDepth) {
       throw new Error("Binary plist nested too deeply");
@@ -32541,9 +32774,61 @@ async function bundlesWithProfiles(app) {
   return found;
 }
 
+// ../recipes/src/agentsFile.ts
+var agentFilePaths = ["AGENTS.md", "CLAUDE.md"];
+var agentsBlockStart = "<!-- todesktop:start -->";
+var agentsBlockEnd = "<!-- todesktop:end -->";
+function agentsBlock({
+  config: config3 = "todesktop.config.ts",
+  dir
+} = {}) {
+  const folder = dir?.replace(/\\/g, "/").replace(/^\.(\/|$)|\/+$/g, "");
+  return [
+    agentsBlockStart,
+    "",
+    "## ToDesktop",
+    "",
+    `This app is signed, packaged, released and updated with ToDesktop (\`${folder ? `${folder}/` : ""}${config3}\`).`,
+    `Use its CLI${folder ? ` in \`${folder}\`` : ""} as \`npx @todesktop/v2\` (a bare \`todesktop\` may be the older v1 CLI);`,
+    "`npx @todesktop/v2 commands` lists what it can do.",
+    "",
+    agentsBlockEnd
+  ].join("\n");
+}
+function withBlock(existing, block2) {
+  if (!existing?.trim()) return `${block2}
+`;
+  const eol = existing.includes("\r\n") ? "\r\n" : "\n";
+  return `${existing.replace(/\s+$/, "")}${eol}${eol}${block2.replaceAll("\n", eol)}${eol}`;
+}
+function agentFileChanges(files, options = {}) {
+  const block2 = agentsBlock(options);
+  const [agents, claude] = agentFilePaths;
+  const changes = [];
+  for (const path15 of [agents, claude]) {
+    const existing = files[path15];
+    if (existing === void 0 || existing?.includes(agentsBlockStart)) {
+      continue;
+    }
+    if (path15 === claude && (existing === null || /agents\.md/i.test(existing))) {
+      continue;
+    }
+    changes.push({ content: withBlock(existing, block2), path: path15 });
+  }
+  return changes;
+}
+
 // src/agent/integrate.ts
 import { existsSync as existsSync11 } from "node:fs";
-import { mkdir as mkdir5, mkdtemp as mkdtemp3, readFile as readFile14, rm as rm4, writeFile as writeFile3 } from "node:fs/promises";
+import {
+  lstat as lstat2,
+  mkdir as mkdir5,
+  mkdtemp as mkdtemp3,
+  readFile as readFile14,
+  realpath as realpath3,
+  rm as rm4,
+  writeFile as writeFile3
+} from "node:fs/promises";
 import { tmpdir as tmpdir3 } from "node:os";
 import path13 from "node:path";
 import process10 from "node:process";
@@ -32699,8 +32984,8 @@ async function machOArch(file3) {
   const cpuTypes = [];
   if (magic === 3405691582 || magic === 3405691583) {
     const entry = magic === 3405691582 ? 20 : 32;
-    const count = bytes.readUInt32BE(4);
-    for (let index = 0; index < count; index++) {
+    const count2 = bytes.readUInt32BE(4);
+    for (let index = 0; index < count2; index++) {
       cpuTypes.push(bytes.readUInt32BE(8 + index * entry));
     }
   } else if (magic === 3489328638) {
@@ -32907,7 +33192,7 @@ function updaterReport(apps, now = Date.now(), floor = updaterFloor) {
 // package.json
 var package_default = {
   name: "@todesktop/v2",
-  version: "0.11.0",
+  version: "0.12.0",
   description: "ToDesktop v2's todesktop command: set an app up from its repository, follow its builds, and upload from CI (`todesktop upload`, also the ToDesktop/upload-action GitHub action). Answers in JSON for coding agents",
   private: true,
   type: "module",
@@ -33280,8 +33565,8 @@ async function uploadPiece(base, headers, tar, size) {
   const blob = await openAsBlob(tar);
   const { uploadId } = await call("POST", "");
   const parts = [];
-  const count = Math.max(1, Math.ceil(size / partBytes));
-  for (let partNumber = 1; partNumber <= count; partNumber++) {
+  const count2 = Math.max(1, Math.ceil(size / partBytes));
+  for (let partNumber = 1; partNumber <= count2; partNumber++) {
     const offset = (partNumber - 1) * partBytes;
     parts.push(
       await call(
@@ -34288,6 +34573,35 @@ async function writeFiles(appDir, files, {
   }
   return written;
 }
+async function writeAgentFiles(root, options) {
+  const files = {};
+  const seen = /* @__PURE__ */ new Set();
+  const realRoot = await realpath3(root);
+  for (const name of agentFilePaths) {
+    const target = path13.join(root, name);
+    try {
+      const real = await realpath3(target);
+      const within = path13.relative(realRoot, real);
+      if (within === ".." || within.startsWith(`..${path13.sep}`) || path13.isAbsolute(within)) {
+        continue;
+      }
+      if (seen.has(real)) continue;
+      seen.add(real);
+      files[name] = await readFile14(real, "utf8");
+    } catch {
+      if (!await lstat2(target).catch(() => null)) files[name] = null;
+    }
+  }
+  const written = [];
+  for (const change2 of agentFileChanges(files, options)) {
+    await writeFile3(path13.join(root, change2.path), change2.content);
+    written.push({
+      action: files[change2.path] === null ? "created" : "updated",
+      path: change2.path
+    });
+  }
+  return written;
+}
 var flagsOf = (values, plan) => `${plan.appArg}${values.framework ? ` --framework ${shellWord2(String(values.framework))}` : ""}${dirArgOf(values)}`;
 var fence = (code, language = "") => `\`\`\`${language}
 ${code.replace(/\n$/, "")}
@@ -34388,6 +34702,15 @@ var integrate = {
           ...plan.uploading ? { uploading: plan.uploading } : {}
         }
       );
+      if (plan.detection.config || written.some(({ path: file3 }) => file3 === "todesktop.config.ts")) {
+        const folder = path13.relative(plan.root, plan.dir);
+        written.push(
+          ...await writeAgentFiles(plan.root, {
+            ...plan.detection.config ? { config: plan.detection.config } : {},
+            ...folder ? { dir: folder } : {}
+          })
+        );
+      }
     }
     const next = [];
     for (const workspaceApp of plan.detection.workspaceApps ?? []) {
@@ -34445,7 +34768,7 @@ var integrate = {
     };
     if (!written) return { data, human: brief, next };
     const report2 = written.map(
-      ({ action, beside, path: file3 }) => beside ? `created  ${beside}   (${file3} already exists; merge this job into it or keep both)` : `${action.padEnd(7)}  ${file3}${action === "exists" ? "   (unchanged)" : ""}`
+      ({ action, beside, path: file3 }) => beside ? `created  ${beside}   (${file3} already exists; merge this job into it or keep both)` : `${action.padEnd(7)}  ${file3}${{ created: "", exists: "   (unchanged)", updated: "   (a ToDesktop section, at the end)" }[action]}`
     );
     const forYou = left.filter((each) => each.who === "you");
     const forPerson = left.filter((each) => each.who === "a person");
@@ -35247,12 +35570,12 @@ var ended = {
 };
 function rolloutLine(rollout, builds2, running) {
   const state = rollout.state ?? rollout.status ?? "";
-  const { next, percent } = standing(rollout);
+  const { next, percent: percent2 } = standing(rollout);
   let stands = ended[state] ?? state;
   if (state === "paused") {
-    stands = rollout.pausedBy === "guardrail" ? `paused at ${percent}% by its guardrail${rollout.pauseReason ? ` (${rollout.pauseReason.replace(/^Paused by the guardrail:\s*/, "")})` : ""}` : `paused at ${percent}%`;
+    stands = rollout.pausedBy === "guardrail" ? `paused at ${percent2}% by its guardrail${rollout.pauseReason ? ` (${rollout.pauseReason.replace(/^Paused by the guardrail:\s*/, "")})` : ""}` : `paused at ${percent2}%`;
   } else if (state === "active") {
-    stands = `rolling out, at ${percent}%${next === void 0 ? "" : ` (next ${next}%)`}`;
+    stands = `rolling out, at ${percent2}%${next === void 0 ? "" : ` (next ${next}%)`}`;
   }
   const rule = running.find(({ id }) => id === rollout.id);
   if (rule && (state === "active" || state === "paused")) {
@@ -35559,7 +35882,13 @@ var approvalsWait = {
         data: { result },
         // What was done, in the request's own words.
         human: approval ? `Approved: ${approvalDone(approval).replace(/^./, (first) => first.toLowerCase())}.` : "Approved, and done.",
-        next: [{ command: `${cli()} rollouts list${appArgOf(values, appId)}` }]
+        // A release's next look is its rollouts; trusting a workflow's
+        // (manage.ts trust set) is what setup is left.
+        next: [
+          {
+            command: `${cli()} ${approval?.endpoint === "setCiTrust" ? "status" : "rollouts list"}${appArgOf(values, appId)}`
+          }
+        ]
       })
     );
   },
@@ -35582,14 +35911,1299 @@ var releaseCommands = [
   approvalsWait
 ];
 
+// src/agent/manage.ts
+var usage = (message, fix = []) => new CliError("usage", message, { exit: exitCodes.usage, fix });
+var count = (value) => value.toLocaleString("en-US");
+function limitOf(value) {
+  if (value === void 0) return {};
+  const limit = Number(value);
+  if (!Number.isInteger(limit) || limit < 1) {
+    throw usage(`--limit is a whole number, not "${String(value)}".`);
+  }
+  return { limit };
+}
+var breakdown = (by, prefix = "") => Object.entries(by ?? {}).sort(([, a], [, b]) => b - a).map(([key, value]) => `${prefix}${key}: ${count(value)}`).join(", ") || "none";
+var channelsOf = (rules) => (rules?.channels ?? []).map(({ id, inherits }) => ({
+  id,
+  inherits: inherits === "stable" ? "stable" : null
+}));
+var inheritsText = (inherits) => inherits === "stable" ? "inherits Stable" : "independent";
+function channelIdOf(given) {
+  if (!given || given === "stable" || !channelIdPattern.test(given)) {
+    throw usage(
+      given === "stable" ? "Stable is always there: name another channel, like beta." : `A channel's name is lowercase letters, numbers and hyphens (up to 32 characters), like beta${given ? `, not "${given}"` : ""}.`
+    );
+  }
+  return given;
+}
+var channelsList = {
+  name: "channels list",
+  options: appOption,
+  async run({ values }) {
+    const appId = await appIdOf(values.app);
+    const [{ rules }, builds2] = await Promise.all([
+      api("getRules", { appId }),
+      buildsOf(appId).catch(() => [])
+    ]);
+    const released = (baseline) => baseline?.buildId ? nameOf(builds2, baseline.buildId) : "nothing released";
+    const channels = rules?.channels ?? [];
+    return {
+      data: {
+        channels: channels.map((channel) => ({
+          baseline: channel.baseline ?? null,
+          id: channel.id,
+          inherits: channel.inherits === "stable" ? "stable" : null
+        })),
+        stable: { baseline: rules?.baseline ?? null }
+      },
+      human: [
+        `${"stable".padEnd(16)} ${"where new installs start".padEnd(26)} ${released(rules?.baseline)}`,
+        ...channels.map(
+          (channel) => `${channel.id.padEnd(16)} ${inheritsText(channel.inherits === "stable" ? "stable" : null).padEnd(26)} ${released(channel.baseline)}`
+        )
+      ].join("\n"),
+      next: channels.length ? [] : [
+        {
+          command: `${cli()} channels set beta${appArgOf(values, appId)}`,
+          why: "add a channel that also gets Stable\u2019s releases"
+        }
+      ]
+    };
+  },
+  summary: "List the app's channels and what each one's installs get",
+  usage: "todesktop channels list [--app ID]"
+};
+var channelsSet = {
+  name: "channels set",
+  options: {
+    ...appOption,
+    "independent": { type: "boolean" },
+    "inherits-stable": { type: "boolean" }
+  },
+  async run(context) {
+    const { args, values } = context;
+    const id = channelIdOf(args[0]);
+    if (values.independent && values["inherits-stable"]) {
+      throw usage("Give --inherits-stable or --independent, not both.");
+    }
+    const appId = await appIdOf(values.app);
+    const appArg = appArgOf(values, appId);
+    const current = channelsOf((await api("getRules", { appId })).rules);
+    const existing = current.find((channel2) => channel2.id === id);
+    const chosen = values.independent || values["inherits-stable"];
+    const inherits = values.independent ? null : "stable";
+    if (existing && (!chosen || existing.inherits === inherits)) {
+      return {
+        data: { changed: false, channel: existing, channels: current },
+        human: `${id} is already a channel (${inheritsText(existing.inherits)}).`,
+        next: chosen ? [] : [
+          {
+            command: `${cli()} channels set ${id} ${existing.inherits === "stable" ? "--independent" : "--inherits-stable"}${appArg}`,
+            why: existing.inherits === "stable" ? "so it gets only what is released to it" : "so it also gets Stable\u2019s releases"
+          }
+        ]
+      };
+    }
+    const channel = { id, inherits };
+    const channels = existing ? current.map((each) => each.id === id ? channel : each) : [...current, channel];
+    return change(
+      context,
+      appId,
+      "setChannels",
+      { channels },
+      (result) => ({
+        data: { changed: true, channel, channels, ...result },
+        human: existing ? `${id} is now ${inherits === "stable" ? "a channel that inherits Stable" : "independent"}.` : `Channel ${id} added (${inheritsText(inherits)}).`,
+        next: [
+          {
+            command: `${cli()} release BUILD --channel ${id}${appArg}`,
+            why: "release a build to it"
+          }
+        ]
+      })
+    );
+  },
+  summary: "Add a channel (it also gets Stable\u2019s releases unless --independent), or change whether one inherits Stable",
+  usage: "todesktop channels set CHANNEL [--inherits-stable | --independent] [--app ID]"
+};
+var channelsRemove = {
+  name: "channels remove",
+  options: appOption,
+  async run(context) {
+    const { args, values } = context;
+    const id = channelIdOf(args[0]);
+    const appId = await appIdOf(values.app);
+    const appArg = appArgOf(values, appId);
+    const current = channelsOf((await api("getRules", { appId })).rules);
+    if (!current.some((channel) => channel.id === id)) {
+      throw new CliError("not-found", `${appId} has no channel ${id}.`, {
+        fix: [{ command: `${cli()} channels list${appArg}` }]
+      });
+    }
+    const channels = current.filter((channel) => channel.id !== id);
+    return change(
+      context,
+      appId,
+      "setChannels",
+      { channels },
+      (result) => ({
+        data: { channels, removed: id, ...result },
+        human: `Channel ${id} removed.`,
+        next: []
+      })
+    );
+  },
+  summary: "Remove a channel (one with a rollout or rollback still running can\u2019t be)",
+  usage: "todesktop channels remove CHANNEL [--app ID]"
+};
+var trustShow = {
+  name: "trust show",
+  options: appOption,
+  async run({ values }) {
+    const appId = await appIdOf(values.app);
+    const { app } = await api("getApp", { appId });
+    const trusted = trustedOf(app);
+    return {
+      data: { trusted: trusted ?? null, url: appUrl(appId) },
+      human: trusted ? `GitHub Actions runs of ${describeTarget(trusted)} may upload builds.
+  refs: ${trusted.refs.join(", ")}` : "No workflow is trusted to upload builds yet.",
+      next: trusted ? [] : [
+        {
+          command: `${cli()} trust set --repository OWNER/REPO --refs "refs/tags/v*"${appArgOf(values, appId)}`,
+          why: "asks for your approval in the dashboard"
+        }
+      ]
+    };
+  },
+  summary: "Show the repository and refs whose workflows may upload builds",
+  usage: "todesktop trust show [--app ID]"
+};
+var trustSet = {
+  name: "trust set",
+  options: {
+    ...appOption,
+    refs: { type: "string" },
+    repository: { type: "string" }
+  },
+  async run(context) {
+    const { values } = context;
+    const appId = await appIdOf(values.app);
+    const appArg = appArgOf(values, appId);
+    const here = values.repository && values.refs ? {} : await trustTargetHere(appId).catch(() => ({}));
+    const repository = values.repository ?? here.repository;
+    const refs = typeof values.refs === "string" ? values.refs.split(",").map((ref) => ref.trim()).filter(Boolean) : here.refs;
+    if (!repository || !/^[\w.-]+\/[\w.-]+$/.test(repository)) {
+      throw usage(
+        repository ? `--repository is OWNER/REPO, not "${repository}".` : "Name the GitHub repository: --repository OWNER/REPO (run in the app\u2019s folder, its origin is used)."
+      );
+    }
+    const bad = refs?.find((ref) => !isTrustRef(ref));
+    if (!refs?.length || bad !== void 0) {
+      throw usage(
+        bad === void 0 ? 'Name the refs its workflow runs on: --refs "refs/tags/v*,refs/heads/todesktop-test".' : `"${bad}" isn't a ref that can be trusted: use a full ref, optionally ending in *, like refs/tags/v* or refs/heads/main.`
+      );
+    }
+    return change(
+      context,
+      appId,
+      "setCiTrust",
+      { refs, repository },
+      ({ allow }) => ({
+        data: { trusted: allow[0] ?? { refs, repository } },
+        human: `GitHub Actions runs of ${describeTarget(allow[0] ?? { refs, repository })} may upload builds.`,
+        next: [
+          { command: `${cli()} status${appArg}`, why: "what setup is left" }
+        ]
+      })
+    );
+  },
+  summary: "Set the repository and refs whose workflows may upload builds, in place of what was trusted (trusting more asks for your approval)",
+  usage: "todesktop trust set [--repository OWNER/REPO] [--refs REF,REF] [--app ID]"
+};
+var releasesLog = {
+  name: "releases log",
+  options: {
+    ...appOption,
+    limit: { type: "string" },
+    page: { type: "string" }
+  },
+  async run({ values }) {
+    const appId = await appIdOf(values.app);
+    const [{ events, nextPageToken }, builds2] = await Promise.all([
+      api(
+        "listReleaseEvents",
+        {
+          appId,
+          ...limitOf(values.limit),
+          ...values.page ? { pageToken: values.page } : {}
+        }
+      ),
+      buildsOf(appId).catch(() => [])
+    ]);
+    return {
+      data: { events, ...nextPageToken ? { nextPageToken } : {} },
+      human: events.length ? events.map(
+        (event) => [
+          event.at,
+          event.kind.padEnd(10),
+          event.buildId ? nameOf(builds2, event.buildId) : "",
+          event.channel ? `on ${event.channel}` : "",
+          event.by ? `by ${event.by}` : "",
+          event.reason ? `(${event.reason})` : ""
+        ].filter(Boolean).join("  ")
+      ).join("\n") : "Nothing has been released yet.",
+      next: nextPageToken ? [
+        {
+          command: `${cli()} releases log --page ${nextPageToken}${values.limit ? ` --limit ${String(values.limit)}` : ""}${appArgOf(values, appId)}`,
+          why: "older entries"
+        }
+      ] : []
+    };
+  },
+  summary: "Show the release log, newest first: releases, rollouts, rollbacks, freezes and who did each",
+  usage: "todesktop releases log [--limit N] [--page TOKEN] [--app ID]"
+};
+var requestsOpen = {
+  name: "requests open",
+  options: { ...appOption, note: { type: "string" } },
+  async run(context) {
+    const { args, values } = context;
+    const appId = await appIdOf(values.app);
+    const appArg = appArgOf(values, appId);
+    const build2 = await buildOf(appId, args[0], appArg);
+    return change(
+      context,
+      appId,
+      "requestRelease",
+      {
+        buildId: build2.buildId,
+        ...values.note ? { note: values.note } : {}
+      },
+      ({ request }) => ({
+        data: {
+          request,
+          url: `${appUrl(appId)}/builds/${build2.buildId}`
+        },
+        human: `Asked for ${build2.name} to be released. Whoever can release this app is emailed, and releases it or declines.`,
+        next: [
+          {
+            command: `${cli()} requests withdraw ${build2.buildId}${appArg}`,
+            why: "to take it back"
+          }
+        ]
+      })
+    );
+  },
+  summary: "Ask for a build to be released, by someone who can release the app",
+  usage: "todesktop requests open [BUILD | latest] [--note TEXT] [--app ID]"
+};
+var requestsWithdraw = {
+  name: "requests withdraw",
+  options: appOption,
+  async run(context) {
+    const { args, values } = context;
+    const appId = await appIdOf(values.app);
+    const build2 = await buildOf(appId, args[0], appArgOf(values, appId));
+    return change(
+      context,
+      appId,
+      "cancelReleaseRequest",
+      { buildId: build2.buildId },
+      ({ request }) => ({
+        data: { request },
+        human: `Withdrew your request to release ${build2.name}.`,
+        next: []
+      })
+    );
+  },
+  summary: "Withdraw your request for a build to be released",
+  usage: "todesktop requests withdraw [BUILD | latest] [--app ID]"
+};
+var requestsDecline = {
+  name: "requests decline",
+  options: { ...appOption, reason: { type: "string" } },
+  async run(context) {
+    const { args, values } = context;
+    if (!args[0]) {
+      throw usage(
+        "Name the build whose request to decline: requests decline BUILD."
+      );
+    }
+    const appId = await appIdOf(values.app);
+    const build2 = await buildOf(appId, args[0], appArgOf(values, appId));
+    return change(
+      context,
+      appId,
+      "declineReleaseRequest",
+      {
+        buildId: build2.buildId,
+        ...values.reason ? { reason: values.reason } : {}
+      },
+      ({ request }) => ({
+        data: { request },
+        human: `Declined the request to release ${build2.name}. Whoever asked is emailed${values.reason ? ", with your reason" : ""}.`,
+        next: []
+      })
+    );
+  },
+  summary: "Decline someone's request for a build to be released",
+  usage: "todesktop requests decline BUILD [--reason TEXT] [--app ID]"
+};
+var hooksUrl = (appId) => `${appUrl(appId)}/settings/hooks`;
+function hookState(hook) {
+  if (hook.state === "off" && hook.offReason) {
+    return `off (${hook.offReason})`;
+  }
+  return hook.failingSince ? `${hook.state}, failing since ${hook.failingSince}` : hook.state;
+}
+function hookLine(hook) {
+  return [
+    hook.name,
+    hook.kind === "github" ? `GitHub ${hook.repository ?? ""}`.trim() : hook.url ?? "",
+    hookState(hook),
+    hook.events.join(","),
+    hook.id
+  ].join("  ");
+}
+function deliveryLine(delivery) {
+  const last = delivery.attempts.at(-1);
+  let answered2 = "";
+  if (last?.status !== void 0) answered2 = ` (${last.status})`;
+  else if (last?.error) answered2 = ` (${last.error})`;
+  return [
+    delivery.at,
+    delivery.type,
+    `${delivery.state}${answered2}`,
+    delivery.summary,
+    delivery.id
+  ].join("  ");
+}
+var hooksList = {
+  name: "hooks list",
+  options: appOption,
+  async run({ values }) {
+    const appId = await appIdOf(values.app);
+    const { hooks: hooks2 } = await api("listHooks", { appId });
+    const [first] = hooks2;
+    return {
+      data: { hooks: hooks2, url: hooksUrl(appId) },
+      human: hooks2.length ? hooks2.map(hookLine).join("\n") : `No hooks. Add one in the dashboard: ${hooksUrl(appId)}`,
+      next: first ? [
+        {
+          command: `${cli()} hooks deliveries --hook ${first.id}${appArgOf(values, appId)}`,
+          why: "what was sent to it, and how it answered"
+        }
+      ] : []
+    };
+  },
+  summary: "List the app's hooks (webhooks and GitHub events) and whether each is delivering",
+  usage: "todesktop hooks list [--app ID]"
+};
+var hooksDeliveries = {
+  name: "hooks deliveries",
+  options: {
+    ...appOption,
+    build: { type: "string" },
+    hook: { type: "string" },
+    limit: { type: "string" }
+  },
+  async run({ values }) {
+    const appId = await appIdOf(values.app);
+    const appArg = appArgOf(values, appId);
+    const buildId = values.build ? await buildIdOf(appId, values.build, appArg) : void 0;
+    const { deliveries } = await api(
+      "listHookDeliveries",
+      {
+        appId,
+        ...buildId ? { buildId } : {},
+        ...values.hook ? { hookId: values.hook } : {},
+        ...limitOf(values.limit)
+      }
+    );
+    const failed = deliveries.find(({ state }) => state === "failed");
+    const [first] = deliveries;
+    return {
+      data: { deliveries },
+      human: deliveries.length ? deliveries.map(deliveryLine).join("\n") : "Nothing has been sent.",
+      next: [
+        ...first ? [
+          {
+            command: `${cli()} hooks delivery ${(failed ?? first).id}${appArg}`,
+            why: "the event that was sent, and each attempt"
+          }
+        ] : [],
+        ...failed ? [
+          {
+            command: `${cli()} hooks resend ${failed.id}${appArg}`,
+            why: "send it again once the endpoint is fixed"
+          }
+        ] : []
+      ]
+    };
+  },
+  summary: "List what was sent to the hooks, newest first: to one hook, about one build, or all",
+  usage: "todesktop hooks deliveries [--hook ID] [--build BUILD] [--limit N] [--app ID]"
+};
+function deliveryIdOf(given, command) {
+  if (!given) {
+    throw usage(`Name the delivery: hooks ${command} ID.`, [
+      { command: `${cli()} hooks deliveries`, why: "lists them" }
+    ]);
+  }
+  return given;
+}
+var hooksDelivery = {
+  name: "hooks delivery",
+  options: appOption,
+  async run({ args, values }) {
+    const deliveryId = deliveryIdOf(args[0], "delivery");
+    const appId = await appIdOf(values.app);
+    const found = await api("getHookDelivery", { appId, deliveryId });
+    const { delivery, event } = found;
+    return {
+      data: found,
+      human: [
+        deliveryLine(delivery),
+        ...delivery.attempts.map((attempt) => {
+          const answer = attempt.status === void 0 ? attempt.error ?? "no answer" : `HTTP ${attempt.status}`;
+          return `  ${attempt.at}  ${answer} in ${attempt.ms} ms${attempt.body ? `
+    ${attempt.body}` : ""}`;
+        }),
+        event ? `Event:
+${JSON.stringify(event, null, 2)}` : "The event is no longer kept."
+      ].join("\n"),
+      next: delivery.state === "delivered" ? [] : [
+        {
+          command: `${cli()} hooks resend ${delivery.id}${appArgOf(values, appId)}`,
+          why: delivery.state === "waiting" ? "try it now instead of at its next retry" : "send it again"
+        }
+      ]
+    };
+  },
+  summary: "Show one delivery: the event that was sent, and each attempt",
+  usage: "todesktop hooks delivery ID [--app ID]"
+};
+var sent = (delivery, appArg) => ({
+  data: { delivery },
+  human: deliveryLine(delivery),
+  next: [
+    {
+      command: `${cli()} hooks delivery ${delivery.id}${appArg}`,
+      why: "each attempt, and what the endpoint answered"
+    },
+    // The endpoint didn't take it: once it's fixed, the same event again.
+    ...delivery.state === "delivered" ? [] : [
+      {
+        command: `${cli()} hooks resend ${delivery.id}${appArg}`,
+        why: "send it again once the endpoint is fixed"
+      }
+    ]
+  ]
+});
+var hooksTest = {
+  name: "hooks test",
+  options: appOption,
+  async run(context) {
+    const { args, values } = context;
+    const appId = await appIdOf(values.app);
+    const appArg = appArgOf(values, appId);
+    let [hookId] = args;
+    if (!hookId) {
+      const { hooks: hooks2 } = await api("listHooks", { appId });
+      if (hooks2.length !== 1) {
+        throw usage(
+          hooks2.length ? `${appId} has ${hooks2.length} hooks: name one.` : `${appId} has no hooks. Add one in the dashboard: ${hooksUrl(appId)}`,
+          hooks2.length ? [{ command: `${cli()} hooks list${appArg}` }] : []
+        );
+      }
+      hookId = hooks2[0].id;
+    }
+    return change(
+      context,
+      appId,
+      "sendHookTest",
+      { hookId },
+      ({ delivery }) => sent(delivery, appArg)
+    );
+  },
+  summary: "Send a test event to a hook, and show how its endpoint answered",
+  usage: "todesktop hooks test [HOOK] [--app ID]"
+};
+var hooksResend = {
+  name: "hooks resend",
+  options: appOption,
+  async run(context) {
+    const { args, values } = context;
+    const deliveryId = deliveryIdOf(args[0], "resend");
+    const appId = await appIdOf(values.app);
+    const appArg = appArgOf(values, appId);
+    return change(
+      context,
+      appId,
+      "sendHookDelivery",
+      { deliveryId },
+      ({ delivery }) => sent(delivery, appArg)
+    );
+  },
+  summary: "Send a delivery again, or now when it is waiting for its next retry",
+  usage: "todesktop hooks resend DELIVERY [--app ID]"
+};
+var percent = (part, whole) => whole > 0 ? `${(part / whole * 100).toFixed(1)}%` : "no launches";
+function telemetryText(report2) {
+  const { totals } = report2;
+  return [
+    `Installs: ${count(totals.active)} active (seen in 7 days), ${count(totals.running)} running (24 hours), ${count(totals.online)} online (the last hour)`,
+    `In 7 days: ${count(totals.new7d)} new, ${count(totals.lost7d)} lost`,
+    `By build: ${breakdown(report2.byBuild, "build ")}`,
+    `By platform: ${breakdown(report2.byPlatform)}`,
+    `By channel: ${breakdown(report2.byChannel)}`,
+    `Downloads: ${count(report2.downloads?.total ?? 0)}`,
+    ...Object.entries(report2.health ?? {}).sort(([a], [b]) => Number(b) - Number(a)).map(
+      ([build2, health]) => `Build ${build2}, 7 days: ${percent(health.healthy, health.launches)} healthy of ${count(health.launches)} launches; updates ${count(health.updatesInstalled)} installed, ${count(health.updatesFailed)} failed`
+    )
+  ].join("\n");
+}
+var telemetry = {
+  name: "telemetry",
+  options: {
+    ...appOption,
+    days: { type: "string" },
+    full: { type: "boolean" }
+  },
+  async run({ values }) {
+    const appId = await appIdOf(values.app);
+    const days = values.days === void 0 ? void 0 : Number(values.days);
+    if (days !== void 0 && (!Number.isInteger(days) || days < 1 || days > 90)) {
+      throw usage(`--days is 1 to 90, not "${String(values.days)}".`);
+    }
+    const report2 = await api("getTelemetry", {
+      appId,
+      ...days === void 0 ? {} : { days }
+    });
+    const { history: _history, ...brief } = report2;
+    return {
+      data: {
+        ...values.full ? report2 : brief,
+        url: `${appUrl(appId)}/analytics`
+      },
+      human: telemetryText(report2),
+      next: values.full ? [] : [
+        {
+          command: `${cli()} telemetry --full${appArgOf(values, appId)}`,
+          why: "with the last hour, a point every 5 seconds"
+        }
+      ]
+    };
+  },
+  summary: "Show the app's installs, launches and update results: by build, platform, channel and day (Analytics)",
+  usage: "todesktop telemetry [--days N] [--full] [--app ID]"
+};
+var installs2 = {
+  name: "installs",
+  options: { ...appOption, full: { type: "boolean" } },
+  async run({ values }) {
+    const appId = await appIdOf(values.app);
+    const { history, ...counts } = await api("getPopulation", {
+      appId
+    });
+    const runningByBuild = history.at(-1)?.byBuild;
+    const brief = { ...counts, ...runningByBuild && { runningByBuild } };
+    return {
+      data: values.full ? { ...brief, history } : brief,
+      human: [
+        `${counts.active === null ? "Active installs" : `${count(counts.active)} active installs`} (seen in the last 7 days), by build:`,
+        `  ${breakdown(counts.byBuild, "build ")}`,
+        ...runningByBuild ? [
+          "Running in the last 24 hours, by build:",
+          `  ${breakdown(runningByBuild, "build ")}`
+        ] : []
+      ].join("\n"),
+      next: [
+        {
+          command: `${cli()} telemetry${appArgOf(values, appId)}`,
+          why: "health, platforms, channels and history"
+        }
+      ]
+    };
+  },
+  summary: "Show how many installs are on each build: active (seen in 7 days) and running (24 hours); --full adds the last hour",
+  usage: "todesktop installs [--full] [--app ID]"
+};
+var buildsContents = {
+  name: "builds contents",
+  options: {
+    ...appOption,
+    full: { type: "boolean" },
+    target: { type: "string" }
+  },
+  async run({ args, values }) {
+    const appId = await appIdOf(values.app);
+    const appArg = appArgOf(values, appId);
+    const buildId = await buildIdOf(appId, args[0], appArg);
+    let target = values.target;
+    if (target !== void 0 && !/^[a-z]+_[a-z0-9]+$/.test(target)) {
+      throw usage(`--target is like linux_x64, not "${target}".`);
+    }
+    if (!target) {
+      const { build: build2 } = await api("getBuild", {
+        appId,
+        buildId
+      });
+      const targets = Object.keys(build2.contents ?? {});
+      if (targets.length !== 1) {
+        return {
+          data: { buildId, contents: build2.contents ?? {}, targets },
+          human: targets.length ? `${buildId} lists the contents of ${targets.join(", ")}: name one with --target.` : `${buildId} has no contents listed.`,
+          next: targets.map((each) => ({
+            command: `${cli()} builds contents ${buildId} --target ${each}${appArg}`
+          }))
+        };
+      }
+      [target] = targets;
+    }
+    const manifest = await api("getBuildContents", {
+      appId,
+      buildId,
+      target
+    });
+    if (!manifest) {
+      throw new CliError(
+        "not-found",
+        `${buildId} has no contents listed for ${target}.`,
+        { fix: [{ command: `${cli()} builds contents ${buildId}${appArg}` }] }
+      );
+    }
+    const size = manifest.files.reduce((sum, file3) => sum + file3.size, 0);
+    return {
+      data: values.full ? manifest : {
+        ...manifest,
+        // Each file's hash and what its binary links against: --full.
+        files: manifest.files.map(({ path: path15, size: bytes }) => ({
+          path: path15,
+          size: bytes
+        }))
+      },
+      human: [
+        `${buildId} ${target}: ${count(manifest.files.length)} files, ${count(size)} bytes`,
+        ...manifest.files.map(
+          (file3) => `${String(file3.size).padStart(12)}  ${file3.path}`
+        )
+      ].join("\n"),
+      next: values.full ? [] : [
+        {
+          command: `${cli()} builds contents ${buildId} --target ${target} --full${appArg}`,
+          why: "each file\u2019s SHA-256, and what Linux binaries link against"
+        }
+      ]
+    };
+  },
+  summary: "List the files in a build\u2019s app for one target, with their sizes (--full: hashes and what Linux binaries need)",
+  usage: "todesktop builds contents [BUILD | latest] [--target linux_x64] [--full] [--app ID]"
+};
+var buildsCompare = {
+  name: "builds compare",
+  options: appOption,
+  async run({ args, values }) {
+    if (!args[0]) {
+      throw usage(
+        "Name the build to compare from: builds compare BASE [HEAD] (HEAD is the latest build unless given)."
+      );
+    }
+    const appId = await appIdOf(values.app);
+    const appArg = appArgOf(values, appId);
+    const [base, head2] = await Promise.all([
+      buildOf(appId, args[0], appArg),
+      buildOf(appId, args[1], appArg)
+    ]);
+    const compared = await api("getBuildCompare", {
+      appId,
+      base: base.buildId,
+      head: head2.buildId
+    });
+    const url2 = `${appUrl(appId)}/builds/${head2.buildId}?tab=compare`;
+    const between = `${base.name} \u2192 ${head2.name}`;
+    return {
+      data: {
+        base: base.buildId,
+        head: head2.buildId,
+        ...compared,
+        // GitHub's page of exactly this comparison; `url` is the build's
+        // page in the dashboard, which opens on its own choice of base.
+        ..."url" in compared ? { compareUrl: compared.url } : {},
+        url: url2
+      },
+      human: "reason" in compared ? `${between}: ${compared.reason}` : [
+        `${between}: ${compared.aheadBy} commit${compared.aheadBy === 1 ? "" : "s"} ahead, ${compared.behindBy} behind (${compared.repository})`,
+        ...compared.commits.map(
+          (commit) => `  ${commit.sha.slice(0, 7)}  ${commit.message.split("\n")[0]}  (${commit.author})`
+        ),
+        `${compared.files.length} file${compared.files.length === 1 ? "" : "s"} changed`,
+        ...compared.files.map(
+          (file3) => `  ${file3.status.padEnd(9)} +${file3.additions} -${file3.deletions}  ${file3.name}`
+        ),
+        compared.url
+      ].join("\n"),
+      next: []
+    };
+  },
+  summary: "Show the commits and files that changed between two builds (needs GitHub connected)",
+  usage: "todesktop builds compare BASE [HEAD | latest] [--app ID]"
+};
+var manageCommands = [
+  buildsContents,
+  buildsCompare,
+  channelsList,
+  channelsSet,
+  channelsRemove,
+  trustShow,
+  trustSet,
+  releasesLog,
+  requestsOpen,
+  requestsWithdraw,
+  requestsDecline,
+  hooksList,
+  hooksDeliveries,
+  hooksDelivery,
+  hooksTest,
+  hooksResend,
+  telemetry,
+  installs2
+];
+
+// src/agent/testing.ts
+import process12 from "node:process";
+import { text as readText3 } from "node:stream/consumers";
+var usage2 = (message) => new CliError("usage", message, { exit: exitCodes.usage });
+var listOf2 = (value) => typeof value === "string" ? value.split(",").map((item) => item.trim()).filter(Boolean) : void 0;
+function labMachinesOf(value) {
+  const machines = listOf2(value);
+  if (machines?.length === 0) {
+    throw usage2(
+      "--machines names no machine. Give their IDs (lab show lists them), or leave it out for every machine in the lab."
+    );
+  }
+  return machines;
+}
+function refusedWith(error46, codes, fix) {
+  if (error46 instanceof CliError && codes.includes(error46.code)) {
+    throw new CliError(error46.code, error46.message, {
+      details: error46.details,
+      ...error46.docs ? { docs: error46.docs } : {},
+      exit: error46.exit,
+      fix
+    });
+  }
+  throw error46;
+}
+var smokeRun = {
+  name: "smoke run",
+  options: appOption,
+  async run(context) {
+    const { args, values } = context;
+    const appId = await appIdOf(values.app);
+    const appArg = appArgOf(values, appId);
+    const build2 = await buildOf(appId, args[0], appArg);
+    return change(
+      context,
+      appId,
+      "runSmokeTest",
+      { buildId: build2.buildId },
+      (result) => ({
+        data: { buildId: build2.buildId, ...result },
+        human: `A smoke test of ${build2.name} is starting.`,
+        next: [
+          {
+            command: `${cli()} builds wait ${build2.buildId} --until smoke${appArg}`,
+            why: "wait for its result"
+          },
+          {
+            command: `${cli()} smoke show ${build2.buildId}${appArg}`,
+            why: "what it tested, and what it found"
+          }
+        ]
+      })
+    ).catch(
+      (error46) => (
+        // Not finished building, or a run already going: what's there now.
+        refusedWith(
+          error46,
+          ["failed-precondition"],
+          [
+            {
+              command: `${cli()} smoke show ${build2.buildId}${appArg}`,
+              why: "the run it has now"
+            }
+          ]
+        )
+      )
+    );
+  },
+  summary: "Run a build's smoke test, again or for the first time",
+  usage: "todesktop smoke run [BUILD | latest] [--app ID]"
+};
+function settingsOf(app) {
+  const stored = app.smokeTests ?? {};
+  return {
+    ...defaultSmokeSettings,
+    ...stored,
+    limits: { ...defaultSmokeLimits, ...stored.limits }
+  };
+}
+var machineName = (id) => smokeMachines.find((machine) => machine.id === id)?.name ?? id;
+function settingsText(settings) {
+  const { limits } = settings;
+  return [
+    `Smoke tests: ${settings.enabled ? "on" : "off"}`,
+    `When a test fails: ${settings.blockOnFailure ? "block release" : "warn only"}`,
+    `Machines: ${settings.machines ? settings.machines.map(machineName).join(", ") || "none" : "the default for each platform"}`,
+    `Warnings: memory more than ${limits.memoryPercent}%, launch time more than ${limits.launchPercent}%, healthy within ${limits.healthySeconds} s`
+  ].join("\n");
+}
+function switchOf(flag, value) {
+  if (value === void 0) return void 0;
+  if (value === "on" || value === "true") return true;
+  if (value === "off" || value === "false") return false;
+  throw usage2(`--${flag} is on or off, not "${String(value)}".`);
+}
+function numberOf(flag, value) {
+  if (value === void 0) return void 0;
+  const number4 = Number(value);
+  if (value === "" || !Number.isFinite(number4)) {
+    throw usage2(`--${flag} is a number, not "${String(value)}".`);
+  }
+  return number4;
+}
+var smokeSettings = {
+  name: "smoke settings",
+  options: {
+    ...appOption,
+    "healthy-seconds": { type: "string" },
+    "launch-percent": { type: "string" },
+    "machines": { type: "string" },
+    "memory-percent": { type: "string" },
+    "on-failure": { type: "string" },
+    "tests": { type: "string" }
+  },
+  async run(context) {
+    const { values } = context;
+    const appId = await appIdOf(values.app);
+    const appArg = appArgOf(values, appId);
+    const url2 = `${appUrl(appId)}/settings/smoke-tests`;
+    const enabled = switchOf("tests", values.tests);
+    const onFailure = values["on-failure"];
+    if (onFailure !== void 0 && onFailure !== "block" && onFailure !== "warn") {
+      throw usage2(`--on-failure is block or warn, not "${String(onFailure)}".`);
+    }
+    const limits = {
+      healthySeconds: numberOf("healthy-seconds", values["healthy-seconds"]),
+      launchPercent: numberOf("launch-percent", values["launch-percent"]),
+      memoryPercent: numberOf("memory-percent", values["memory-percent"])
+    };
+    const given = Object.fromEntries(
+      Object.entries(limits).filter(([, value]) => value !== void 0)
+    );
+    const machines = listOf2(values.machines);
+    if (machines) {
+      const unknown2 = machines.find(
+        (id) => id !== "default" && !smokeMachines.some((machine) => machine.id === id)
+      );
+      if (unknown2 !== void 0 || machines.length === 0 || // "default" with others would drop the others without saying so.
+      machines.includes("default") && machines.length > 1) {
+        throw usage2(
+          `--machines is "default" or some of ${smokeMachines.map(({ id }) => id).join(", ")}, not "${unknown2 ?? String(values.machines)}".`
+        );
+      }
+    }
+    const input = {
+      ...enabled === void 0 ? {} : { enabled },
+      ...onFailure === void 0 ? {} : { blockOnFailure: onFailure === "block" },
+      ...Object.keys(given).length ? { limits: given } : {},
+      ...machines ? { machines: machines.includes("default") ? null : machines } : {}
+    };
+    const read = async () => settingsOf((await api("getApp", { appId })).app);
+    if (Object.keys(input).length === 0) {
+      const settings2 = await read();
+      return {
+        data: { settings: settings2, url: url2 },
+        human: settingsText(settings2),
+        next: settings2.enabled ? [] : [
+          {
+            command: `${cli()} smoke settings --tests on${appArg}`,
+            why: "test every new build"
+          }
+        ]
+      };
+    }
+    const outcome = await change(
+      context,
+      appId,
+      "setSmokeSettings",
+      input,
+      ({ saved }) => ({
+        data: { saved, url: url2 },
+        human: `Saved: ${saved.join(", ")}.`,
+        next: []
+      })
+    );
+    if (outcome.needs) return outcome;
+    const settings = await read().catch(() => void 0);
+    return settings ? {
+      ...outcome,
+      data: { ...outcome.data, settings },
+      human: `Saved.
+${settingsText(settings)}`
+    } : outcome;
+  },
+  summary: "Show the app's smoke-test settings, or change them: on or off, what a failed test does, machines, warning limits",
+  usage: "todesktop smoke settings [--tests on|off] [--on-failure block|warn] [--machines default|ID,ID] [--memory-percent N] [--launch-percent N] [--healthy-seconds N] [--app ID]"
+};
+var variableLine = (variable) => `${variable.name.padEnd(24)} ${variable.encrypted ? "(encrypted)" : variable.value ?? ""}`;
+function variableNameOf(given) {
+  if (!given || !testVariableNamePattern.test(given)) {
+    throw usage2(
+      `A variable's name is capital letters, digits and underscores, starting with a letter (like LOGIN_EMAIL)${given ? `, not "${given}"` : ""}.`
+    );
+  }
+  return given;
+}
+var variablesList = {
+  name: "variables list",
+  options: appOption,
+  async run({ values }) {
+    const appId = await appIdOf(values.app);
+    const found = await api("listTestVariables", { appId });
+    return {
+      data: found,
+      human: found.variables.length ? found.variables.map(variableLine).join("\n") : "No test variables.",
+      next: found.variables.length ? [] : [
+        {
+          command: `${cli()} variables set NAME VALUE${appArgOf(values, appId)}`,
+          why: "a step names it as {{vars.NAME}}"
+        }
+      ]
+    };
+  },
+  summary: "List the app's test variables (an encrypted one's value is never shown)",
+  usage: "todesktop variables list [--app ID]"
+};
+var variablesSet = {
+  name: "variables set",
+  options: {
+    ...appOption,
+    encrypted: { type: "boolean" },
+    plain: { type: "boolean" }
+  },
+  async run(context) {
+    const { args, values } = context;
+    const name = variableNameOf(args[0]);
+    if (values.encrypted && values.plain) {
+      throw usage2("Give --encrypted or --plain, not both.");
+    }
+    if (args.length !== 2) {
+      throw usage2(
+        `Give the name and the value: variables set ${name} VALUE (or - to read the value from stdin).`
+      );
+    }
+    const value = args[1] === "-" ? (await readText3(process12.stdin)).replace(/\r?\n$/, "") : args[1];
+    if (!value) throw usage2("A variable needs a value.");
+    const appId = await appIdOf(values.app);
+    let encrypted;
+    if (values.encrypted) encrypted = true;
+    else if (values.plain) encrypted = false;
+    else {
+      const { variables } = await api("listTestVariables", {
+        appId
+      });
+      encrypted = variables.find((each) => each.name === name)?.encrypted ?? encryptedByDefault(name);
+    }
+    return change(
+      context,
+      appId,
+      "setTestVariable",
+      { encrypted, name, value },
+      ({ variable }) => ({
+        data: { variable },
+        human: `${variable.name} saved${variable.encrypted ? ", encrypted: its value is never shown again" : ""}. Steps name it as {{vars.${variable.name}}}.`,
+        next: []
+      })
+    );
+  },
+  summary: "Add a test variable or replace its value (a new one is encrypted when its name says password, token, key, secret or PIN, unless --plain; one that exists stays as it was)",
+  usage: "todesktop variables set NAME VALUE|- [--encrypted | --plain] [--app ID]"
+};
+var variablesDelete = {
+  name: "variables delete",
+  options: appOption,
+  async run(context) {
+    const { args, values } = context;
+    const name = variableNameOf(args[0]);
+    const appId = await appIdOf(values.app);
+    return change(
+      context,
+      appId,
+      "deleteTestVariable",
+      { name },
+      (result) => ({
+        data: { name, ...result },
+        human: `${name} deleted. Steps that name it fail until it's set again.`,
+        next: []
+      })
+    );
+  },
+  summary: "Delete a test variable",
+  usage: "todesktop variables delete NAME [--app ID]"
+};
+var isOpen = (run4) => Boolean(run4 && !run4.finishedAt && !run4.lab?.endedAt);
+function commandLines(command, run4) {
+  const words = [
+    command.do ? `do: ${command.do}` : "",
+    command.expect ? `expect: ${command.expect}` : ""
+  ].filter(Boolean).join("; ");
+  return [
+    `  ${command.index + 1}. ${words}`,
+    ...Object.entries(command.machines).flatMap(([id, step]) => {
+      const name = run4.machines.find((result) => result.machine.id === id)?.machine.name ?? machineName(id);
+      return [
+        `     ${name}: ${step.status}${step.observed ? `. ${step.observed}` : ""}`,
+        // A URL once the run's file names are (withFileUrls()).
+        ...step.screenshot && /^https?:/.test(step.screenshot) ? [`       screen: ${step.screenshot}`] : []
+      ];
+    })
+  ];
+}
+function labText(name, run4, url2) {
+  if (!run4) return `${name} has had no App lab.`;
+  const { lab } = run4;
+  const open3 = isOpen(run4);
+  let state = "open";
+  if (!open3) state = `ended${lab?.ended ? ` (${lab.ended})` : ""}`;
+  else if (lab) {
+    state = `open until ${lab.idleAt} unless a command is sent or it's kept open (${lab.expiresAt} at the latest)`;
+  }
+  return [
+    `App lab of ${name}: ${state}`,
+    ...run4.machines.map((result) => {
+      const app = open3 && result.labApp ? `, app ${result.labApp.status}${result.labApp.error ? ` (${result.labApp.error})` : ""}` : "";
+      const left = lab?.left?.[result.machine.id];
+      return `  ${result.machine.name} (${result.machine.id}): ${left ? `left (${left})` : result.status}${app}`;
+    }),
+    ...lab?.commands.length ? [
+      "Commands:",
+      ...lab.commands.flatMap((each) => commandLines(each, run4))
+    ] : [],
+    `Watch its screens: ${url2}`
+  ].join("\n");
+}
+function labNext(run4, build2, appArg) {
+  if (!isOpen(run4)) {
+    return [
+      {
+        command: `${cli()} lab start ${build2}${appArg}`,
+        why: "install the build on a machine per platform and open a lab"
+      }
+    ];
+  }
+  return [
+    {
+      command: `${cli()} lab send ${build2} --do "WHAT TO DO" --expect "WHAT TO SEE"${appArg}`,
+      why: "a command in plain English, carried out on every machine"
+    },
+    {
+      command: `${cli()} lab show ${build2}${appArg}`,
+      why: "what each machine did and saw"
+    },
+    { command: `${cli()} lab end ${build2}${appArg}`, why: "when done" }
+  ];
+}
+async function labTarget({
+  args,
+  values
+}) {
+  const appId = await appIdOf(values.app);
+  const appArg = appArgOf(values, appId);
+  const build2 = await buildOf(appId, args[0], appArg);
+  return {
+    appArg,
+    appId,
+    buildId: build2.buildId,
+    name: build2.name,
+    url: `${appUrl(appId)}/builds/${build2.buildId}?tab=lab`
+  };
+}
+function labOutcome(target, given, extra, said) {
+  const run4 = given ? withFileUrls(given, extra.filesUrl) : given;
+  const text3 = labText(target.name, run4, target.url);
+  return {
+    data: { buildId: target.buildId, ...extra, run: run4, url: target.url },
+    human: said ? `${said}
+${text3}` : text3,
+    next: labNext(run4, target.buildId, target.appArg)
+  };
+}
+var withLabStart = (error46, target) => refusedWith(
+  error46,
+  ["not-found", "failed-precondition"],
+  [
+    {
+      command: `${cli()} lab show ${target.buildId}${target.appArg}`,
+      why: "whether a lab is open, and what it did"
+    },
+    {
+      command: `${cli()} lab start ${target.buildId}${target.appArg}`,
+      why: "open one"
+    }
+  ]
+);
+var labShow = {
+  name: "lab show",
+  options: appOption,
+  async run(context) {
+    const target = await labTarget(context);
+    const { filesUrl, minutes, run: run4 } = await api("getAppLab", { appId: target.appId, buildId: target.buildId });
+    return labOutcome(target, run4, {
+      ...filesUrl ? { filesUrl } : {},
+      minutes
+    });
+  },
+  summary: "Show a build's App lab: its machines, the commands sent and what each machine saw, and today's lab minutes",
+  usage: "todesktop lab show [BUILD | latest] [--app ID]"
+};
+var labStart = {
+  name: "lab start",
+  options: { ...appOption, platforms: { type: "string" } },
+  async run(context) {
+    const platforms3 = platformsOf(
+      context.values.platforms
+    );
+    const target = await labTarget(context);
+    return change(
+      context,
+      target.appId,
+      "startAppLab",
+      { buildId: target.buildId, ...platforms3 ? { platforms: platforms3 } : {} },
+      ({ filesUrl, joined, run: run4 }) => labOutcome(
+        target,
+        run4,
+        { ...filesUrl ? { filesUrl } : {}, joined },
+        joined ? "This build already has a lab open: joined it." : "Lab opened: its machines are installing the build."
+      )
+    );
+  },
+  summary: "Open an App lab: the build installed fresh on a machine per platform, to drive with commands",
+  usage: "todesktop lab start [BUILD | latest] [--platforms mac,windows,linux] [--app ID]"
+};
+var labSend = {
+  name: "lab send",
+  options: {
+    ...appOption,
+    do: { type: "string" },
+    expect: { type: "string" },
+    machines: { type: "string" }
+  },
+  async run(context) {
+    const { values } = context;
+    const action = values.do?.trim();
+    const expect = values.expect?.trim();
+    if (!action && !expect) {
+      throw usage2(
+        'Give the command: --do "Click Sign in", --expect "The inbox is shown", or both.'
+      );
+    }
+    const machines = labMachinesOf(values.machines);
+    const target = await labTarget(context);
+    return change(
+      context,
+      target.appId,
+      "sendAppLabCommand",
+      {
+        buildId: target.buildId,
+        ...action ? { do: action } : {},
+        ...expect ? { expect } : {},
+        ...machines ? { machines } : {}
+      },
+      ({ filesUrl, run: run4 }) => labOutcome(
+        target,
+        run4,
+        filesUrl ? { filesUrl } : {},
+        "Sent. Each machine carries it out from the screen it has now."
+      )
+    ).catch((error46) => withLabStart(error46, target));
+  },
+  summary: "Send a command in plain English to the lab's machines: what to do, what to expect to see, or both",
+  usage: "todesktop lab send [BUILD | latest] [--do TEXT] [--expect TEXT] [--machines ID,ID] [--app ID]"
+};
+var labControl = (action, said, summary) => {
+  const perMachine = action !== "keep-open" && action !== "end";
+  return {
+    name: `lab ${action}`,
+    options: {
+      ...appOption,
+      ...perMachine ? { machines: { type: "string" } } : {}
+    },
+    async run(context) {
+      const machines = perMachine ? labMachinesOf(context.values.machines) : void 0;
+      const target = await labTarget(context);
+      return change(
+        context,
+        target.appId,
+        "appLabControl",
+        {
+          action,
+          buildId: target.buildId,
+          ...machines ? { machines } : {}
+        },
+        ({ filesUrl, run: run4 }) => labOutcome(
+          target,
+          run4,
+          { action, ...filesUrl ? { filesUrl } : {} },
+          said
+        )
+      ).catch((error46) => withLabStart(error46, target));
+    },
+    summary,
+    usage: `todesktop lab ${action} [BUILD | latest]${perMachine ? " [--machines ID,ID]" : ""} [--app ID]`
+  };
+};
+var testingCommands = [
+  smokeRun,
+  smokeSettings,
+  variablesList,
+  variablesSet,
+  variablesDelete,
+  labShow,
+  labStart,
+  labSend,
+  labControl(
+    "stop",
+    "Stopping the running command at its next action.",
+    "Stop the lab's running command"
+  ),
+  labControl(
+    "restart",
+    "Restarting the app, keeping its profile.",
+    "Quit and relaunch the app on the lab machines, keeping its profile"
+  ),
+  labControl(
+    "fresh-profile",
+    "Restarting the app on a fresh profile.",
+    "Quit the app, wipe its profile and relaunch it"
+  ),
+  labControl(
+    "keep-open",
+    "Kept open: its idle time starts again.",
+    "Keep an idle lab open"
+  ),
+  labControl("end", "Lab ended.", "End the lab")
+];
+
 // src/report.ts
 import { readFileSync as readFileSync3 } from "node:fs";
 import { appendFile } from "node:fs/promises";
-import process13 from "node:process";
+import process14 from "node:process";
 
 // src/pullRequestComment.ts
-import process12 from "node:process";
-function runPlace(env = process12.env) {
+import process13 from "node:process";
+function runPlace(env = process13.env) {
   const repository = env.GITHUB_REPOSITORY ?? "";
   const sha = env.GITHUB_SHA ?? "";
   if (!/^[\w.-]+\/[\w.-]+$/.test(repository)) return void 0;
@@ -35958,7 +37572,7 @@ async function waitForResult({
     await sleep3(Math.min(pollMs ?? pollMsAfter(Date.now() - started), left));
   }
 }
-function repositoryIsPrivate(eventPath = process13.env.GITHUB_EVENT_PATH) {
+function repositoryIsPrivate(eventPath = process14.env.GITHUB_EVENT_PATH) {
   if (!eventPath) return void 0;
   try {
     const event = JSON.parse(readFileSync3(eventPath, "utf8"));
@@ -35979,10 +37593,10 @@ var withoutDetail = ({
 function machinesText(smoke, withDetails) {
   const shown2 = smokeJourneysToShow(smoke.machines);
   return smoke.machines.map((machine, index) => {
-    const sent = smokeJourneys.filter(
+    const sent2 = smokeJourneys.filter(
       (journey) => shown2.includes(journey) && machine.journeys[journey]
     );
-    const reports = sent.map((journey) => {
+    const reports = sent2.map((journey) => {
       const { failure, skipped, status: status2 } = machine.journeys[journey];
       return {
         ...failure ? { failure: withDetails ? failure : withoutDetail(failure) } : {},
@@ -36160,7 +37774,7 @@ function summaryText(told) {
 async function report(options) {
   const { appId, dashboard, timeoutMinutes, url: url2 } = options;
   const say = (text3) => {
-    process13.stdout.write(`${text3}
+    process14.stdout.write(`${text3}
 `);
   };
   let first = true;
@@ -36174,7 +37788,7 @@ async function report(options) {
     first = false;
     return auth;
   };
-  const poll = Number(process13.env.TODESKTOP_POLL_MS);
+  const poll = Number(process14.env.TODESKTOP_POLL_MS);
   let waited;
   try {
     waited = await waitForResult({
@@ -36186,7 +37800,7 @@ async function report(options) {
       url: url2
     });
   } catch (error46) {
-    if (process13.env.GITHUB_ACTIONS === "true") {
+    if (process14.env.GITHUB_ACTIONS === "true") {
       say(
         annotation(
           "error",
@@ -36203,7 +37817,7 @@ async function report(options) {
   });
   say(`
 ${logText(told)}`);
-  const summary = process13.env.GITHUB_STEP_SUMMARY;
+  const summary = process14.env.GITHUB_STEP_SUMMARY;
   if (summary) {
     await appendFile(summary, `${summaryText(told)}
 
@@ -36242,7 +37856,7 @@ import { execFile as execFile4 } from "node:child_process";
 import { existsSync as existsSync12 } from "node:fs";
 import { mkdir as mkdir6, readdir as readdir8, readFile as readFile15, writeFile as writeFile4 } from "node:fs/promises";
 import path14 from "node:path";
-import process14 from "node:process";
+import process15 from "node:process";
 import { promisify as promisify3 } from "node:util";
 var run3 = promisify3(execFile4);
 var tauriPlatform = {
@@ -36251,11 +37865,11 @@ var tauriPlatform = {
   x64: ["darwin-x86_64"]
 };
 async function tauriSign(file3, keyFile) {
-  const cli2 = (process14.env.TAURI_CLI ?? "npx --yes @tauri-apps/cli@2.12.1").split(" ");
+  const cli2 = (process15.env.TAURI_CLI ?? "npx --yes @tauri-apps/cli@2.12.1").split(" ");
   const [command, ...prefix] = cli2;
   if (!command) throw new Error("TAURI_CLI is empty");
-  const key = keyFile ? ["--private-key-path", keyFile] : ["--private-key", process14.env.TAURI_SIGNING_PRIVATE_KEY ?? ""];
-  if (!keyFile && !process14.env.TAURI_SIGNING_PRIVATE_KEY) {
+  const key = keyFile ? ["--private-key-path", keyFile] : ["--private-key", process15.env.TAURI_SIGNING_PRIVATE_KEY ?? ""];
+  if (!keyFile && !process15.env.TAURI_SIGNING_PRIVATE_KEY) {
     throw new Error("Pass --key-file, or set TAURI_SIGNING_PRIVATE_KEY");
   }
   await run3(command, [
@@ -36264,7 +37878,7 @@ async function tauriSign(file3, keyFile) {
     "sign",
     ...key,
     "--password",
-    process14.env.TAURI_SIGNING_PRIVATE_KEY_PASSWORD ?? "",
+    process15.env.TAURI_SIGNING_PRIVATE_KEY_PASSWORD ?? "",
     file3
   ]);
   return (await readFile15(`${file3}.sig`, "utf8")).trim();
@@ -36303,7 +37917,7 @@ async function tauriBridge(options) {
     "tar",
     ["--no-mac-metadata", "-czf", tarball, "-C", unpacked, appName],
     {
-      env: { ...process14.env, COPYFILE_DISABLE: "1" }
+      env: { ...process15.env, COPYFILE_DISABLE: "1" }
     }
   );
   const signature = await tauriSign(tarball, options.keyFile);
@@ -36322,7 +37936,7 @@ async function tauriBridge(options) {
   const latest = path14.join(options.out, "latest.json");
   await writeFile4(latest, `${JSON.stringify(manifest, null, 2)}
 `);
-  process14.stdout.write(
+  process15.stdout.write(
     `Bridge to ${version3} (${arch}):
   ${tarball}
   ${tarball}.sig
@@ -36333,7 +37947,7 @@ Publish them where your current installs look for updates, or redirect that URL 
 }
 
 // src/cli.ts
-var usage = `todesktop: ToDesktop v2 CLI
+var usage3 = `todesktop: ToDesktop v2 CLI
 
   upload [--config todesktop.config.ts] [--version X.Y.Z] [--test]
          [--input PLATFORM/ARCH=PATH]... [--dry-run]
@@ -36399,6 +38013,8 @@ var commandsCommand = {
     const all = [
       ...agentCommands,
       ...releaseCommands,
+      ...testingCommands,
+      ...manageCommands,
       ...integrateCommands,
       ...docsCommands,
       ...builtIns
@@ -36427,6 +38043,8 @@ var commandsCommand = {
 var agentUsage = `${[
   ...agentCommands,
   ...releaseCommands,
+  ...testingCommands,
+  ...manageCommands,
   ...integrateCommands,
   ...docsCommands,
   commandsCommand
@@ -36445,6 +38063,8 @@ async function runAgentCommand(argv) {
   const commands = [
     ...agentCommands,
     ...releaseCommands,
+    ...testingCommands,
+    ...manageCommands,
     ...integrateCommands,
     ...docsCommands,
     commandsCommand
@@ -36467,20 +38087,20 @@ async function runAgentCommand(argv) {
     json2 = wantsJson(values.json);
     jsonProgress(json2);
     if (values.help) {
-      process15.stdout.write(
+      process16.stdout.write(
         `${usageOf(command.usage)}
     ${command.summary}${docsLinesOf(topicsForCommand(command.name))}
 `
       );
       return true;
     }
-    process15.exitCode = print(
+    process16.exitCode = print(
       await command.run({ args: positionals, json: json2, values }),
       json2
     );
   } catch (error46) {
     const usageError = error46.code?.startsWith("ERR_PARSE_ARGS") === true;
-    process15.exitCode = printError(
+    process16.exitCode = printError(
       usageError ? new CliError(
         "usage",
         `${error46.message}
@@ -36495,8 +38115,8 @@ ${usageOf(command.usage)}`,
   return true;
 }
 function takeGithubToken() {
-  const token = process15.env.TODESKTOP_GITHUB_TOKEN;
-  delete process15.env.TODESKTOP_GITHUB_TOKEN;
+  const token = process16.env.TODESKTOP_GITHUB_TOKEN;
+  delete process16.env.TODESKTOP_GITHUB_TOKEN;
   return token || void 0;
 }
 function waitOptions(values, githubToken) {
@@ -36525,7 +38145,7 @@ function waitOptions(values, githubToken) {
 }
 async function main() {
   const githubToken = takeGithubToken();
-  if (await runAgentCommand(process15.argv.slice(2))) return;
+  if (await runAgentCommand(process16.argv.slice(2))) return;
   const { positionals, values } = parseArgs({
     allowPositionals: true,
     options: {
@@ -36550,7 +38170,7 @@ async function main() {
   const [command] = positionals;
   if (command === "report" && !values.help) {
     const waiting2 = waitOptions(values, githubToken);
-    process15.exitCode = await report({
+    process16.exitCode = await report({
       appId: await appIdOf(values.app, ".", values.config),
       ...waiting2
     });
@@ -36561,7 +38181,7 @@ async function main() {
       throw new Error(
         `tauri-bridge requires --from and --base-url.
 
-${usage}`
+${usage3}`
       );
     }
     await tauriBridge({
@@ -36574,11 +38194,11 @@ ${usage}`
     return;
   }
   if (values.help || command !== "upload") {
-    process15.stdout.write(`${usage}
+    process16.stdout.write(`${usage3}
 
 ${agentUsage}
 `);
-    if (!values.help) process15.exitCode = 1;
+    if (!values.help) process16.exitCode = 1;
     return;
   }
   const configFile = values.config ?? findConfigFile(".");
@@ -36598,7 +38218,7 @@ ${agentUsage}
     ...values.version ? { version: values.version } : {}
   });
   if (waiting && !values["dry-run"]) {
-    process15.exitCode = await report({ appId, ...waiting });
+    process16.exitCode = await report({ appId, ...waiting });
   }
 }
 main().catch((error46) => {
@@ -36606,15 +38226,15 @@ main().catch((error46) => {
   const usageError = code?.startsWith("ERR_PARSE_ARGS_") ?? false;
   const docs = error46 instanceof CliError && error46.docs ? `
 docs  ${docsCommandOf(error46.code, error46.docs)}` : "";
-  process15.stderr.write(
+  process16.stderr.write(
     `${message}${docs}${usageError ? `
 
 upload, report, and tauri-bridge output plain text and do not support --json.
 
-${usage}` : ""}
+${usage3}` : ""}
 `
   );
-  process15.exitCode = usageError ? exitCodes.usage : 1;
+  process16.exitCode = usageError ? exitCodes.usage : 1;
 });
 /*! Bundled license information:
 
